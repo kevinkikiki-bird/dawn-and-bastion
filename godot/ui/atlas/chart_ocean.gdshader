@@ -9,6 +9,7 @@ render_mode blend_mix;
 
 uniform vec2 viewport_size = vec2(1280.0, 720.0);
 uniform float time_sec = 0.0;
+uniform float pan_offset = 0.0;
 
 uniform vec4 col_center : source_color = vec4(0.18, 0.72, 0.76, 1.0);
 uniform vec4 col_mid : source_color = vec4(0.08, 0.48, 0.63, 1.0);
@@ -61,15 +62,18 @@ void fragment() {
 	sea = mix(sea, col_center.rgb, pow(center_mask, 1.25) * 0.74);
 
 	// 2. Organic interlacing shoal currents & deep sea troughs (painterly nautical depth)
+	//    pan_offset gently slides shoals & surface ripples horizontally during continuous chart panning
+	//    while keeping screen-anchored depth glow & edge vignettes 100% seamless full-bleed.
 	vec2 drift_a = vec2(time_sec * 0.011, -time_sec * 0.006);
 	vec2 drift_b = vec2(-time_sec * 0.008, time_sec * 0.009);
-	vec2 warp_uv = p * 2.35 + shoal_shift;
+	vec2 pan_shoal = vec2(pan_offset, 0.0);
+	vec2 warp_uv = p * 2.35 + shoal_shift + pan_shoal;
 	vec2 warp = vec2(
 		fbm2(warp_uv * 0.85 + drift_a) - 0.5,
 		fbm2(warp_uv * 0.85 + vec2(4.7, -3.2) + drift_b) - 0.5
 	);
 	float shoal_field = fbm3(warp_uv + warp * 0.92 + drift_a * 0.5);
-	float current_flow = fbm2(vec2(p.x * 1.55 - p.y * 1.10, p.y * 2.25 + p.x * 0.72) + shoal_shift * 0.7 + drift_b);
+	float current_flow = fbm2(vec2((p.x + pan_offset * 0.42) * 1.55 - p.y * 1.10, p.y * 2.25 + (p.x + pan_offset * 0.42) * 0.72) + shoal_shift * 0.7 + drift_b);
 
 	float shoal_zone = smoothstep(0.98, 0.16, radial);
 	float shoal_a = smoothstep(0.46, 0.76, shoal_field) * shoal_zone;
@@ -85,18 +89,19 @@ void fragment() {
 
 	// Ultra-subtle broken bathymetric depth contour wisps
 	float contour_line = 1.0 - smoothstep(0.0, 0.0085, abs(shoal_field - 0.56));
-	float contour_break = smoothstep(0.40, 0.72, vnoise(p * 4.8 + shoal_shift));
+	float contour_break = smoothstep(0.40, 0.72, vnoise(p * 4.8 + shoal_shift + pan_shoal * 1.6));
 	sea = mix(sea, col_glint.rgb, contour_line * contour_break * smoothstep(0.86, 0.26, radial) * 0.065);
 
 	// 3. Light, discontinuous short sunlit wave dashes & delicate micro-glints
 	//    (high longitudinal break frequency -> short ~24-52px strokes, NEVER long horizontal stripes!)
-	vec2 q = p + vec2(fbm2(p * 3.8 + drift_a) - 0.5, fbm2(p * 3.8 + vec2(9.2, -4.1) + drift_b) - 0.5) * 0.14;
+	vec2 p_wave = p + vec2(pan_offset * 0.56, 0.0);
+	vec2 q = p_wave + vec2(fbm2(p_wave * 3.8 + drift_a) - 0.5, fbm2(p_wave * 3.8 + vec2(9.2, -4.1) + drift_b) - 0.5) * 0.14;
 
 	// Short gently curved foam dashes (tilted slightly with current, broken frequently along X)
 	float dash_y1 = sin(q.y * 54.0 + sin(q.x * 9.5 + time_sec * 0.18) * 0.85 - time_sec * 0.20);
 	float thin1 = smoothstep(0.968, 0.996, dash_y1);
 	float seg1 = smoothstep(0.68, 0.88, vnoise(vec2(q.x * 18.5 + time_sec * 0.14, q.y * 14.0 + 3.1)));
-	float group1 = smoothstep(0.46, 0.72, vnoise(p * 3.2 + vec2(-2.4, 5.1)));
+	float group1 = smoothstep(0.46, 0.72, vnoise(p_wave * 3.2 + vec2(-2.4, 5.1)));
 	float tw1 = 0.52 + 0.48 * sin(time_sec * 1.9 + q.x * 12.0 + q.y * 9.0);
 
 	// Secondary delicate shorter ripple strokes offset at a subtle angle

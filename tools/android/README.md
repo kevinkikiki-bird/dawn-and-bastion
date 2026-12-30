@@ -22,7 +22,19 @@ zipalign -c 4 builds/island-preview.apk
 
 ## 触屏试玩
 
+- 0.1.1-preview.2 支持横屏两侧铺满，海图、战斗和图鉴的交互区单独避开挖孔。用同一签名覆盖安装即可保留进度。
 - 点路边金色台座建塔，点「种田」再选草地。左上角关名打开海图，长按岛屿能先看规则。
+- 在「星屿远征」或「旋转守路」左右拖动海图，松手滑行，按住停下。也可拖动左下角的航线快速定位，切换实景与路线时保留位置。
 - 单指横拖转向，上滑俯看，双指缩放。在有星陨雷击的关卡入夜后点雷击图标，按住拖动瞄准，松手施放。
 - 顶部暂停键或安卓返回键可暂停战斗。返回键优先收起图鉴、地图或当前操作。切换到后台时，进行中的夜战暂停。
 - 关卡星级、无尽纪录和音乐偏好保存在本机。离开应用前请先完成当前战局。
+
+## 横屏回归
+
+在仓库根目录运行以下测试，分别检查横屏左右挖孔、海图拖动与选岛、安卓返回键和暂停恢复。
+
+```sh
+godot --headless --path godot --fixed-fps 60 --script res://tests/fullscreen.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/voyage.gd
+godot --headless --path godot --fixed-fps 60 --script res://tests/android_navigation.gd
+```

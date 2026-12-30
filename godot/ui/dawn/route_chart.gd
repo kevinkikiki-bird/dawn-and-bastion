@@ -4,6 +4,7 @@ extends "res://ui/dawn/relic_display.gd"
 const Stage = Campaign.Stage
 const VIEWS := preload("res://ui/dawn/island_views.gd").VIEWS
 const PAGE_SIZE: int = 4
+const MAX_ISLANDS: int = 8
 const MAP_CENTER: Vector2 = Vector2(136, 114)
 const SEA_FOAM: Color = Color("#7cf0e0")
 const CHART_GOLD: Color = Color("#ffda85")
@@ -32,7 +33,7 @@ var _miniatures: Dictionary = {}
 
 
 # Every map contains hundreds of small road strokes. Draw the fixed geometry
-# once per page into one transparent sheet and move the four regions as a unit.
+# once per group into one transparent sheet. Panning only moves the regions.
 # Only the currently open chart keeps a full-size render target.
 const STAMP_SIZE := Vector2(272, 216)
 const STAMP_SCALE := 2.0
@@ -69,7 +70,7 @@ func _setup_sheet() -> void:
 	_sheet.transparent_bg = true
 	_sheet.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_sheet)
-	for i: int in range(PAGE_SIZE):
+	for i: int in range(MAX_ISLANDS):
 		var stamp := Control.new()
 		stamp.size = STAMP_SIZE
 		stamp.scale = Vector2.ONE * STAMP_SCALE
@@ -83,7 +84,7 @@ func _sync_sheet() -> void:
 	if not visible:
 		_sheet.size = Vector2i(2, 2)
 		return
-	_sheet.size = Vector2i(STAMP_SIZE * 2.0 * STAMP_SCALE)
+	_sheet.size = Vector2i(STAMP_SIZE * Vector2(2, ceili(_ids.size() / 2.0)) * STAMP_SCALE)
 	for stamp: Control in _sheet.get_children():
 		stamp.queue_redraw()
 	_sheet.render_target_update_mode = SubViewport.UPDATE_ONCE

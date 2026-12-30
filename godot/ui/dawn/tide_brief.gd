@@ -71,7 +71,7 @@ func draw_shade(hud: Control) -> void:
 	if not visible or _battle == null:
 		return
 	var height := (_height if _battle.phase == Battle.Phase.PLAN else 0) + (119 if _battle.stage.number == Battle.Stage.RELAY else 0)
-	hud.draw_texture_rect(_shade, Rect2(-15, 43, 608, height + 174), false)
+	hud.draw_texture_rect(_shade, Rect2(-15 - hud.offset_left, 43, 608 + 2 * hud.offset_left, height + 174), false)
 
 
 func _draw() -> void:

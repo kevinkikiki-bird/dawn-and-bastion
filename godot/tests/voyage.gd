@@ -38,9 +38,11 @@ func _point(pos: Vector2, touch: bool, hold: bool = false) -> void:
 
 func _layout(chart: Chart) -> void:
 	var rect := chart.get_global_rect()
-	var buttons: Array[Button] = [chart._back, chart._regular, chart._lens, chart._sail, game._sound]
-	for button: Button in chart._groups + chart._pages + chart._buttons + game._tabs:
-		if button.visible:
+	var buttons: Array[Control] = [chart._back, chart._regular, chart._lens, chart._sail, game._sound]
+	if chart._track.visible:
+		buttons.append(chart._track)
+	for button: Button in chart._groups + chart._buttons + game._tabs:
+		if button.visible and (not button in chart._buttons or chart._in_frame(chart._buttons.find(button))):
 			buttons.append(button)
 	for i: int in range(buttons.size()):
 		var bounds := buttons[i].get_global_rect()
@@ -50,14 +52,22 @@ func _layout(chart: Chart) -> void:
 		for j: int in range(i):
 			_check(not bounds.intersects(buttons[j].get_global_rect()), "distinct %s/%s" % [buttons[i].name, buttons[j].name])
 	for i: int in range(chart._buttons.size()):
-		_check(chart._buttons[i].visible == (i < chart._ids.size()), "no empty hit target")
+		if chart._in_frame(i):
+			_check(chart._buttons[i].visible, "all islands in view are rendered")
+		if i >= chart._ids.size():
+			_check(not chart._buttons[i].visible, "no empty hit target")
 	for id: int in chart._ids:
 		var font := chart.get_theme_default_font()
 		var width := font.get_string_size(chart._mission(id), HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(18 * chart._zoom)).x
 		_check(width <= Chart.TILE_SIZE.x * chart._zoom - 8, "unclipped rules %d" % id)
 		var summary := font.get_string_size(chart._summary(id), HORIZONTAL_ALIGNMENT_LEFT, -1, 18)
 		var left := (rect.size.x - summary.x * chart._top_zoom) * 0.5
-		_check(left > chart._pages[1].get_global_rect().end.x and rect.size.x - left < chart._sail.get_global_rect().position.x, "touch description fits %d" % id)
+		_check(left > chart._track.get_global_rect().end.x and rect.size.x - left < chart._sail.get_global_rect().position.x, "touch description fits %d" % id)
+
+
+func _scrub_to(chart: Chart, ratio: float, touch: bool) -> void:
+	var bounds := chart._track.get_global_rect()
+	await _point(bounds.get_center() + Vector2.RIGHT * (ratio - 0.5) * bounds.size.x * 0.8, touch)
 
 
 func _visit(ids: Array[int], touch: bool) -> void:
@@ -76,14 +86,13 @@ func _visit(ids: Array[int], touch: bool) -> void:
 			var group := chart._groups[Chart.GROUPS.find(ids)]
 			await _point(group.get_global_rect().get_center(), touch)
 		var page := floori(float(i) / Chart.PAGE_SIZE)
-		if page != chart._page:
-			await _point(chart._pages[page].get_global_rect().get_center(), touch)
-		_check(chart._ids == ids.slice(page * Chart.PAGE_SIZE, (page + 1) * Chart.PAGE_SIZE), "selected page for %d" % id)
-		_check(chart._pages[0].visible == (ids.size() > Chart.PAGE_SIZE), "page switch visible where needed")
+		if chart._track.visible and chart._pan.fraction != float(page):
+			await _scrub_to(chart, float(page), touch)
+		_check(chart._ids == ids and chart._in_frame(i), "continuous course includes %d" % id)
+		_check(chart._track.visible == (ids.size() > Chart.PAGE_SIZE), "track visible where needed")
 		_check(chart._regular.visible and chart._groups.all(func(tab: Button) -> bool: return tab.visible), "all four groups available")
 		_check(game.active.get_viewport().disable_3d and chart._portraits.keys() == chart._ids, "visible chart only loads its own islands %d" % id)
-		var slot := i % Chart.PAGE_SIZE
-		if slot == 0:
+		if i % Chart.PAGE_SIZE == 0:
 			_layout(chart)
 			if not touch and DisplayServer.get_name() != "headless":
 				_key(KEY_M)
@@ -92,7 +101,7 @@ func _visit(ids: Array[int], touch: bool) -> void:
 				await RenderingServer.frame_post_draw
 				_rendered_sites(chart)
 				_key(KEY_M)
-		var tile := chart._buttons[slot]
+		var tile := chart._buttons[i]
 		# Touch the title and click the map through both stretch transforms.
 		var point := tile.get_global_transform() * Vector2(tile.size.x * 0.5, 216 if touch else 114)
 		await _point(point, touch)
@@ -259,12 +268,12 @@ func _locks() -> void:
 	for touch: bool in [false, true]:
 		await _point(chart._buttons[1].get_global_rect().get_center(), touch)
 		_check(chart.visible and game.active == normal, "locked island ignored")
-		await _point(chart._pages[1].get_global_rect().get_center(), touch)
-		_check(chart._recommended_id() == -1 and chart._ids[0] == 5, "far waters visible before unlock")
-		await _point(chart._buttons[0].get_global_rect().get_center(), touch)
+		await _scrub_to(chart, 1.0, touch)
+		_check(chart._recommended_id() == -1 and chart._in_frame(4), "far waters visible before unlock")
+		await _point(chart._buttons[4].get_global_rect().get_center(), touch)
 		_key(KEY_1)
-		_check(chart.visible and game.active == normal and chart._buttons[0].disabled, "far lock ignores touch, click and key")
-		await _point(chart._pages[0].get_global_rect().get_center(), touch)
+		_check(chart.visible and game.active == normal and chart._buttons[4].disabled, "far lock ignores touch, click and key")
+		await _scrub_to(chart, 0.0, touch)
 	_key(KEY_2)
 	_check(chart.visible, "number shortcut respects lock")
 	await _point(chart._back.get_global_rect().get_center(), true)
@@ -294,6 +303,45 @@ func _swipe(start: Vector2, finish: Vector2) -> void:
 		Input.parse_input_event(event)
 		Input.flush_buffered_events()
 		await process_frame
+		if phase == 1:
+			_check(_chart()._dragging and _chart()._held == null, "finger owns the chart before release")
+			_check(_chart()._pan.fraction > 0 and _chart()._pan.fraction < 1, "motion is visible during a drag")
+
+
+func _continuous(chart: Chart) -> void:
+	var before := chart._buttons[3].get_global_rect().get_center()
+	var at := before - Vector2(318, 0)
+	_mouse(before, true)
+	var motion := InputEventMouseMotion.new()
+	motion.position = at
+	motion.relative = at - before
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	root.push_input(motion, true)
+	var after := chart._buttons[3].get_global_rect().get_center()
+	_check(after.distance_to(at) < 1.0, "one logical pixel of pointer motion moves the island one pixel")
+	_mouse(at, false)
+	_check(chart.visible and chart._held == null, "mouse release over moved island cannot travel")
+	var moving := chart._pan.fraction
+	chart._process(1.0 / 60.0)
+	_check(chart._pan.fraction > moving, "a flick coasts after release")
+	_key(KEY_M)
+	var saved := chart._pan.fraction
+	_check(not chart._pan.moving(), "switching to routes brakes inertia")
+	_key(KEY_V)
+	_key(KEY_UP)
+	_check(is_equal_approx(saved, chart._pan.fraction), "returning to a group restores fractional position")
+	_key(KEY_M)
+	_key(KEY_LEFT)
+	var slow := Chart.Pan.new()
+	var fast := Chart.Pan.new()
+	for pan: Chart.Pan in [slow, fast]:
+		pan.jump(0.23)
+		pan.velocity = 1.9
+	for tick: int in range(30):
+		slow.advance(1.0 / 60)
+		fast.advance(1.0 / 120)
+		fast.advance(1.0 / 120)
+	_check(is_equal_approx(slow.fraction, fast.fraction), "scroll distance is stable at 60 and 120 Hz")
 
 
 func _interrupt_touch(pos: Vector2, cancel: bool) -> void:
@@ -318,7 +366,7 @@ func _connections() -> void:
 	var ids := chart._ids.duplicate()
 	_check(chart._group_index == -1 and not chart._routes, "start with real landscapes")
 	_check(chart._ocean.is_visible_in_tree() and not game._tabs[0].visible, "standalone atlas")
-	_check(chart._portraits.size() == chart._ids.size() and chart._sheet.size == Vector2i(2, 2), "load only the current landscape page")
+	_check(chart._portraits.size() == chart._ids.size() and chart._sheet.size == Vector2i(2, 2), "load only the current group")
 	for id: int in Stage.NORMAL + Stage.EVENTS:
 		var art: Texture2D = load(Chart.LANDSCAPE_PATH % id)
 		_check(art.get_width() >= 560 and art.get_height() >= 355 and art.resource_path.ends_with("island_%03d.png" % id), "detailed landscape %d" % id)
@@ -344,11 +392,19 @@ func _connections() -> void:
 	await _interrupt_touch(second, false)
 	_check(chart.visible and chart._group_index == 0 and chart._page == 0, "swipe cannot affect a new chart group")
 	_key(KEY_UP)
+	_continuous(chart)
 	await _swipe(slot, slot - Vector2(135, 2))
-	_check(chart._page == 1 and chart.visible and game.active == origin, "one swipe pages, never sails")
+	_check(chart._pan.fraction > 0 and chart._pan.fraction < 0.4 and chart.visible and game.active == origin,
+			"short drag moves only part of the chart and never sails")
+	await _scrub_to(chart, 0.5, true)
+	var mid := chart._pan.fraction
+	_check(absf(mid - 0.5) < 0.01 and chart._in_frame(3) and chart._in_frame(4), "four and five share one screen")
 	await _swipe(slot, slot + Vector2(135, 2))
-	_check(chart._page == 0 and chart.visible and game.active == origin, "swipe back")
+	_check(chart._pan.fraction > 0 and chart._pan.fraction < mid and chart.visible and game.active == origin,
+			"reverse direction without snapping back or travelling")
+	var stopped := chart._pan.fraction
 	_key(KEY_M)
+	_check(is_equal_approx(chart._pan.fraction, stopped), "route overlay preserves scroll position")
 	_check(chart._routes and chart._ids == ids, "route overlay keeps locations")
 	await _point(chart._lens.get_global_rect().get_center(), true)
 	_check(not chart._routes and chart._ids == ids, "landscapes restored by touch")
@@ -472,10 +528,10 @@ func _tour() -> void:
 		_key(KEY_V)
 		_check(chart._route() == Stage.NORMAL, "V cycles back to regular islands")
 		_key(KEY_V)
-		_check(chart._ids == Stage.OPTICAL.slice(0, 4), "V continues to rotation")
+		_check(chart._ids == Stage.OPTICAL and chart._in_frame(0), "V continues to rotation")
 		_key(KEY_RIGHT)
 		_key(KEY_4)
-		_check(chart.visible and chart._ids == Stage.OPTICAL.slice(4), "no phantom fourth island")
+		_check(chart.visible and chart._ids == Stage.OPTICAL and chart._in_frame(6), "no phantom fourth island")
 		_key(KEY_V)
 		_check(chart._ids == Stage.MECHANICAL, "V from far waters to mechanisms")
 		_key(KEY_V)
@@ -483,14 +539,14 @@ func _tour() -> void:
 		_key(KEY_V)
 		_check(chart._route() == Stage.NORMAL, "all four destinations reachable")
 		_key(KEY_V)
-		_check(chart._ids == Stage.OPTICAL.slice(4), "V remembers this sea region")
+		_check(chart._ids == Stage.OPTICAL and chart._in_frame(6), "V remembers this sea region")
 		_key(KEY_LEFT)
 		_key(KEY_RIGHT)
 		_key(KEY_TAB)
 		_check(game.current == Modes.Mode.CAMPAIGN and not _chart().visible, "inactive overlay does not intercept")
 		_key(KEY_TAB)
 		_check(_chart().visible and not game.active.trial.can_process(), "map remains paused over mode switch")
-		_check(_chart()._ids == Stage.OPTICAL.slice(4), "map keeps its page over mode switch")
+		_check(_chart()._ids == Stage.OPTICAL and _chart()._in_frame(6), "map keeps its page over mode switch")
 		_key(KEY_ESCAPE)
 		_key(KEY_TAB)
 	_check(game._islands.size() == 23, "visited every entrance")
@@ -506,7 +562,7 @@ func _tour() -> void:
 
 
 func _shortcuts() -> void:
-	# Start on island 8. Keys refer to the visible slots on both pages.
+	# Start on island 8. Far-water shortcut aliases still work at the end of the course.
 	_key(KEY_L)
 	_key(KEY_1)
 	_check(game.active == game._islands.get(5), "1 selects the first far island")

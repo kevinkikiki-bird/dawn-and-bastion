@@ -191,6 +191,12 @@ static func _key_badge(canvas: Control, center: Vector2, key_label: String, dark
 		HORIZONTAL_ALIGNMENT_CENTER, w, 11, CREAM if dark_bg else INK)
 
 
+func set_side_inset(inset: float) -> void:
+	offset_left = inset
+	offset_right = -inset
+	queue_redraw()
+
+
 func _arrange() -> void:
 	if _main == null:
 		return
@@ -260,9 +266,11 @@ func _draw() -> void:
 
 
 func _frame(title: String, subtitle: String, emblem: String, badge: Texture2D = null) -> void:
-	draw_texture_rect(_fade, Rect2(0, 0, size.x, 163), false)
-	draw_set_transform(Vector2(0, size.y), PI)
-	draw_texture_rect(_fade, Rect2(-size.x, 0, size.x, 148), false)
+	# Extend both fades across the sea behind the safe margins.
+	var span := size.x + 2.0 * offset_left
+	draw_texture_rect(_fade, Rect2(-offset_left, 0, span, 163), false)
+	draw_set_transform(Vector2(-offset_left, size.y), PI)
+	draw_texture_rect(_fade, Rect2(-span, 0, span, 148), false)
 	draw_set_transform(Vector2.ZERO)
 	var p: Vector2 = Vector2(65, 59)
 	if badge != null:

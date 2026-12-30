@@ -123,17 +123,32 @@ func _draw_pause() -> void:
 
 
 func _safe_edges() -> void:
-	# Keep the camera, pointer projection and both HUDs in the same rect.
-	var screen := DisplayServer.screen_get_size()
-	var safe := DisplayServer.get_display_safe_area()
-	var width := get_viewport().get_visible_rect().size.x
-	if not safe.has_area() or screen.x < screen.y:
+	_apply_display_area(DisplayServer.screen_get_size(), DisplayServer.get_display_safe_area())
+
+
+func _apply_display_area(screen: Vector2i, safe: Rect2i) -> void:
+	# Only the controls need to avoid the cutout. Keep each world, its markers
+	# and its touch coordinates on the same full-width viewport.
+	if not safe.has_area() or screen.x <= 0 or screen.x < screen.y:
 		return
+	var width := get_viewport().get_visible_rect().size.x
 	var cutout := maxi(safe.position.x, screen.x - safe.end.x)
-	_side_inset = clampf(ceilf(cutout * width / screen.x), 0, maxf(0, (width - 1280) * 0.5))
-	for panel: SubViewportContainer in _panels.values():
-		panel.offset_left = _side_inset
-		panel.offset_right = -_side_inset
+	var inset := clampf(ceilf(cutout * width / screen.x), 0, maxf(0, (width - 1280) * 0.5))
+	if is_equal_approx(inset, _side_inset):
+		return
+	_side_inset = inset
+	for view: View in _panels:
+		view.hud.set_side_inset(inset)
+	if _practice_map:
+		_fit_practice_map()
+	_place_sound()
+
+
+func _fit_practice_map() -> void:
+	# The practice chart is a sibling of the HUD, which hides while it is open.
+	_practice_map.offset_left = _side_inset
+	_practice_map.offset_right = -_side_inset
+	_practice_map.extend_background(_side_inset)
 
 
 func _close_game() -> void:
@@ -173,8 +188,6 @@ func _mount(view: View, title: String) -> void:
 	panel.name = title
 	panel.stretch = true
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel.offset_left = _side_inset
-	panel.offset_right = -_side_inset
 	var vp: SubViewport = SubViewport.new()
 	vp.name = "World"
 	vp.own_world_3d = true
@@ -187,6 +200,7 @@ func _mount(view: View, title: String) -> void:
 	view.pig_playlist = _pig_playlist
 	view.pig_sound.connect(music.play_effect)
 	vp.add_child(view)
+	view.hud.set_side_inset(_side_inset)
 
 
 func _campaign_view(id: int) -> View:
@@ -202,6 +216,7 @@ func _campaign_view(id: int) -> View:
 		_practice_link.pressed.connect(_practice_menu)
 		_practice_map = Voyage.new()
 		practice.get_node("Interface").add_child(_practice_map)
+		_fit_practice_map()
 		_practice_map.connect("closed", _practice_menu)
 		_practice_map.connect("travel", _leave_practice)
 		return practice
@@ -364,7 +379,7 @@ func _place_sound() -> void:
 		_pause_button.visible = not _overlay_open()
 	if _chart().visible:
 		_sound.size = Vector2.ONE * Voyage.HIT_HEIGHT
-		_sound.position = Vector2(area.x * 0.5 + 226 - 53 * big, 54 * big - 30) - _sound.size * 0.5
+		_sound.position = Vector2(area.x * 0.5 + 226 - _side_inset - 53 * big, 54 * big - 30) - _sound.size * 0.5
 	else:
 		_sound.size = Vector2(48, 48)
 		_sound.position = Vector2(392, 3)
@@ -386,6 +401,8 @@ func _notification(what: int) -> void:
 		return
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_go_back()
+	elif what in [NOTIFICATION_APPLICATION_RESUMED, NOTIFICATION_APPLICATION_FOCUS_IN] and OS.has_feature("mobile"):
+		_safe_edges.call_deferred()
 	elif what == NOTIFICATION_APPLICATION_PAUSED and active.trial.phase == View.Trial.Phase.DEFEND and not _overlay_open():
 		_pause_session()
 

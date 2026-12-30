@@ -52,16 +52,17 @@ const BODY: Color = Color("#d9eafa")
 const INK: Color = Color("#0e2443")
 var _glow: GradientTexture2D
 var _age: float = 0.0
+var _backdrop: Control
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	hide()
-	var sky: Control = _make_background()
-	sky.mouse_filter = MOUSE_FILTER_IGNORE
-	sky.show_behind_parent = true
-	add_child(sky)
-	sky.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_backdrop = _make_background()
+	_backdrop.mouse_filter = MOUSE_FILTER_IGNORE
+	_backdrop.show_behind_parent = true
+	add_child(_backdrop)
+	_backdrop.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_glow = GradientTexture2D.new()
 	_glow.fill = GradientTexture2D.FILL_RADIAL
 	_glow.fill_from = Vector2(0.5, 0.5)
@@ -71,6 +72,11 @@ func _ready() -> void:
 	_glow.gradient = Gradient.new()
 	_glow.gradient.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
 	_glow.gradient.colors = PackedColorArray([Color.WHITE, Color(Color.WHITE, 0.41), Color(Color.WHITE, 0)])
+
+
+func extend_background(inset: float) -> void:
+	_backdrop.offset_left = -inset
+	_backdrop.offset_right = inset
 
 
 func _make_background() -> Control:
@@ -127,7 +133,7 @@ func _sky(title: String, info: String) -> void:
 		var seed_x: float = fposmod(0.19 + n * 0.618, 1.0)
 		var seed_y: float = fposmod(n * 0.1932 - _age * 0.019, 1.0)
 		var alpha: float = 0.25 + 0.22 * sin(3.1 * _age + n)
-		var p: Vector2 = Vector2(seed_x, seed_y) * size
+		var p := _backdrop.position + Vector2(seed_x, seed_y) * _backdrop.size
 		if seed_y < 0.15 or (absf(p.x - mid.x) < 465 and p.y > mid.y + 70 and p.y < mid.y + 314):
 			continue
 		if n % 3 == 0:

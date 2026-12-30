@@ -4,6 +4,7 @@ extends "res://ui/dawn/route_chart.gd"
 signal travel(number: int)
 signal closed
 
+const Pan = preload("res://ui/dawn/chart_pan.gd")
 const Ocean = preload("res://ui/atlas/chart_ocean.gd")
 const SHIP = preload("res://ui/atlas/skiff.svg")
 const Progress = preload("res://scripts/defense/campaign_progress.gd")
@@ -42,12 +43,13 @@ var _held: Button
 var _current: int = Stage.SHOAL
 var _progress: Progress
 var _groups: Array[Button] = []
-var _pages: Array[Button] = []
+var _track: Control
+var _pan := Pan.new()
 var _group_index: int = -1
 var _page: int = 0
-var _optical_page: int = 0
-var _story_page: int = 0
-var _hover_t: Array[float] = [0.0, 0.0, 0.0, 0.0]
+var _optical_pan := 0.0
+var _story_pan := 0.0
+var _hover_t: Array[float] = []
 var _grid: bool = false
 var _zoom: float = 1.0
 var _top_zoom: float = 1.0
@@ -63,12 +65,22 @@ var _hold_time := 0.0
 var _hover_slot := -1
 var _dwell := 0.0
 var _begin: Vector2
+var _last: Vector2
+var _dragging := false
+var _scrubbing := false
+var _can_pan := false
+var _mouse_down := false
 var resumable: Dictionary = {}
 
 
 func _make_background() -> Control:
 	_ocean = Ocean.new()
 	return _ocean
+
+
+func extend_background(inset: float) -> void:
+	super.extend_background(inset)
+	_position_islands()
 
 
 func _ready() -> void:
@@ -82,7 +94,9 @@ func _ready() -> void:
 			_regular = group
 		else:
 			_groups.append(group)
-	for i: int in range(PAGE_SIZE):
+	_hover_t.resize(MAX_ISLANDS)
+	_hover_t.fill(0.0)
+	for i: int in range(MAX_ISLANDS):
 		var tile := _item_button("Island%d" % i, TILE_SIZE)
 		tile.draw.connect(_island.bind(tile, i))
 		tile.mouse_entered.connect(_inspect.bind(i))
@@ -90,11 +104,13 @@ func _ready() -> void:
 		tile.button_down.connect(_look.bind(i))
 		_on_click(tile, _choose.bind(i))
 		_buttons.append(tile)
-	for i: int in range(2):
-		var page := _item_button("Page%d" % i, Vector2(142, HIT_HEIGHT))
-		page.draw.connect(_draw_page.bind(page, i))
-		_on_click(page, _set_page.bind(i))
-		_pages.append(page)
+	_track = Control.new()
+	_track.name = "SeaTrack"
+	_track.size = Vector2(286, HIT_HEIGHT)
+	_track.mouse_filter = MOUSE_FILTER_STOP
+	_track.mouse_default_cursor_shape = CURSOR_DRAG
+	_track.draw.connect(_draw_track)
+	add_child(_track)
 	_back = _item_button("Close", Vector2(140, HIT_HEIGHT))
 	_on_click(_back, closed.emit)
 	_back.draw.connect(_draw_back)
@@ -129,22 +145,45 @@ func _release(button: Button, action: Callable) -> void:
 func _notification(what: int) -> void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT,
 			NOTIFICATION_VISIBILITY_CHANGED, NOTIFICATION_PAUSED]:
-		_held = null
+		_cancel_gesture()
 		_keyboard_focus = false
-		_touch = -1
-		_hover_slot = -1
 
 
-func _slot_center(index: int, count: int) -> Vector2:
+func _travel_width() -> float:
+	return minf(size.x - 32.0, 1490.0 * _zoom)
+
+
+func _slot_center(index: int) -> Vector2:
+	var slot := index % PAGE_SIZE
+	var n := mini(PAGE_SIZE, _ids.size() - index + slot)
 	var mid := size * 0.5
+	if _ids.size() > PAGE_SIZE:
+		mid.x += (floorf(float(index) / PAGE_SIZE) - _pan.fraction) * _travel_width()
 	if _grid:
 		var step := minf(size.x * 0.225, 191.0 * _zoom)
-		var x := 0.0 if count == 3 and index == 2 else (-step if index % 2 == 0 else step)
-		return mid + Vector2(x, (-185.0 if index < 2 else 168.0) * _zoom)
+		var x := 0.0 if n == 3 and slot == 2 else (-step if slot % 2 == 0 else step)
+		return mid + Vector2(x, (-185.0 if slot < 2 else 168.0) * _zoom)
 	var span := minf(size.x - 82.0, 1450.0 * _zoom)
-	var dx := span * (0.30 if count == 3 else 0.246)
-	var height: float = [25.0, -84.0, 43.0, -53.0][index] if count == 4 else [29.0, -77.0, 35.0][index]
-	return mid + Vector2((index - (count - 1) * 0.5) * dx, height * _zoom)
+	var dx := span * (0.30 if n == 3 else 0.246)
+	var height: float = [25.0, -84.0, 43.0, -53.0][slot] if n == 4 else [29.0, -77.0, 35.0][slot]
+	return mid + Vector2((slot - (n - 1) * 0.5) * dx, height * _zoom)
+
+
+func _position_islands() -> void:
+	var edge := maxf(0, -_backdrop.offset_left)
+	for i: int in range(_buttons.size()):
+		var tile := _buttons[i]
+		var exists := i < _ids.size()
+		if exists:
+			var at := _slot_center(i)
+			_place_button(tile, at, _zoom)
+			# Fade a partial island as it leaves the screen.
+			var room := minf(at.x, size.x - at.x) + edge
+			tile.modulate.a = smoothstep(-68 * _zoom, 104 * _zoom, room)
+			exists = room > -68 * _zoom
+		tile.visible = exists
+	_track.queue_redraw()
+	queue_redraw()
 
 
 func _place_button(button: Button, center: Vector2, zoom: float) -> void:
@@ -165,15 +204,11 @@ func _arrange() -> void:
 		_place_button(group, Vector2(mid + (i - 0.5) * 172.0 * _top_zoom, ribbon), _top_zoom)
 	_place_button(_back, Vector2(98.0 * _top_zoom, ribbon), _top_zoom)
 	_place_button(_lens, Vector2(size.x - 166 * _top_zoom, ribbon), _top_zoom)
-	for i: int in range(_buttons.size()):
-		var tile := _buttons[i]
-		tile.visible = i < _ids.size()
-		if tile.visible:
-			_place_button(tile, _slot_center(i, _ids.size()), _zoom)
 	_footer = size.y - 78 * _top_zoom
-	for i: int in range(2):
-		_pages[i].visible = _route().size() > PAGE_SIZE
-		_place_button(_pages[i], Vector2((112 + 146 * i) * _top_zoom, _footer), _top_zoom)
+	_track.visible = _ids.size() > PAGE_SIZE
+	_track.scale = Vector2.ONE * _top_zoom
+	_track.position = (Vector2(185 * _top_zoom, _footer) - _track.size * _top_zoom * 0.5).round()
+	_position_islands()
 	_place_button(_sail, Vector2(size.x - 149 * _top_zoom, _footer), _top_zoom)
 	queue_redraw()
 
@@ -186,12 +221,12 @@ func present(number: int, progress: Progress) -> void:
 	for i: int in range(GROUPS.size()):
 		if number in GROUPS[i]:
 			_group_index = i
-	_optical_page = 0
-	_story_page = 0
+	_optical_pan = 0.0
+	_story_pan = 0.0
 	for i: int in range(Stage.NORMAL.size()):
 		if _progress.unlocked(Stage.NORMAL[i]) and not _progress.preview:
-			_story_page = floori(float(i) / PAGE_SIZE)
-	_set_page(floori(float(_route().find(number)) / PAGE_SIZE))
+			_story_pan = 1.0 if i >= PAGE_SIZE else 0.0
+	_load_route(1.0 if _route().find(number) >= PAGE_SIZE else 0.0)
 	show()
 
 
@@ -200,40 +235,42 @@ func _route() -> Array[int]:
 
 
 func _group(i: int) -> void:
+	if i == _group_index:
+		return
 	_group_index = i
-	_set_page(_story_page if i < 0 else (_optical_page if i == 0 else 0))
+	_load_route(_story_pan if i < 0 else (_optical_pan if i == 0 else 0.0))
 
 
-func _set_page(index: int) -> void:
-	_held = null
-	var route := _route()
-	_page = clampi(index, 0, floori(float(route.size() - 1) / PAGE_SIZE))
-	if _group_index == 0:
-		_optical_page = _page
-	elif _group_index == -1:
-		_story_page = _page
-	_ids = route.slice(_page * PAGE_SIZE, (_page + 1) * PAGE_SIZE)
+func _load_route(fraction: float) -> void:
+	_cancel_gesture()
+	_ids = _route()
+	_pan.jump(fraction)
+	_page = roundi(fraction)
 	_hover_t.fill(0.0)
 	_reveal = 0.0
 	_ocean.set_region(_group_index, _page)
 	_regular.queue_redraw()
-	for button: Button in _groups + _pages:
+	for button: Button in _groups:
 		button.queue_redraw()
 	for i: int in range(_buttons.size()):
 		var tile := _buttons[i]
 		tile.disabled = i >= _ids.size() or not _progress.unlocked(_ids[i])
 		tile.mouse_default_cursor_shape = CURSOR_ARROW if tile.disabled else CURSOR_POINTING_HAND
 		tile.queue_redraw()
+	_arrange()
+	_update_pan()
 	var auto := _current if _current in _ids else _recommended_id()
 	if _group_index < 0 and _progress.best.has(_current) and _recommended_id() > 0:
 		auto = _recommended_id()
-	_look(maxi(0, _ids.find(auto)))
-	_arrange()
+	if auto > 0 and _in_frame(_ids.find(auto)):
+		_look(_ids.find(auto))
+	else:
+		_look(_page * PAGE_SIZE)
 	_sync_sheet()
 
 
-# Each open atlas needs either one page of paintings or the route sheet.
-# Tiles redraw on every frame, so load resources only when the page changes.
+# Keep the open group ready while a finger drags across the old seam. Closing
+# the chart releases every portrait and the full-size tactical render target.
 func _sync_sheet() -> void:
 	_portraits.clear()
 	if _routes and is_visible_in_tree():
@@ -256,7 +293,7 @@ func _toggle_routes() -> void:
 # Travelling across the chart to the bottom button can briefly cross a
 # different island. Only a deliberate hover should move the destination.
 func _inspect(slot: int) -> void:
-	if _touch < 0 and _held == null:
+	if _touch < 0 and _held == null and not _mouse_down and not _pan.moving():
 		_hover_slot = slot
 		_dwell = 0.0
 
@@ -290,8 +327,9 @@ func _depart() -> void:
 func _recommended_id() -> int:
 	if _progress == null:
 		return -1
-	for id: int in _ids:
-		if id == Stage.PRACTICE or not _progress.unlocked(id):
+	for i: int in range(_ids.size()):
+		var id := _ids[i]
+		if not _in_frame(i) or id == Stage.PRACTICE or not _progress.unlocked(id):
 			continue
 		var cleared: int = _progress.endless_best if id == Stage.ENDLESS else _progress.best.get(id, 0)
 		if cleared == 0:
@@ -313,9 +351,7 @@ func _choose(index: int) -> void:
 
 func navigate(code: int) -> void:
 	_set_touch_guide(false)
-	_held = null
-	_touch = -1
-	_hover_slot = -1
+	_cancel_gesture()
 	match code:
 		KEY_L, KEY_ESCAPE: closed.emit()
 		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
@@ -327,15 +363,114 @@ func navigate(code: int) -> void:
 		KEY_UP, KEY_DOWN, KEY_V:
 			_group(posmod(_group_index + 1 + (-1 if code == KEY_UP else 1), GROUP_NAMES.size()) - 1)
 		KEY_LEFT, KEY_RIGHT:
-			if _route().size() > PAGE_SIZE:
-				_set_page(0 if code == KEY_LEFT else 1)
+			if _ids.size() > PAGE_SIZE:
+				_page = int(code == KEY_RIGHT)
+				_pan.jump(float(_page))
+				_update_pan()
+				_look(_page * PAGE_SIZE)
 		KEY_A, KEY_D:
-			_look(posmod(_focus + (-1 if code == KEY_A else 1), _ids.size()), true)
-		KEY_1, KEY_2, KEY_3, KEY_4:
-			_choose(code - KEY_1)
-		KEY_5, KEY_6, KEY_7, KEY_8:
-			if _page == 1:
-				_choose(code - KEY_5)
+			var i := posmod(_focus + (-1 if code == KEY_A else 1), _ids.size())
+			if not _in_frame(i):
+				_pan.glide(_pan.fraction + (_slot_center(i).x - size.x * 0.5) / _travel_width())
+			_look(i, true)
+		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8:
+			var slot := code - KEY_1
+			if is_equal_approx(_pan.fraction, 1.0) and slot < PAGE_SIZE:
+				slot += PAGE_SIZE
+			if _in_frame(slot):
+				_choose(slot)
+
+
+func _in_frame(i: int) -> bool:
+	if i < 0 or i >= _ids.size():
+		return false
+	var x := _slot_center(i).x
+	return minf(x, size.x - x) >= 90.0 * _zoom
+
+
+func _update_pan() -> void:
+	if _group_index == -1:
+		_story_pan = _pan.fraction
+	elif _group_index == 0:
+		_optical_pan = _pan.fraction
+	_page = roundi(_pan.fraction)
+	_ocean.set_pan(_pan.fraction)
+	_position_islands()
+	if _keyboard_focus or _in_frame(_focus):
+		return
+	# Keep departure tied to a visible destination even between regions.
+	var nearest := 0
+	var best := INF
+	for i: int in range(_ids.size()):
+		var distance := absf(_slot_center(i).x - size.x * 0.5)
+		if distance < best:
+			best = distance
+			nearest = i
+	_look(nearest)
+
+
+func _cancel_gesture() -> void:
+	_held = null
+	_touch = -1
+	_mouse_down = false
+	_hover_slot = -1
+	_dragging = false
+	_scrubbing = false
+	_can_pan = false
+	_pan.stop()
+
+
+func _begin_gesture(point: Vector2) -> void:
+	_hover_slot = -1
+	_begin = point
+	_last = point
+	_dragging = false
+	_scrubbing = _track.visible and _track.get_global_rect().has_point(point)
+	_can_pan = _track.visible and point.y > 100 * _top_zoom and point.y < _footer - 48 * _top_zoom
+	# Touching a moving island should brake the chart without sailing away.
+	if _can_pan and absf(_pan.velocity) > 0.15:
+		_dragging = true
+		_held = null
+	_pan.stop()
+	if _scrubbing:
+		_scrub(point)
+
+
+func _scrub(point: Vector2) -> void:
+	var local := _track.get_global_transform().affine_inverse() * point
+	_keyboard_focus = false
+	_pan.jump(inverse_lerp(60.0, _track.size.x - 60.0, local.x))
+	_update_pan()
+
+
+func _move_gesture(point: Vector2) -> void:
+	if _scrubbing:
+		_scrub(point)
+		return
+	var delta := point - _begin
+	if not _dragging:
+		if delta.length() < 10.0 * _zoom:
+			return
+		_held = null
+		if not _can_pan or absf(delta.x) < absf(delta.y):
+			return
+		_dragging = true
+		_keyboard_focus = false
+	if point.x != _last.x:
+		_pan.drag((_last.x - point.x) / _travel_width())
+		_last = point
+		_update_pan()
+
+
+func _end_gesture(point: Vector2) -> void:
+	_move_gesture(point)
+	if _dragging or _scrubbing:
+		_held = null
+		_pan.release()
+	_dragging = false
+	_scrubbing = false
+	_mouse_down = false
+	_touch = -1
 
 
 func _set_touch_guide(enabled: bool) -> void:
@@ -361,33 +496,54 @@ func _input(event: InputEvent) -> void:
 		return
 	# On cancellation the emulated mouse-up may arrive before touch-up.
 	if event.is_canceled():
-		_held = null
-		_touch = -1
-		_hover_slot = -1
+		_cancel_gesture()
 		return
 	if event is InputEventScreenTouch:
-		# Buttons receive the emulated mouse event first. Keep the raw touch
-		# for swipes, so a departing viewport cannot capture its finger ID.
+		# Button presses use the emulated mouse. Handle each physical drag
+		# exactly once, even if a second finger lands during the gesture.
 		get_viewport().set_input_as_handled()
-		if event.pressed and _touch == -1:
-			_hover_slot = -1
-			_touch = event.index
-			_begin = event.position
-		elif not event.pressed and event.index == _touch:
-			_touch = -1
-			var offset: Vector2 = event.position - _begin
-			if offset.length() > 24.0 * _zoom:
+		if event.pressed:
+			if _touch == -1:
+				_touch = event.index
+				_begin_gesture(event.position)
+			else:
 				_held = null
-			if absf(offset.x) > maxf(absf(offset.y) * 1.3, 72.0 * _zoom) and _route().size() > PAGE_SIZE:
-				_set_page(1 if offset.x < 0 else 0)
+		elif event.index == _touch:
+			_end_gesture(event.position)
 	elif event is InputEventScreenDrag and _touch == event.index:
-		if _begin.distance_to(event.position) > 24.0 * _zoom:
-			_held = null
+		_move_gesture(event.position)
+	elif event.device != InputEvent.DEVICE_ID_EMULATION and _touch < 0:
+		if event is InputEventMouseButton:
+			if event.button_index == MOUSE_BUTTON_LEFT:
+				if event.pressed:
+					_mouse_down = true
+					_begin_gesture(event.position)
+				elif _mouse_down:
+					_end_gesture(event.position)
+			elif event.pressed and _track.visible and event.button_index in [
+					MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT, MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+				var dir := -1.0 if event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_LEFT] else 1.0
+				_nudge(dir * event.factor * 0.12)
+		elif event is InputEventMouseMotion and _mouse_down:
+			_move_gesture(event.position)
+		elif event is InputEventPanGesture and _track.visible:
+			_nudge((event.delta.x if absf(event.delta.x) > absf(event.delta.y) else event.delta.y) * 0.035)
+
+
+func _nudge(amount: float) -> void:
+	_cancel_gesture()
+	_keyboard_focus = false
+	_pan.jump(_pan.fraction + amount)
+	_update_pan()
+	get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
+	if not _dragging and _pan.moving():
+		_pan.advance(delta)
+		_update_pan()
 	# Touch has no hover. A held island stays selected for inspection,
 	# while releasing a short tap still goes there directly.
 	if _touch >= 0 and _held in _buttons:
@@ -468,18 +624,26 @@ func _draw_lens() -> void:
 		Hud._key_badge(_lens, at + Vector2(38, 0), "M")
 
 
-func _draw_page(button: Button, i: int) -> void:
-	var active := i == _page
-	var ink := MINT if active else (CHART_GOLD if button.is_hovered() else WHITE)
-	var middle := button.size * 0.5 + Vector2(0.0, 2 if button.button_pressed else 0)
-	var side := -1.0 if i == 0 else 1.0
-	var title := "%s  %d–%d" % ["近海" if i == 0 else "远海", 1 + i * PAGE_SIZE, mini((i + 1) * PAGE_SIZE, _route().size())]
-	_words(button, middle, title, 18, ink)
-	if active:
-		_brush(button, middle + Vector2.DOWN * 19, 71.0, MINT, 2.4)
-	else:
-		var p := middle + Vector2.RIGHT * 59 * side
-		button.draw_polyline([p + Vector2(-4 * side, -6), p + Vector2(2 * side, 0), p + Vector2(-4 * side, 6)], ink, 2.6, true)
+func _draw_track() -> void:
+	# A miniature sailing line doubles as a thumb-sized scrubber. The bright
+	# interval follows the range on screen, including a partial crossing.
+	var y := _track.size.y * 0.5
+	var width := _track.size.x
+	var f := _pan.fraction
+	_words(_track, Vector2(26, y), "近海", 18, WHITE.lerp(MINT, 1.0 - f))
+	_words(_track, Vector2(width - 26, y), "远海", 18, WHITE.lerp(MINT, f))
+	var a := Vector2(60, y)
+	var b := Vector2(width - 60, y)
+	_track.draw_line(a, b, Color(MINT, 0.40), 2.0, true)
+	var p := a.lerp(b, f)
+	for i: int in range(_ids.size()):
+		var t := float(i) / (_ids.size() - 1)
+		var mark := a.lerp(b, t)
+		_track.draw_circle(mark, 3.0, Color(WHITE, 0.78 if _in_frame(i) else 0.32), true, -1, true)
+	_shine(_track, p, Vector2(23, 23), Color(MINT, 0.45))
+	_track.draw_circle(p, 11, DEEP, true, -1, true)
+	_track.draw_arc(p, 10, 0, TAU, 36, MINT, 1.8, true)
+	Hud._star(_track, p, 7.5, CHART_GOLD)
 
 
 func _name(id: int) -> String:
@@ -568,21 +732,17 @@ func _draw() -> void:
 	_words(self, Vector2(0, 15), _summary(focused), 18 if _touch_guide else 15, Color("#c1e5ec"))
 	var fw := get_theme_default_font().get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 	_item(self, Vector2(-fw * 0.5 - 29, -12), 44, ICONS[focused])
-	if not _pages[0].visible:
+	if not _track.visible:
 		var start := Vector2(-size.x * 0.5 / _top_zoom + 172, 0)
 		_words(self, start, "各岛可独立挑战" if _group_index == 2 else "机关海岛  ·  4 座", 17, MINT)
-	var start_number := _page * PAGE_SIZE + 1
-	var keys := "%d–%d" % [start_number, start_number + _ids.size() - 1]
-	if _page > 0:
-		keys += " 或 1–%d" % _ids.size()
-	var caption := "%s 直达   ·   A/D 选岛，回车启航   ·   V 换组" % keys
-	if _pages[0].visible:
-		caption += "   ·   ← → 翻页"
+	var caption := "数字键选岛   ·   A/D 查看，回车启航   ·   V 换组"
+	if _track.visible:
+		caption += "   ·   拖动浏览，← → 定位"
 	caption += "   ·   L 返回"
 	if _touch_guide:
 		caption = "轻点海岛出发    ·    长按查看详情"
-		if _pages[0].visible:
-			caption += "    ·    左右滑动翻页"
+		if _track.visible:
+			caption += "    ·    左右拖动探索群岛"
 	if _progress.preview:
 		caption += "    ·    试玩不存档"
 	_words(self, Vector2(0, 54), caption, 17 if _touch_guide else 14, Color("#b4dfea") if _touch_guide else Color("#a0cdde"))
@@ -593,10 +753,12 @@ func _draw_sea_lanes() -> void:
 	var rec_id := _recommended_id()
 	var count := _ids.size()
 	for i: int in range(count - 1):
-		if _grid and i % 2 == 1 and count == 4:
+		if _grid and i % 2 == 1:
 			continue
-		var ca := _slot_center(i, count) + Vector2.UP * 53.0 * _zoom
-		var cb := _slot_center(i + 1, count) + Vector2.UP * 53.0 * _zoom
+		var ca := _slot_center(i) + Vector2.UP * 53.0 * _zoom
+		var cb := _slot_center(i + 1) + Vector2.UP * 53.0 * _zoom
+		if cb.x < _backdrop.offset_left or ca.x > size.x - _backdrop.offset_left:
+			continue
 		var ctrl := (ca + cb) * 0.5 + Vector2(0, -172 if i % 2 == 0 else -135) * _zoom
 		var known := _progress.unlocked(_ids[i + 1])
 		var frontier := _ids[i + 1] == rec_id
@@ -630,7 +792,7 @@ func _island(tile: Button, i: int) -> void:
 	var ht := _hover_t[i]
 	var rec := id == _recommended_id() and not current and _group_index != 2
 	var tint := CHART_GOLD if rec else MINT
-	var enter := smoothstep(0.0, 0.72, _reveal - i * 0.082)
+	var enter := smoothstep(0.0, 0.72, _reveal - (i % PAGE_SIZE) * 0.082)
 	var lift := sin(_age * 1.7 + i * 1.5) * 2.0 + (1.0 - enter) * 11.0 - ht * 5.0
 	var center := Vector2(136, 103)
 	var pressing := tile.button_pressed and _held == tile
@@ -650,7 +812,7 @@ func _island(tile: Button, i: int) -> void:
 		_draw_motion(tile, id, _miniature(id), locked)
 	else:
 		var portrait: Texture2D = _portraits[id]
-		var span := portrait.get_size() * ((259.0 if _ids.size() == 4 else 281.0) / portrait.get_width())
+		var span := portrait.get_size() * ((259.0 if _ids.size() != 7 or i < PAGE_SIZE else 281.0) / portrait.get_width())
 		var shade := Color(0.55, 0.74, 0.85, 0.71) if locked else Color.WHITE
 		tile.draw_texture_rect(portrait, Rect2(MAP_CENTER - span * 0.5, span), false, shade)
 	tile.draw_set_transform(Vector2.ZERO)
@@ -660,7 +822,7 @@ func _island(tile: Button, i: int) -> void:
 	var title_color := Color("#c3dce7") if locked else (CHART_GOLD if i == _focus else WHITE)
 	var offset := Vector2(136, 225)
 	_shine(tile, offset + Vector2(0, 19), Vector2(166, 61), Color(DEEP, 0.92))
-	var number := _page * PAGE_SIZE + i + 1
+	var number := i + 1
 	var w := tile.get_theme_default_font().get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
 	var badge := offset + Vector2(-w * 0.5 - 11, 0)
 	_draw_number_badge(tile, badge, number, current, rec, locked, _island_accent(id))

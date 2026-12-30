@@ -72,7 +72,7 @@ func attach_view(island_art: Node3D) -> void:
 	emblem.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	emblem.tooltip_text = "这里好像藏着什么……连点三下试试"
 	emblem.pressed.connect(_tap_emblem)
-	layer.add_child(emblem)
+	hud.add_child(emblem)
 	hud.rotate.connect(camera.step_quadrant)
 	hud.deploy.connect(deploy)
 	hud.action.connect(action)

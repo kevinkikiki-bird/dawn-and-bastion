@@ -169,6 +169,13 @@ func _draw_mech_decor(button: Button, key_txt: String, accent: Color) -> void:
 		button.draw_line(Vector2(20, button.size.y - 7), Vector2(20 + (button.size.x - 40) * frac, button.size.y - 7), accent, 3.0, true)
 
 
+func set_side_inset(inset: float) -> void:
+	super.set_side_inset(inset)
+	voyage.extend_background(inset)
+	book.extend_background(inset)
+	choices.extend_background(inset)
+
+
 func _arrange() -> void:
 	super()
 	if _second == null:
