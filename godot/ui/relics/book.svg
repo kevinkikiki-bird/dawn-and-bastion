@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="coverGrad" x1="15%" y1="5%" x2="88%" y2="95%">
+      <stop offset="0%" stop-color="#58d6de"/>
+      <stop offset="48%" stop-color="#2894b5"/>
+      <stop offset="100%" stop-color="#1a5c85"/>
+    </linearGradient>
+    <linearGradient id="spineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#226e91"/>
+      <stop offset="55%" stop-color="#3db0c7"/>
+      <stop offset="100%" stop-color="#1a5378"/>
+    </linearGradient>
+    <linearGradient id="pagesGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffef5"/>
+      <stop offset="65%" stop-color="#fceec9"/>
+      <stop offset="100%" stop-color="#e3c794"/>
+    </linearGradient>
+    <linearGradient id="goldStar" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fff9c7"/>
+      <stop offset="45%" stop-color="#ffd859"/>
+      <stop offset="100%" stop-color="#e08922"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Cute peeking coral bookmark ribbon tail -->
+  <path d="M62 102 L62 120 L71 114 L80 120 L80 102 Z"
+        fill="#f77765" stroke="#6e381c" stroke-width="4.2" stroke-linejoin="round"/>
+
+  <!-- Back cover & chunky cream pages block -->
+  <path d="M22 26 C22 18, 28 14, 36 14 L98 14 C105 14, 108 19, 108 25 L108 98 C108 106, 102 112, 94 112 L34 112 C26 112, 22 106, 22 98 Z"
+        fill="url(#spineGrad)" stroke="#6b371b" stroke-width="5.2" stroke-linejoin="round"/>
+
+  <!-- Visible thick warm cream pages along bottom -->
+  <path d="M32 95 L98 95 C102 95, 104 97, 104 101 C104 105, 101 108, 96 108 L33 108 C28 108, 26 105, 26 101 C26 97, 28 95, 32 95 Z"
+        fill="url(#pagesGrad)" stroke="#6b371b" stroke-width="4.4" stroke-linejoin="round"/>
+  <path d="M34 102 L98 102" stroke="#d9b984" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Front plush teal-sapphire hardcover -->
+  <path d="M22 24 C22 17, 28 12, 36 12 L96 12 C102 12, 106 16, 106 22 L106 90 C106 96, 102 99, 96 99 L34 99 C26 99, 22 95, 22 89 Z"
+        fill="url(#coverGrad)" stroke="#6b371b" stroke-width="5.2" stroke-linejoin="round"/>
+
+  <!-- Soft spine ridge & bright aqua-mint specular bevel -->
+  <path d="M34 15 L34 96" stroke="#184e70" stroke-width="4.4" stroke-linecap="round" opacity="0.68"/>
+  <path d="M39 20 L93 20" stroke="#b5faff" stroke-width="4.2" stroke-linecap="round" opacity="0.78"/>
+  <path d="M98 30 L98 82" stroke="#75e3eb" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Chunky warm-gold spine clasps & outer corner brackets -->
+  <rect x="19" y="27" width="16" height="10" rx="4" fill="url(#goldStar)" stroke="#753c1d" stroke-width="3.8"/>
+  <rect x="19" y="72" width="16" height="10" rx="4" fill="url(#goldStar)" stroke="#753c1d" stroke-width="3.8"/>
+  <path d="M88 12 L98 12 C103 12, 106 15, 106 20 L106 30 L88 12 Z"
+        fill="url(#goldStar)" stroke="#753c1d" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M88 99 L98 99 C103 99, 106 96, 106 91 L106 81 L88 99 Z"
+        fill="url(#goldStar)" stroke="#753c1d" stroke-width="3.8" stroke-linejoin="round"/>
+
+  <!-- Bold, adorable centered golden 5-point star emblem on cover -->
+  <polygon points="70,30 78,47 97,50 83,63 87,82 70,73 53,82 57,63 43,50 62,47"
+           fill="url(#goldStar)" stroke="#753c1d" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="66" cy="52" r="4.8" fill="#fffee8" opacity="0.95"/>
+
+  <!-- Crisp tiny golden sparkle above top-right corner -->
+  <polygon points="113,8 116,15 123,18 116,21 113,28 110,21 103,18 110,15"
+           fill="#ffea78" stroke="#783e1d" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>

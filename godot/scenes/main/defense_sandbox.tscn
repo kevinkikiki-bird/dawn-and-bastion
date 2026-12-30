@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/defense/defense_sandbox.gd" id="1_defense"]
+[ext_resource type="PackedScene" path="res://scenes/main/illusion_bridge_sandbox.tscn" id="2_island"]
+[ext_resource type="Script" path="res://scenes/main/defense_sandbox_art.gd" id="3_art"]
+
+[node name="DefenseSandbox" type="Node3D"]
+script = ExtResource("1_defense")
+
+[node name="Island" parent="." instance=ExtResource("2_island")]
+
+[node name="Art" type="Node3D" parent="."]
+script = ExtResource("3_art")

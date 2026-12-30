@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Cheerful emerald goblin skin -->
+    <radialGradient id="goblinSkin" cx="44%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#a8e86b"/>
+      <stop offset="52%" stop-color="#60b542"/>
+      <stop offset="100%" stop-color="#2f782b"/>
+    </radialGradient>
+    <!-- Bright golden miner hard-hat -->
+    <linearGradient id="minerHelm" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bd"/>
+      <stop offset="38%" stop-color="#ffd24d"/>
+      <stop offset="78%" stop-color="#e38d22"/>
+      <stop offset="100%" stop-color="#ab5217"/>
+    </linearGradient>
+    <!-- Glowing cyan headlamp crystal -->
+    <radialGradient id="lampGem" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#9ff4ff"/>
+      <stop offset="80%" stop-color="#30b8f0"/>
+      <stop offset="100%" stop-color="#1b6cb5"/>
+    </radialGradient>
+    <!-- Leather vest & bandana -->
+    <linearGradient id="leatherVest" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#c97442"/>
+      <stop offset="60%" stop-color="#8f4627"/>
+      <stop offset="100%" stop-color="#5e2a17"/>
+    </linearGradient>
+    <linearGradient id="scarfRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff856e"/>
+      <stop offset="55%" stop-color="#e34436"/>
+      <stop offset="100%" stop-color="#a12020"/>
+    </linearGradient>
+    <linearGradient id="steelPick" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2fbff"/>
+      <stop offset="52%" stop-color="#9cb7cc"/>
+      <stop offset="100%" stop-color="#536e85"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Forged curved mining pickaxe held playfully over right shoulder -->
+  <g transform="rotate(18 370 250)">
+    <rect x="366" y="132" width="24" height="236" rx="11" fill="#a85e32" stroke="#5e2e16" stroke-width="7.5"/>
+    <path d="M376 144 L376 354" stroke="#d98c54" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    <path d="M300 166 C340 120, 418 118, 466 164 C422 152, 348 154, 300 166 Z"
+          fill="url(#steelPick)" stroke="#384e63" stroke-width="7.5" stroke-linejoin="round"/>
+    <path d="M326 148 C362 128, 404 128, 440 148" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+    <rect x="358" y="128" width="40" height="30" rx="8" fill="url(#minerHelm)" stroke="#753a19" stroke-width="6.5"/>
+  </g>
+
+  <!-- Cozy plump leather miner tunic & shoulders -->
+  <path d="M138 358 C142 308, 192 284, 256 284 C320 284, 370 308, 374 358 L364 432 C328 456, 184 456, 148 432 Z"
+        fill="url(#leatherVest)" stroke="#5c2b16" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Gold belt buckle & mining strap -->
+  <path d="M150 388 Q256 410 362 388 L358 416 Q256 436 154 416 Z"
+        fill="#592c17" stroke="#451f10" stroke-width="5"/>
+  <rect x="230" y="384" width="52" height="40" rx="10" fill="url(#minerHelm)" stroke="#733919" stroke-width="6.5"/>
+  <rect x="242" y="394" width="28" height="20" rx="5" fill="#7a421e"/>
+  <!-- Cheerful coral-red miner neckerchief -->
+  <path d="M168 300 Q256 346 344 300 Q332 346 256 364 Q180 346 168 300 Z"
+        fill="url(#scarfRed)" stroke="#75241d" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M254 350 L282 396 L246 388 L224 398 L244 350 Z"
+        fill="url(#scarfRed)" stroke="#75241d" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Big expressive pointed goblin ears -->
+  <path d="M154 224 C104 206, 62 214, 52 246 C74 268, 118 274, 158 264 Z"
+        fill="url(#goblinSkin)" stroke="#355e22" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M138 238 C108 232, 84 236, 72 246 C92 256, 118 258, 142 254 Z" fill="#a2de6f" opacity="0.65"/>
+  <path d="M358 224 C408 206, 450 214, 460 246 C438 268, 394 274, 354 264 Z"
+        fill="url(#goblinSkin)" stroke="#355e22" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M374 238 C404 232, 428 236, 440 246 C420 256, 394 258, 370 254 Z" fill="#8fd45d" opacity="0.60"/>
+
+  <!-- Plump rounded goblin face -->
+  <ellipse cx="256" cy="236" rx="108" ry="90" fill="url(#goblinSkin)" stroke="#355e22" stroke-width="8.5"/>
+  <!-- Cute mischievous glossy amber eyes -->
+  <ellipse cx="212" cy="238" rx="20" ry="23" fill="#fff9e0" stroke="#355e22" stroke-width="5.5"/>
+  <ellipse cx="300" cy="238" rx="20" ry="23" fill="#fff9e0" stroke="#355e22" stroke-width="5.5"/>
+  <circle cx="215" cy="240" r="12.5" fill="#422114"/>
+  <circle cx="297" cy="240" r="12.5" fill="#422114"/>
+  <circle cx="210" cy="233" r="5" fill="#ffffff"/>
+  <circle cx="292" cy="233" r="5" fill="#ffffff"/>
+  <!-- Rosy blush & playful cheeky toothed grin -->
+  <ellipse cx="174" cy="264" rx="17" ry="10" fill="#ff826e" opacity="0.65"/>
+  <ellipse cx="338" cy="264" rx="17" ry="10" fill="#ff826e" opacity="0.65"/>
+  <ellipse cx="256" cy="252" rx="14" ry="10" fill="#82cf55" stroke="#3b6b25" stroke-width="4.5"/>
+  <path d="M214 276 Q256 306 298 276 Q256 286 214 276 Z" fill="#6b241c" stroke="#3d1b14" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="228,278 237,292 246,281" fill="#fffef2"/>
+  <polygon points="284,278 275,292 266,281" fill="#fffef2"/>
+
+  <!-- Bright golden miner hard-hat with crest ridge & glowing cyan headlamp! -->
+  <path d="M138 192 C142 104, 194 64, 256 64 C318 64, 370 104, 374 192 Z"
+        fill="url(#minerHelm)" stroke="#753a19" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Helmet central ridge & sunlit highlight -->
+  <path d="M232 68 C236 52, 276 52, 280 68 L284 134 L228 134 Z"
+        fill="url(#minerHelm)" stroke="#753a19" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M168 158 C176 112, 204 88, 232 82" fill="none" stroke="#fffbe0" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+  <!-- Curved protective helmet brim -->
+  <path d="M118 196 Q256 164 394 196 Q388 218 256 204 Q124 218 118 196 Z"
+        fill="url(#minerHelm)" stroke="#753a19" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Glowing cyan miner headlamp mounted on brow -->
+  <circle cx="256" cy="144" r="34" fill="url(#minerHelm)" stroke="#753a19" stroke-width="7"/>
+  <circle cx="256" cy="144" r="23" fill="url(#lampGem)" stroke="#296199" stroke-width="5"/>
+  <circle cx="248" cy="136" r="8" fill="#ffffff" opacity="0.92"/>
+
+  <!-- Cute floating golden sparkles -->
+  <polygon points="88,116 95,132 111,139 95,146 88,162 81,146 65,139 81,132"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="436,348 442,361 455,367 442,373 436,386 430,373 417,367 430,361"
+           fill="#a8f5ff" stroke="#2c639c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="114" cy="368" r="8.5" fill="#ffe770" stroke="#85431c" stroke-width="4"/>
+</svg>

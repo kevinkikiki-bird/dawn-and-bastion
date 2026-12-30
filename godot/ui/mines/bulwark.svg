@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Glazed sea-teal ceramic seawall enamel -->
+    <linearGradient id="tealGlaze" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#58d5dd"/>
+      <stop offset="42%" stop-color="#23889e"/>
+      <stop offset="100%" stop-color="#114764"/>
+    </linearGradient>
+    <linearGradient id="tealDeep" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2a7994"/>
+      <stop offset="55%" stop-color="#144d69"/>
+      <stop offset="100%" stop-color="#0b2d45"/>
+    </linearGradient>
+    <!-- Sculpted cream-ivory scallop shell ridges -->
+    <linearGradient id="shellCream" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="48%" stop-color="#f5e9d2"/>
+      <stop offset="100%" stop-color="#c9b492"/>
+    </linearGradient>
+    <!-- Weathered coastal breakwater limestone masonry -->
+    <linearGradient id="seaStone" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#e3ded2"/>
+      <stop offset="55%" stop-color="#b4afa3"/>
+      <stop offset="100%" stop-color="#767a7e"/>
+    </linearGradient>
+    <!-- Warm storybook burnished nautical gold -->
+    <linearGradient id="bulwarkGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="38%" stop-color="#ffd252"/>
+      <stop offset="78%" stop-color="#de8b20"/>
+      <stop offset="100%" stop-color="#9e4d12"/>
+    </linearGradient>
+    <!-- Luminous cream-rose sea pearl -->
+    <radialGradient id="pearlOrb" cx="36%" cy="32%" r="62%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fff6e6"/>
+      <stop offset="76%" stop-color="#f0cfb0"/>
+      <stop offset="100%" stop-color="#b8886e"/>
+    </radialGradient>
+    <!-- Bright seafoam splash curl -->
+    <linearGradient id="seaFoam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6ffff"/>
+      <stop offset="58%" stop-color="#7debe8"/>
+      <stop offset="100%" stop-color="#2faeb8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle frothy seafoam curling gently at the breakwater footing -->
+  <path d="M54 416 C74 388, 120 390, 146 410 C176 392, 224 396, 256 414 C288 396, 336 392, 366 410 C392 390, 438 388, 458 416 C452 444, 412 456, 358 456 L154 456 C100 456, 60 444, 54 416 Z"
+        fill="url(#seaFoam)" stroke="#1b5c74" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M88 424 C122 414, 152 424, 184 422 M328 422 C360 424, 390 414, 424 424"
+        fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Sturdy stepped coastal masonry breakwater plinth -->
+  <path d="M86 356 L426 356 L440 412 C440 428, 424 438, 400 438 L112 438 C88 438, 72 428, 72 412 Z"
+        fill="url(#seaStone)" stroke="#244459" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M104 374 L408 374" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Masonry mortar block joints -->
+  <g stroke="#546775" stroke-width="5" stroke-linecap="round" opacity="0.72">
+    <line x1="172" y1="364" x2="168" y2="432"/>
+    <line x1="256" y1="364" x2="256" y2="432"/>
+    <line x1="340" y1="364" x2="344" y2="432"/>
+  </g>
+
+  <!-- Corner glazed deep-teal mooring bastions with golden caps -->
+  <rect x="74" y="216" width="60" height="148" rx="18" fill="url(#tealDeep)" stroke="#193b52" stroke-width="8"/>
+  <rect x="378" y="216" width="60" height="148" rx="18" fill="url(#tealDeep)" stroke="#193b52" stroke-width="8"/>
+  <rect x="68" y="202" width="72" height="28" rx="12" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="7"/>
+  <rect x="372" y="202" width="72" height="28" rx="12" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="7"/>
+  <circle cx="104" cy="186" r="19" fill="url(#shellCream)" stroke="#2b556e" stroke-width="6.5"/>
+  <circle cx="408" cy="186" r="19" fill="url(#shellCream)" stroke="#2b556e" stroke-width="6.5"/>
+
+  <!-- Main arched glazed sea-teal seawall shield body -->
+  <path d="M112 362 L112 206 C112 146, 174 106, 256 106 C338 106, 400 146, 400 206 L400 362 Z"
+        fill="url(#tealGlaze)" stroke="#193d54" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Sculpted cream-ivory fanning scallop-shell ribs across the shield -->
+  <g fill="url(#shellCream)" stroke="#24536e" stroke-width="7" stroke-linejoin="round">
+    <path d="M136 356 L128 214 C128 188, 152 174, 172 190 L182 356 Z"/>
+    <path d="M188 356 L186 168 C190 142, 222 134, 234 156 L232 356 Z"/>
+    <path d="M234 356 L234 138 C242 118, 270 118, 278 138 L278 356 Z"/>
+    <path d="M324 356 L326 168 C322 142, 290 134, 278 156 L280 356 Z"/>
+    <path d="M376 356 L384 214 C384 188, 360 174, 340 190 L330 356 Z"/>
+  </g>
+  <!-- Crisp shell-rib specular gleam lines -->
+  <g stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.78">
+    <line x1="150" y1="204" x2="154" y2="338"/>
+    <line x1="208" y1="164" x2="208" y2="338"/>
+    <line x1="256" y1="142" x2="256" y2="338"/>
+    <line x1="304" y1="164" x2="304" y2="338"/>
+  </g>
+
+  <!-- Arched golden wave-coping trim along crest -->
+  <path d="M116 200 C138 148, 192 118, 256 118 C320 118, 374 148, 396 200"
+        fill="none" stroke="url(#bulwarkGold)" stroke-width="18" stroke-linecap="round"/>
+  <path d="M116 200 C138 148, 192 118, 256 118 C320 118, 374 148, 396 200"
+        fill="none" stroke="#6e3a16" stroke-width="24" stroke-linecap="round" opacity="0.22"/>
+  <path d="M148 164 C180 138, 218 126, 256 126"
+        fill="none" stroke="#fffad6" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Golden crown cradle & glowing sea-pearl crowning the center arch -->
+  <path d="M206 116 C214 96, 298 96, 306 116 L296 134 L216 134 Z"
+        fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="88" r="44" fill="url(#pearlOrb)" stroke="#6e3a16" stroke-width="8"/>
+  <ellipse cx="240" cy="73" rx="14" ry="10" transform="rotate(-32 240 73)" fill="#ffffff" opacity="0.92"/>
+
+  <!-- Front dark-teal escutcheon & sculpted burnished-gold nautical anchor -->
+  <circle cx="256" cy="264" r="78" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="8"/>
+  <circle cx="256" cy="264" r="62" fill="url(#tealDeep)" stroke="#17384d" stroke-width="6"/>
+  <!-- Golden anchor inside medallion (solid shapes so gradients render sharply at all sizes) -->
+  <circle cx="256" cy="222" r="13" fill="none" stroke="#ffd85c" stroke-width="8.5"/>
+  <rect x="220" y="238" width="72" height="12" rx="6" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="3.5"/>
+  <rect x="249" y="230" width="14" height="78" rx="6" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="3.5"/>
+  <path d="M214 276 C220 306, 240 314, 256 314 C272 314, 292 306, 298 276"
+        fill="none" stroke="url(#bulwarkGold)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="202,275 227,265 221,290" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="310,275 285,265 291,290" fill="url(#bulwarkGold)" stroke="#6e3a16" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="234" y="241" width="44" height="4" rx="2" fill="#fffad6" opacity="0.88"/>
+
+  <!-- Cute floating golden & seafoam sparkles -->
+  <polygon points="94,116 101,132 117,139 101,146 94,162 87,146 71,139 87,132"
+           fill="#ffe770" stroke="#7d4117" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="418,118 425,133 440,140 425,147 418,162 411,147 396,140 411,133"
+           fill="#a6faff" stroke="#1e5d75" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="348" cy="74" r="10" fill="#ffe770" stroke="#7d4117" stroke-width="4"/>
+</svg>

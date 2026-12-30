@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Chunky forged dark-iron mortar cannon -->
+    <linearGradient id="mortarIron" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#7c879c"/>
+      <stop offset="45%" stop-color="#474f61"/>
+      <stop offset="100%" stop-color="#272c38"/>
+    </linearGradient>
+    <!-- Glowing incandescent molten cannonball & muzzle flame -->
+    <radialGradient id="lavaBall" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fffee6"/>
+      <stop offset="32%" stop-color="#ffdc59"/>
+      <stop offset="70%" stop-color="#ff6b20"/>
+      <stop offset="100%" stop-color="#bd1f1a"/>
+    </radialGradient>
+    <!-- Sculpted warm storybook gold bands & carriage studs -->
+    <linearGradient id="mortarGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff7bd"/>
+      <stop offset="40%" stop-color="#ffd452"/>
+      <stop offset="78%" stop-color="#e38d22"/>
+      <stop offset="100%" stop-color="#ab5015"/>
+    </linearGradient>
+    <!-- Terracotta volcanic fortress carriage -->
+    <linearGradient id="carriageRed" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f28966"/>
+      <stop offset="55%" stop-color="#c94b36"/>
+      <stop offset="100%" stop-color="#872620"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Playful molten puff & sparks bursting from the angled mortar muzzle (upper-right) -->
+  <path d="M312 126 C332 76, 384 58, 424 88 C394 104, 388 128, 412 152 C380 156, 356 174, 344 202 Z"
+        fill="url(#lavaBall)" stroke="#7c3519" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="348" cy="148" r="58" fill="url(#lavaBall)" stroke="#7c3519" stroke-width="8"/>
+  <ellipse cx="332" cy="130" rx="20" ry="13" transform="rotate(-35 332 130)" fill="#ffffff" opacity="0.82"/>
+
+  <!-- Chunky forged-iron mortar cannon barrel pitched upward at ~40 deg -->
+  <g transform="rotate(-38 236 254)">
+    <!-- Heavy breech dome & cannon body -->
+    <ellipse cx="148" cy="254" rx="76" ry="88" fill="url(#mortarIron)" stroke="#33394a" stroke-width="9"/>
+    <path d="M148 164 L322 146 L322 362 L148 344 Z"
+          fill="url(#mortarIron)" stroke="#33394a" stroke-width="9" stroke-linejoin="round"/>
+    <!-- Steel sheen along top slope -->
+    <path d="M156 184 L306 168 L306 202 L156 212 Z" fill="#a8b8cf" opacity="0.52"/>
+    <path d="M172 192 L292 179" stroke="#e6f2ff" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+    <!-- Glowing magma side furnace slit -->
+    <rect x="206" y="238" width="66" height="24" rx="10" fill="url(#lavaBall)" stroke="#753319" stroke-width="5.5"/>
+    <!-- Sculpted gold reinforcement waist collar -->
+    <rect x="192" y="156" width="32" height="196" rx="13" fill="url(#mortarGold)" stroke="#753a19" stroke-width="7.5"/>
+    <path d="M204 176 L204 332" stroke="#fff9cc" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+    <!-- Flared bright-gold muzzle collar lip -->
+    <rect x="302" y="132" width="44" height="244" rx="18" fill="url(#mortarGold)" stroke="#753a19" stroke-width="8"/>
+    <path d="M320 156 L320 352" stroke="#fff9cc" stroke-width="6" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- Sturdy terracotta-and-gold volcanic bastion carriage base -->
+  <path d="M84 378 C86 350, 114 334, 148 334 L364 334 C398 334, 426 350, 428 378 L434 422 C434 442, 414 454, 386 454 L126 454 C98 454, 78 442, 78 422 Z"
+        fill="url(#carriageRed)" stroke="#6e281d" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M108 352 L396 352" stroke="#ffb899" stroke-width="5.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Sturdy rounded side recoil wheel & golden trunnion hub -->
+  <circle cx="192" cy="364" r="64" fill="url(#mortarGold)" stroke="#753a19" stroke-width="8"/>
+  <circle cx="192" cy="364" r="42" fill="url(#mortarIron)" stroke="#33394a" stroke-width="6.5"/>
+  <circle cx="192" cy="364" r="20" fill="url(#mortarGold)" stroke="#753a19" stroke-width="5.5"/>
+  <circle cx="186" cy="358" r="6" fill="#fffde6"/>
+
+  <!-- Stacked glowing magma cannonballs nestled beside the base -->
+  <circle cx="348" cy="382" r="38" fill="url(#lavaBall)" stroke="#783219" stroke-width="7"/>
+  <circle cx="337" cy="370" r="10" fill="#ffffff" opacity="0.82"/>
+  <circle cx="386" cy="408" r="32" fill="url(#lavaBall)" stroke="#783219" stroke-width="6.5"/>
+  <circle cx="377" cy="398" r="8" fill="#ffffff" opacity="0.80"/>
+
+  <!-- Golden star emblem on carriage front -->
+  <polygon points="274,368 283,385 302,389 288,402 291,421 274,412 257,421 260,402 246,389 265,385"
+           fill="url(#mortarGold)" stroke="#753a19" stroke-width="5.5" stroke-linejoin="round"/>
+
+  <!-- Cute floating golden & ember sparkles -->
+  <polygon points="104,132 112,150 130,158 112,166 104,184 96,166 78,158 96,150"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="436,216 443,231 458,238 443,245 436,260 429,245 414,238 429,231"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="294" cy="70" r="11" fill="#ffad3b" stroke="#85431c" stroke-width="4.5"/>
+  <circle cx="440" cy="144" r="9.5" fill="#ff8429" stroke="#85431c" stroke-width="4"/>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Frost marble & glacial sapphire stone tower -->
+    <linearGradient id="snowStone" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="46%" stop-color="#def4ff"/>
+      <stop offset="100%" stop-color="#96c7eb"/>
+    </linearGradient>
+    <linearGradient id="sapphireBody" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#6cc4ff"/>
+      <stop offset="50%" stop-color="#2f7fd1"/>
+      <stop offset="100%" stop-color="#1b4d96"/>
+    </linearGradient>
+    <!-- Radiant icy crystal petals & star core -->
+    <radialGradient id="frostGem" cx="42%" cy="36%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="36%" stop-color="#c4f9ff"/>
+      <stop offset="74%" stop-color="#42c4ff"/>
+      <stop offset="100%" stop-color="#2366c4"/>
+    </radialGradient>
+    <linearGradient id="icePetal" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#c4f4ff"/>
+      <stop offset="100%" stop-color="#4daef2"/>
+    </linearGradient>
+    <!-- Sculpted warm storybook gold trims -->
+    <linearGradient id="frostGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="40%" stop-color="#ffd452"/>
+      <stop offset="78%" stop-color="#e38f22"/>
+      <stop offset="100%" stop-color="#ad5217"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Plump faceted snow-marble tower base & plinth -->
+  <path d="M126 394 C126 378, 140 370, 158 370 L354 370 C372 370, 386 378, 386 394 L396 432 C396 450, 380 458, 360 458 L152 458 C132 458, 116 450, 116 432 Z"
+        fill="url(#snowStone)" stroke="#2c639c" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M142 386 L332 386" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.86"/>
+
+  <!-- Tapered glacial marble watchtower shaft with sapphire ice buttresses -->
+  <path d="M174 238 L338 238 L358 376 L154 376 Z"
+        fill="url(#snowStone)" stroke="#2c639c" stroke-width="8.5" stroke-linejoin="round"/>
+  <polygon points="180,246 244,246 236,368 162,368" fill="#ffffff" opacity="0.65"/>
+  <!-- Faceted sapphire side crystal fins -->
+  <polygon points="132,374 148,256 176,272 174,374" fill="url(#sapphireBody)" stroke="#26548a" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="380,374 364,256 336,272 338,374" fill="url(#sapphireBody)" stroke="#26548a" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Warm gold waist collar -->
+  <rect x="142" y="352" width="228" height="28" rx="12" fill="url(#frostGold)" stroke="#753a19" stroke-width="7"/>
+  <path d="M164 362 L322 362" stroke="#fff9cc" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Glowing frosted diamond window in center of shaft -->
+  <polygon points="256,266 286,306 256,346 226,306"
+           fill="url(#frostGem)" stroke="#2c639c" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="249" cy="298" r="8" fill="#ffffff" opacity="0.90"/>
+
+  <!-- Sapphire-and-gold crystal chalice crown -->
+  <path d="M132 210 L380 210 L346 258 L166 258 Z"
+        fill="url(#sapphireBody)" stroke="#26548a" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="126" y="198" width="260" height="28" rx="13" fill="url(#frostGold)" stroke="#753a19" stroke-width="7.5"/>
+  <path d="M148 208 L340 208" stroke="#fff9cc" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Flaring frosted crystal petals cradling the starlight emitter -->
+  <polygon points="164,204 116,116 178,136 206,204"
+           fill="url(#icePetal)" stroke="#2c639c" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="348,204 396,116 334,136 306,204"
+           fill="url(#icePetal)" stroke="#2c639c" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="124,126 172,142 184,186 154,174" fill="#ffffff" opacity="0.72"/>
+
+  <!-- Radiant floating frost-star diamond crystal crowning the tower -->
+  <polygon points="256,42 322,124 256,204 190,124"
+           fill="url(#frostGem)" stroke="#2c639c" stroke-width="8.5" stroke-linejoin="round"/>
+  <polygon points="256,50 198,124 256,196" fill="#e6fcff" opacity="0.58"/>
+  <polygon points="256,82 268,112 298,124 268,136 256,166 244,136 214,124 244,112"
+           fill="#ffffff" opacity="0.94"/>
+  <circle cx="240" cy="104" r="9" fill="#ffffff"/>
+
+  <!-- Cute floating golden & frost sparkles -->
+  <polygon points="94,162 101,177 116,184 101,191 94,206 87,191 72,184 87,177"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="418,162 425,177 440,184 425,191 418,206 411,191 396,184 411,177"
+           fill="#d4f9ff" stroke="#2c639c" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="384,64 390,76 402,82 390,88 384,100 378,88 366,82 378,76"
+           fill="#ffe770" stroke="#85431c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="116" cy="316" r="8.5" fill="#c7f5ff" stroke="#2c639c" stroke-width="4"/>
+</svg>

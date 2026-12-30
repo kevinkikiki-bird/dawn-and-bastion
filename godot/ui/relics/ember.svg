@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 余烬灯笼 (Ember Lantern): warm swaying bronze-gold lantern cradling a molten-orange flame -->
+    <linearGradient id="bronzeBody" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#ffd570"/>
+      <stop offset="36%" stop-color="#d47d2a"/>
+      <stop offset="76%" stop-color="#873e1c"/>
+      <stop offset="100%" stop-color="#522116"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fff8c4"/>
+      <stop offset="40%" stop-color="#ffd254"/>
+      <stop offset="78%" stop-color="#e38820"/>
+      <stop offset="100%" stop-color="#9e4516"/>
+    </linearGradient>
+    <radialGradient id="glassGlow" cx="50%" cy="52%" r="55%">
+      <stop offset="0%" stop-color="#fffee0"/>
+      <stop offset="32%" stop-color="#ffd24d"/>
+      <stop offset="70%" stop-color="#ff741f"/>
+      <stop offset="100%" stop-color="#b82414"/>
+    </radialGradient>
+    <linearGradient id="flameHeart" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fff07a"/>
+      <stop offset="80%" stop-color="#ff831f"/>
+      <stop offset="100%" stop-color="#e03212"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Slight charming swaying tilt -->
+  <g transform="rotate(-7 256 120)">
+    <!-- Hanging bronze ring & bail handle -->
+    <circle cx="256" cy="74" r="28" fill="none" stroke="#5e2715" stroke-width="20"/>
+    <circle cx="256" cy="74" r="28" fill="none" stroke="url(#goldRim)" stroke-width="11"/>
+    <path d="M168 176 C168 106, 344 106, 344 176" fill="none" stroke="#5e2715" stroke-width="18" stroke-linecap="round"/>
+    <path d="M168 176 C168 106, 344 106, 344 176" fill="none" stroke="url(#goldRim)" stroke-width="9.5" stroke-linecap="round"/>
+
+    <!-- Domed storybook roof cap & chimney vent -->
+    <path d="M150 182 C164 134, 210 112, 256 112 C302 112, 348 134, 362 182 Z"
+          fill="url(#bronzeBody)" stroke="#542114" stroke-width="8.5" stroke-linejoin="round"/>
+    <path d="M180 168 C196 136, 224 124, 252 124" fill="none" stroke="#ffe699" stroke-width="6.5" stroke-linecap="round" opacity="0.72"/>
+    <!-- Flared golden eaves collar -->
+    <rect x="134" y="172" width="244" height="32" rx="16"
+          fill="url(#goldRim)" stroke="#6e3315" stroke-width="8"/>
+    <rect x="150" y="179" width="212" height="9" rx="4.5" fill="#fff9d1" opacity="0.78"/>
+
+    <!-- Glowing molten-amber lantern glass chamber -->
+    <path d="M160 204 L352 204 L334 388 L178 388 Z"
+          fill="url(#glassGlow)" stroke="#6e2912" stroke-width="8.5" stroke-linejoin="round"/>
+
+    <!-- Living dancing ember flame silhouette inside glass -->
+    <path d="M256 226 C278 262, 304 282, 298 326 C294 358, 276 376, 256 376 C230 376, 210 352, 214 318 C218 286, 236 274, 232 254 C244 260, 248 242, 256 226 Z"
+          fill="url(#flameHeart)" stroke="#d94214" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M256 266 C270 290, 278 308, 274 334 C271 352, 264 362, 256 362 C244 362, 236 348, 238 328 C240 306, 248 286, 256 266 Z"
+          fill="#ffffff" opacity="0.90"/>
+
+    <!-- Sculpted wrought-gold vertical cage ribs framing the glass -->
+    <path d="M210 204 L218 388 M302 204 L294 388" stroke="#6e3315" stroke-width="18" stroke-linecap="round"/>
+    <path d="M210 204 L218 388 M302 204 L294 388" stroke="url(#goldRim)" stroke-width="9.5" stroke-linecap="round"/>
+    <!-- Curved glass sheen lines -->
+    <path d="M180 226 L190 318" stroke="#fffbe6" stroke-width="6.5" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Heavy stepped bronze & gold pedestal foot -->
+    <rect x="148" y="380" width="216" height="32" rx="15"
+          fill="url(#goldRim)" stroke="#6e3315" stroke-width="8"/>
+    <path d="M174 412 L338 412 L316 446 C300 456, 212 456, 196 446 Z"
+          fill="url(#bronzeBody)" stroke="#542114" stroke-width="8" stroke-linejoin="round"/>
+    <circle cx="256" cy="454" r="15" fill="url(#goldRim)" stroke="#6e3315" stroke-width="6"/>
+  </g>
+
+  <!-- Floating rising molten ember sparks & golden star glints -->
+  <polygon points="104,132 112,150 130,158 112,166 104,184 96,166 78,158 96,150"
+           fill="#ffe873" stroke="#853d16" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="416,164 424,182 442,190 424,198 416,216 408,198 390,190 408,182"
+           fill="#ffad42" stroke="#853d16" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="96" cy="296" r="11" fill="#ff9e36" stroke="#803414" stroke-width="4.5"/>
+  <circle cx="418" cy="316" r="10" fill="#ffe066" stroke="#803414" stroke-width="4.5"/>
+  <circle cx="384" cy="116" r="8" fill="#ff7426" stroke="#7a2c12" stroke-width="4"/>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Cute berry-magenta & royal-violet nether wing bat -->
+    <radialGradient id="batBody" cx="44%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#ff99d6"/>
+      <stop offset="42%" stop-color="#d93b94"/>
+      <stop offset="82%" stop-color="#871c78"/>
+      <stop offset="100%" stop-color="#4e1257"/>
+    </radialGradient>
+    <linearGradient id="wingMembrane" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f288cc"/>
+      <stop offset="48%" stop-color="#a832a8"/>
+      <stop offset="100%" stop-color="#541a78"/>
+    </linearGradient>
+    <linearGradient id="wingArm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffe785"/>
+      <stop offset="55%" stop-color="#f2a238"/>
+      <stop offset="100%" stop-color="#b5591c"/>
+    </linearGradient>
+    <radialGradient id="eyeGold" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fffee6"/>
+      <stop offset="45%" stop-color="#ffda59"/>
+      <stop offset="100%" stop-color="#e3791e"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sweeping scalloped playful nether bat wings -->
+  <!-- Left Wing -->
+  <path d="M188 242 C140 162, 72 132, 46 168 C68 202, 70 248, 56 296 C92 276, 124 282, 134 316 C158 292, 184 294, 200 322 Z"
+        fill="url(#wingMembrane)" stroke="#591e6b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M182 246 C140 184, 92 162, 66 176" fill="none" stroke="#ffc2eb" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M188 260 C150 236, 110 248, 86 276" fill="none" stroke="#d97ee8" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+  <!-- Gold wing clasp stud -->
+  <circle cx="118" cy="176" r="14" fill="url(#wingArm)" stroke="#753a19" stroke-width="5.5"/>
+  <circle cx="114" cy="172" r="4.5" fill="#fffbe0"/>
+
+  <!-- Right Wing -->
+  <path d="M324 242 C372 162, 440 132, 466 168 C444 202, 442 248, 456 296 C420 276, 388 282, 378 316 C354 292, 328 294, 312 322 Z"
+        fill="url(#wingMembrane)" stroke="#591e6b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M330 246 C372 184, 420 162, 446 176" fill="none" stroke="#ffc2eb" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+  <path d="M324 260 C362 236, 402 248, 426 276" fill="none" stroke="#d97ee8" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+  <circle cx="394" cy="176" r="14" fill="url(#wingArm)" stroke="#753a19" stroke-width="5.5"/>
+  <circle cx="390" cy="172" r="4.5" fill="#fffbe0"/>
+
+  <!-- Cute big flared triangular bat ears -->
+  <path d="M188 192 C164 128, 174 78, 206 76 C234 94, 242 138, 240 176 Z"
+        fill="url(#batBody)" stroke="#591e6b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M196 170 C186 134, 192 104, 206 98 C220 112, 224 142, 222 166 Z" fill="#ffb8e6" opacity="0.78"/>
+
+  <path d="M324 192 C348 128, 338 78, 306 76 C278 94, 270 138, 272 176 Z"
+        fill="url(#batBody)" stroke="#591e6b" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M316 170 C326 134, 320 104, 306 98 C292 112, 288 142, 290 166 Z" fill="#ffb8e6" opacity="0.72"/>
+
+  <!-- Plump round fluffy nether bat body -->
+  <ellipse cx="256" cy="276" rx="94" ry="102" fill="url(#batBody)" stroke="#591e6b" stroke-width="8.5"/>
+  <!-- Soft pastel lavender belly tuft & tiny feet -->
+  <ellipse cx="256" cy="322" rx="56" ry="44" fill="#f7b2e6" opacity="0.58"/>
+  <ellipse cx="222" cy="380" rx="16" ry="11" fill="url(#wingArm)" stroke="#753a19" stroke-width="5.5"/>
+  <ellipse cx="290" cy="380" rx="16" ry="11" fill="url(#wingArm)" stroke="#753a19" stroke-width="5.5"/>
+
+  <!-- Cute golden crescent crown gem on forehead -->
+  <polygon points="256,192 268,214 256,232 244,214"
+           fill="url(#wingArm)" stroke="#753a19" stroke-width="5.5" stroke-linejoin="round"/>
+  <circle cx="253" cy="210" r="4" fill="#fffee6"/>
+
+  <!-- Big bright glowing golden eyes, blush cheeks & tiny cute vampire fangs -->
+  <ellipse cx="216" cy="264" rx="22" ry="26" fill="url(#eyeGold)" stroke="#521a5e" stroke-width="6"/>
+  <ellipse cx="296" cy="264" rx="22" ry="26" fill="url(#eyeGold)" stroke="#521a5e" stroke-width="6"/>
+  <ellipse cx="218" cy="266" rx="10" ry="14" fill="#3b1245"/>
+  <ellipse cx="294" cy="266" rx="10" ry="14" fill="#3b1245"/>
+  <circle cx="212" cy="256" r="6" fill="#ffffff"/>
+  <circle cx="288" cy="256" r="6" fill="#ffffff"/>
+  <ellipse cx="184" cy="292" rx="15" ry="9" fill="#ff7db5" opacity="0.75"/>
+  <ellipse cx="328" cy="292" rx="15" ry="9" fill="#ff7db5" opacity="0.75"/>
+  <!-- Cute smiling mouth with two tiny pearl fangs -->
+  <path d="M230 298 Q256 318 282 298" fill="none" stroke="#47144f" stroke-width="6" stroke-linecap="round"/>
+  <polygon points="236,300 243,316 250,304" fill="#ffffff" stroke="#521a5e" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="276,300 269,316 262,304" fill="#ffffff" stroke="#521a5e" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Floating golden & pink-lilac sparkles -->
+  <polygon points="104,96 112,113 129,121 112,129 104,146 96,129 79,121 96,113"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="412,98 419,112 433,119 419,126 412,140 405,126 391,119 405,112"
+           fill="#ffd1f5" stroke="#591e6b" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="402,374 409,388 423,395 409,402 402,416 395,402 381,395 395,388"
+           fill="#ffe770" stroke="#85431c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="114" cy="386" r="9" fill="#f5a8ff" stroke="#591e6b" stroke-width="4"/>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 潮汐罗盘 (Tidal Winged Compass): golden winged mariner's astrolabe compass -->
+    <linearGradient id="compGold" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fff8c4"/>
+      <stop offset="38%" stop-color="#ffd254"/>
+      <stop offset="76%" stop-color="#e38d22"/>
+      <stop offset="100%" stop-color="#a34b17"/>
+    </linearGradient>
+    <linearGradient id="wingCream" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#dffaff"/>
+      <stop offset="100%" stop-color="#7fdce8"/>
+    </linearGradient>
+    <radialGradient id="dialSea" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#7df5eb"/>
+      <stop offset="45%" stop-color="#229bb5"/>
+      <stop offset="85%" stop-color="#145075"/>
+      <stop offset="100%" stop-color="#0d3152"/>
+    </radialGradient>
+    <linearGradient id="needleCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffaa7a"/>
+      <stop offset="50%" stop-color="#f24949"/>
+      <stop offset="100%" stop-color="#a81d2b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping pair of sculpted ivory-turquoise & gold side wings -->
+  <!-- Left Wing -->
+  <path d="M168 232 C122 178, 62 172, 42 204 C62 224, 78 238, 98 246 C68 254, 54 274, 62 296 C88 298, 114 294, 134 288 C114 308, 108 330, 124 344 C150 338, 174 320, 192 298 Z"
+        fill="url(#wingCream)" stroke="#246287" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M168 234 C128 194, 84 188, 56 206 C76 218, 108 228, 152 248 Z"
+        fill="url(#compGold)" stroke="#7a3e1a" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M148 264 L78 282 M156 286 L124 326" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Right Wing -->
+  <path d="M344 232 C390 178, 450 172, 470 204 C450 224, 434 238, 414 246 C444 254, 458 274, 450 296 C424 298, 398 294, 378 288 C398 308, 404 330, 388 344 C362 338, 338 320, 320 298 Z"
+        fill="url(#wingCream)" stroke="#246287" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M344 234 C384 194, 428 188, 456 206 C436 218, 404 228, 360 248 Z"
+        fill="url(#compGold)" stroke="#7a3e1a" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M364 264 L434 282 M356 286 L388 326" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Top golden pendant loop & crown finial -->
+  <circle cx="256" cy="84" r="30" fill="none" stroke="#7a3e1a" stroke-width="20"/>
+  <circle cx="256" cy="84" r="30" fill="none" stroke="url(#compGold)" stroke-width="11"/>
+  <rect x="236" y="106" width="40" height="26" rx="10" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="7"/>
+
+  <!-- Ornate beveled golden compass casing -->
+  <circle cx="256" cy="272" r="144" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="9"/>
+  <circle cx="256" cy="272" r="128" fill="none" stroke="#fff8cc" stroke-width="5" opacity="0.88"/>
+  <!-- Deep turquoise-sea astrolabe dial face -->
+  <circle cx="256" cy="272" r="114" fill="url(#dialSea)" stroke="#153c5e" stroke-width="7.5"/>
+
+  <!-- Subtle nautical rose rings & degree ticks -->
+  <circle cx="256" cy="272" r="88" fill="none" stroke="#9cf7f0" stroke-width="3" opacity="0.45"/>
+  <circle cx="256" cy="272" r="56" fill="none" stroke="#ffe585" stroke-width="2.5" opacity="0.48"/>
+  <!-- Four cardinal golden compass points -->
+  <polygon points="256,168 270,226 256,240 242,226" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="256,376 270,318 256,304 242,318" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="152,272 210,258 224,272 210,286" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="360,272 302,258 288,272 302,286" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Diagonal minor star-points -->
+  <g fill="#bffcf7" opacity="0.82">
+    <polygon points="200,216 244,252 232,264"/>
+    <polygon points="312,216 268,252 280,264"/>
+    <polygon points="200,328 244,292 232,280"/>
+    <polygon points="312,328 268,292 280,280"/>
+  </g>
+
+  <!-- Sweeping coral-red & pearl-cream compass needle pointing NE -->
+  <g transform="rotate(34 256 272)">
+    <polygon points="256,174 282,272 256,284 230,272"
+             fill="url(#needleCoral)" stroke="#6e1922" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="256,184 256,274 238,268" fill="#ffc4a6" opacity="0.72"/>
+    <polygon points="256,370 282,272 256,260 230,272"
+             fill="#f2fcff" stroke="#1a4e73" stroke-width="7" stroke-linejoin="round"/>
+    <polygon points="256,360 256,272 274,276" fill="#9cd9f2" opacity="0.70"/>
+  </g>
+
+  <!-- Center golden pin cap -->
+  <circle cx="256" cy="272" r="24" fill="url(#compGold)" stroke="#7a3e1a" stroke-width="6.5"/>
+  <circle cx="252" cy="267" r="8" fill="#fffbe0"/>
+
+  <!-- Glossy curved glass specular arc across top-left of dial -->
+  <path d="M174 232 C192 184, 246 162, 298 176" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" opacity="0.52"/>
+
+  <!-- Floating sparkles -->
+  <polygon points="104,98 112,116 130,124 112,132 104,150 96,132 78,124 96,116"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="410,100 417,115 432,122 417,129 410,144 403,129 388,122 403,115"
+           fill="#bdfcff" stroke="#1a5b82" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="416,392 423,406 437,413 423,420 416,434 409,420 395,413 409,406"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="96" cy="402" r="8.5" fill="#99f7f0" stroke="#1a5b82" stroke-width="4"/>
+</svg>

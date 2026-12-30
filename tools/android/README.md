@@ -1,0 +1,28 @@
+# 星屿守望 · Android 横屏试玩
+
+用 Godot 4.3 stable 和对应版本的导出模板。在编辑器设置中配置 OpenJDK 17 与 Android SDK，安装 Android 34 平台和构建工具。完整配置见 [Godot 4.3 安卓导出指南](https://docs.godotengine.org/en/4.3/tutorials/export/exporting_for_android.html)。
+
+## 打包
+
+在仓库根目录运行下列命令。脚本将工程复制到临时目录，使用同目录下的 `preview.cfg`，保留原有导出设置。目标文件须为新路径。
+
+```sh
+python3 tools/android/build.py builds/island-debug.apk
+```
+
+默认使用本机调试签名。可用 `--godot` 指定编辑器可执行文件。构建自行签名的试玩包时，在本地构建环境设置 `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`、`GODOT_ANDROID_KEYSTORE_RELEASE_USER` 和 `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`，再运行下列命令。请将签名文件和口令保留在工程外。
+
+```sh
+python3 tools/android/build.py --release builds/island-preview.apk
+apksigner verify --verbose builds/island-preview.apk
+zipalign -c 4 builds/island-preview.apk
+```
+
+试玩包使用 `org.dawnandbastion.preview`，仅包含 `arm64-v8a`，不请求联网权限。更换签名后不能直接覆盖安装同包名应用。移除旧版本会清除本地进度。引擎与第三方组件声明位于 [godot/notices](../../godot/notices/)。
+
+## 触屏试玩
+
+- 点路边金色台座建塔，点「种田」再选草地。左上角关名打开海图，长按岛屿能先看规则。
+- 单指横拖转向，上滑俯看，双指缩放。在有星陨雷击的关卡入夜后点雷击图标，按住拖动瞄准，松手施放。
+- 顶部暂停键或安卓返回键可暂停战斗。返回键优先收起图鉴、地图或当前操作。切换到后台时，进行中的夜战暂停。
+- 关卡星级、无尽纪录和音乐偏好保存在本机。离开应用前请先完成当前战局。

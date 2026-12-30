@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF4B5"/>
+      <stop offset="45%" stop-color="#F2B83E"/>
+      <stop offset="100%" stop-color="#A86516"/>
+    </linearGradient>
+    <linearGradient id="prismLeft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#C9F5FF"/>
+      <stop offset="100%" stop-color="#7EB8FF"/>
+    </linearGradient>
+    <linearGradient id="prismRight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF0FD"/>
+      <stop offset="45%" stop-color="#D7A8FF"/>
+      <stop offset="100%" stop-color="#7A6BFF"/>
+    </linearGradient>
+    <linearGradient id="prismLowerL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9BEBFF"/>
+      <stop offset="100%" stop-color="#4A8CE8"/>
+    </linearGradient>
+    <linearGradient id="prismLowerR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8B0E8"/>
+      <stop offset="100%" stop-color="#805CE6"/>
+    </linearGradient>
+    <linearGradient id="beamIn" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#FFF9CC" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#FFF6B8" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="rayRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FF6B8A"/>
+      <stop offset="100%" stop-color="#FF8F6B" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="rayGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFE056"/>
+      <stop offset="100%" stop-color="#FFC23B" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="rayCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5CF7D4"/>
+      <stop offset="100%" stop-color="#49C8FF" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="rayViolet" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B084FF"/>
+      <stop offset="100%" stop-color="#7B6BFF" stop-opacity="0.88"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Incoming Concentrated Starlight Beam (left) -->
+  <polygon points="56,216 178,244 174,274 52,250" fill="url(#beamIn)" stroke="#D9A33A" stroke-width="5" stroke-linejoin="round"/>
+  <line x1="68" y1="234" x2="174" y2="258" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Outgoing Refracted Rainbow Spectrum Beams (right) -->
+  <g stroke="#3A2A6A" stroke-width="5.5" stroke-linejoin="round">
+    <polygon points="322,226 458,158 466,192 330,244" fill="url(#rayRed)"/>
+    <polygon points="330,244 466,204 468,238 332,262" fill="url(#rayGold)"/>
+    <polygon points="332,262 468,252 462,288 326,280" fill="url(#rayCyan)"/>
+    <polygon points="326,280 456,302 444,336 318,298" fill="url(#rayViolet)"/>
+  </g>
+  <!-- Crisp bright highlights along spectrum rays -->
+  <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.72">
+    <line x1="338" y1="226" x2="444" y2="176"/>
+    <line x1="342" y1="248" x2="452" y2="222"/>
+    <line x1="342" y1="268" x2="448" y2="270"/>
+    <line x1="336" y1="286" x2="434" y2="316"/>
+  </g>
+
+  <!-- Gilded Halo Ring Behind Prism -->
+  <ellipse cx="246" cy="256" rx="134" ry="74" transform="rotate(-18 246 256)" fill="none" stroke="#5A3312" stroke-width="22"/>
+  <ellipse cx="246" cy="256" rx="134" ry="74" transform="rotate(-18 246 256)" fill="none" stroke="url(#goldFrame)" stroke-width="11"/>
+
+  <!-- Main Faceted Crystal Diamond Prism -->
+  <g stroke="#2F2666" stroke-width="8" stroke-linejoin="round">
+    <!-- Top Left Facet -->
+    <polygon points="246,56 150,256 246,274" fill="url(#prismLeft)"/>
+    <!-- Top Right Facet -->
+    <polygon points="246,56 342,256 246,274" fill="url(#prismRight)"/>
+    <!-- Bottom Left Facet -->
+    <polygon points="150,256 246,456 246,274" fill="url(#prismLowerL)"/>
+    <!-- Bottom Right Facet -->
+    <polygon points="342,256 246,456 246,274" fill="url(#prismLowerR)"/>
+  </g>
+
+  <!-- Inner Crystal Core & Facet Speculars -->
+  <polygon points="246,114 194,256 246,386 298,256" fill="#FFFFFF" opacity="0.34"/>
+  <polygon points="246,90 176,248 232,260" fill="#FFFFFF" opacity="0.62"/>
+  <polygon points="246,274 202,266 246,408" fill="#D4F9FF" opacity="0.44"/>
+  <polygon points="256,142 316,252 256,266" fill="#FFE6FC" opacity="0.48"/>
+
+  <!-- Ornate Golden Tip Caps & Side Clasps -->
+  <g fill="url(#goldFrame)" stroke="#5A3312" stroke-width="7" stroke-linejoin="round">
+    <!-- Top Crown Cap -->
+    <polygon points="246,42 216,104 246,92 276,104"/>
+    <!-- Bottom Finial Cap -->
+    <polygon points="246,470 216,408 246,420 276,408"/>
+    <!-- Left & Right Golden Clasps -->
+    <polygon points="130,256 162,232 170,256 162,280"/>
+    <polygon points="362,256 330,232 322,256 330,280"/>
+  </g>
+
+  <!-- Luminous Central Focusing Core Star -->
+  <path d="M246 218 L258 248 L288 260 L258 272 L246 302 L234 272 L204 260 L234 248 Z" fill="#FFFFFF" stroke="#FFD65C" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Outer Sparkles -->
+  <g fill="#FFF7C8" stroke="#C8821A" stroke-width="2.5">
+    <path d="M120 120 L126 136 L142 142 L126 148 L120 164 L114 148 L98 142 L114 136 Z"/>
+    <path d="M368 100 L373 112 L385 117 L373 122 L368 134 L363 122 L351 117 L363 112 Z"/>
+    <path d="M148 378 L153 390 L165 395 L153 400 L148 412 L143 400 L131 395 L143 390 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="upperShell" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFE6E8"/>
+      <stop offset="38%" stop-color="#F7B3C2"/>
+      <stop offset="78%" stop-color="#D97C9F"/>
+      <stop offset="100%" stop-color="#9A4E79"/>
+    </linearGradient>
+    <linearGradient id="innerShell" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF7F4"/>
+      <stop offset="55%" stop-color="#FDE0D8"/>
+      <stop offset="100%" stop-color="#DFA5B3"/>
+    </linearGradient>
+    <linearGradient id="lowerShell" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#FFF5EC"/>
+      <stop offset="48%" stop-color="#F2B8B8"/>
+      <stop offset="100%" stop-color="#B96582"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF3B8"/>
+      <stop offset="50%" stop-color="#F0B94D"/>
+      <stop offset="100%" stop-color="#AE6D1F"/>
+    </linearGradient>
+    <radialGradient id="pearlCore" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="34%" stop-color="#FFF7F2"/>
+      <stop offset="68%" stop-color="#DCEFFF"/>
+      <stop offset="88%" stop-color="#F2C8E4"/>
+      <stop offset="100%" stop-color="#B4A9DE"/>
+    </radialGradient>
+    <linearGradient id="tideWave" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#A8FFF5"/>
+      <stop offset="55%" stop-color="#44CBE0"/>
+      <stop offset="100%" stop-color="#1E7EA8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Returning Tide Curls behind base -->
+  <path d="M78 364 C54 328, 72 284, 114 294 C94 310, 98 334, 128 346 L384 346 C414 334, 418 310, 398 294 C440 284, 458 328, 434 364 C406 410, 336 446, 256 446 C176 446, 106 410, 78 364 Z" fill="url(#tideWave)" stroke="#1E547A" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M98 354 Q174 378 256 376 Q338 378 414 354" fill="none" stroke="#DCFFF9" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Upper Scalloped Fan Shell -->
+  <path d="M126 306 C80 264, 66 206, 88 158 C108 118, 134 114, 152 122 C164 82, 198 72, 224 90 C240 62, 272 62, 288 90 C314 72, 348 82, 360 122 C378 114, 404 118, 424 158 C446 206, 432 264, 386 306 Z" fill="url(#upperShell)" stroke="#5C2D4E" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Inner Mother-of-Pearl Fan Lining -->
+  <path d="M142 298 C104 260, 94 210, 114 170 C130 140, 152 138, 166 146 C178 114, 206 106, 228 122 C242 98, 270 98, 284 122 C306 106, 334 114, 346 146 C360 138, 382 140, 398 170 C418 210, 408 260, 370 298 Z" fill="url(#innerShell)" stroke="url(#goldTrim)" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Radial Scallop Flutes -->
+  <g stroke="#C67895" stroke-width="5" stroke-linecap="round" opacity="0.62">
+    <line x1="256" y1="292" x2="256" y2="108"/>
+    <line x1="242" y1="292" x2="188" y2="128"/>
+    <line x1="270" y1="292" x2="324" y2="128"/>
+    <line x1="226" y1="294" x2="132" y2="176"/>
+    <line x1="286" y1="294" x2="380" y2="176"/>
+  </g>
+  <g stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.72">
+    <line x1="248" y1="280" x2="248" y2="118"/>
+    <line x1="234" y1="280" x2="182" y2="138"/>
+    <line x1="264" y1="280" x2="316" y2="138"/>
+  </g>
+
+  <!-- Pearl Soft Aura Halo -->
+  <circle cx="256" cy="276" r="102" fill="#FFF2E8" opacity="0.34"/>
+
+  <!-- Radiant Luminous Center Pearl -->
+  <circle cx="256" cy="278" r="84" fill="url(#pearlCore)" stroke="#5C447A" stroke-width="8"/>
+  <!-- Soft aqua/rose iridescence bands -->
+  <path d="M196 314 C224 344, 286 346, 318 312" fill="none" stroke="#9BEBFF" stroke-width="10" stroke-linecap="round" opacity="0.52"/>
+  <path d="M210 330 C238 350, 280 348, 304 328" fill="none" stroke="#F8A8D0" stroke-width="7" stroke-linecap="round" opacity="0.48"/>
+  <!-- Glossy pearl highlight -->
+  <ellipse cx="222" cy="242" rx="28" ry="18" transform="rotate(-32 222 242)" fill="#FFFFFF" opacity="0.95"/>
+  <circle cx="204" cy="268" r="8" fill="#FFFFFF" opacity="0.88"/>
+
+  <!-- Lower Cradle Shell Lip -->
+  <path d="M98 312 C126 368, 184 416, 256 418 C328 416, 386 368, 414 312 C382 324, 344 318, 326 334 C296 360, 216 360, 186 334 C168 318, 130 324, 98 312 Z" fill="url(#lowerShell)" stroke="#5C2D4E" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Golden Rim & Clasp on Lower Shell -->
+  <path d="M108 320 C138 330, 168 326, 188 342 C218 366, 294 366, 324 342 C344 326, 374 330, 404 320" fill="none" stroke="url(#goldTrim)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M158 378 Q256 418 354 378" fill="none" stroke="#9D4A6B" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>
+
+  <!-- Lower Front Tide Splash Crest -->
+  <path d="M144 422 C178 456, 334 456, 368 422 C332 436, 292 428, 256 436 C220 428, 180 436, 144 422 Z" fill="#C4FFF8" stroke="#1E6A8F" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Starlight Sparkles -->
+  <g fill="#FFFFFF" stroke="#E0A538" stroke-width="2.5">
+    <path d="M114 102 L120 116 L134 122 L120 128 L114 142 L108 128 L94 122 L108 116 Z"/>
+    <path d="M398 96 L403 108 L415 113 L403 118 L398 130 L393 118 L381 113 L393 108 Z"/>
+    <path d="M294 226 L298 236 L308 240 L298 244 L294 254 L290 244 L280 240 L290 236 Z"/>
+  </g>
+</svg>

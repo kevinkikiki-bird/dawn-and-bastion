@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 沉星船锚 (Star-Sunken Anchor): heavy bronze-gold & deep-navy sea anchor with glowing abyssal star gem -->
+    <linearGradient id="anchorSteel" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#87b8d9"/>
+      <stop offset="35%" stop-color="#4076a6"/>
+      <stop offset="76%" stop-color="#224470"/>
+      <stop offset="100%" stop-color="#14274a"/>
+    </linearGradient>
+    <linearGradient id="anchorGold" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="36%" stop-color="#ffd254"/>
+      <stop offset="76%" stop-color="#e38d22"/>
+      <stop offset="100%" stop-color="#9e4816"/>
+    </linearGradient>
+    <linearGradient id="ropeGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffeab0"/>
+      <stop offset="55%" stop-color="#e0a246"/>
+      <stop offset="100%" stop-color="#a35e22"/>
+    </linearGradient>
+    <radialGradient id="abyssCrystal" cx="40%" cy="35%" r="62%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#a6f9ff"/>
+      <stop offset="68%" stop-color="#25a8f0"/>
+      <stop offset="100%" stop-color="#293fb8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Coiled golden maritime rope looping dynamically behind the anchor shank -->
+  <path d="M168 128 C110 156, 102 224, 152 256 C206 290, 326 276, 368 314 C394 338, 392 372, 366 392"
+        fill="none" stroke="#753d18" stroke-width="26" stroke-linecap="round"/>
+  <path d="M168 128 C110 156, 102 224, 152 256 C206 290, 326 276, 368 314 C394 338, 392 372, 366 392"
+        fill="none" stroke="url(#ropeGold)" stroke-width="15" stroke-linecap="round"/>
+  <path d="M164 134 C116 160, 110 218, 152 248"
+        fill="none" stroke="#fff7d4" stroke-width="4.5" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- Top golden anchor ring -->
+  <circle cx="256" cy="96" r="40" fill="none" stroke="#753d18" stroke-width="24"/>
+  <circle cx="256" cy="96" r="40" fill="none" stroke="url(#anchorGold)" stroke-width="14"/>
+  <circle cx="256" cy="96" r="40" fill="none" stroke="#fff9cc" stroke-width="4" opacity="0.82"/>
+
+  <!-- Main deep-navy steel anchor body: crossbar, thick shank, sweeping curved arms & sharp flukes -->
+  <!-- Crossbar stock -->
+  <rect x="150" y="156" width="212" height="36" rx="18"
+        fill="url(#anchorSteel)" stroke="#152b4f" stroke-width="8.5"/>
+  <rect x="164" y="163" width="184" height="10" rx="5" fill="#b3dcfa" opacity="0.58"/>
+  <!-- Golden stock end-caps -->
+  <circle cx="152" cy="174" r="22" fill="url(#anchorGold)" stroke="#753d18" stroke-width="7"/>
+  <circle cx="360" cy="174" r="22" fill="url(#anchorGold)" stroke="#753d18" stroke-width="7"/>
+  <circle cx="147" cy="168" r="6" fill="#fffbe0"/>
+  <circle cx="355" cy="168" r="6" fill="#fffbe0"/>
+
+  <!-- Vertical anchor shank -->
+  <path d="M230 132 L282 132 L292 374 L256 410 L220 374 Z"
+        fill="url(#anchorSteel)" stroke="#152b4f" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M242 146 L256 146 L254 366 L236 356 Z" fill="#9cd0f5" opacity="0.45"/>
+
+  <!-- Sweeping heavy anchor crescent arms + barbed flukes -->
+  <path d="M114 294 C118 396, 182 448, 256 450 C330 448, 394 396, 398 294 L356 306 C348 370, 306 404, 256 406 C206 404, 164 370, 156 306 Z"
+        fill="url(#anchorSteel)" stroke="#152b4f" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Bright steel bevel highlights along curved arms -->
+  <path d="M138 318 C148 386, 198 424, 252 428" fill="none" stroke="#a6dafc" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+  <path d="M372 318 C362 382, 316 420, 268 426" fill="none" stroke="#5ca0d6" stroke-width="5.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Left & Right gilded arrow-head flukes -->
+  <polygon points="82,318 118,244 176,304 134,306"
+           fill="url(#anchorGold)" stroke="#753d18" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="118,256 96,306 130,298" fill="#fff7cc" opacity="0.72"/>
+  <polygon points="430,318 394,244 336,304 378,306"
+           fill="url(#anchorGold)" stroke="#753d18" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="394,256 350,298 382,298" fill="#fff7cc" opacity="0.65"/>
+
+  <!-- Ornate golden crown crest & radiant deep-sea star crystal inlaid at the anchor heart -->
+  <polygon points="256,310 314,358 256,438 198,358"
+           fill="url(#anchorGold)" stroke="#753d18" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="256,324 298,360 256,420 214,360"
+           fill="url(#abyssCrystal)" stroke="#1c4c8c" stroke-width="6.5" stroke-linejoin="round"/>
+  <polygon points="256,324 214,360 256,370" fill="#ffffff" opacity="0.78"/>
+  <polygon points="256,324 298,360 256,370" fill="#82edff" opacity="0.72"/>
+  <polygon points="256,342 265,360 282,368 265,376 256,394 247,376 230,368 247,360"
+           fill="#ffffff" opacity="0.94"/>
+  <!-- Small collar jewel at crossbar center -->
+  <circle cx="256" cy="174" r="24" fill="url(#anchorGold)" stroke="#753d18" stroke-width="7"/>
+  <circle cx="256" cy="174" r="13" fill="url(#abyssCrystal)" stroke="#1c4c8c" stroke-width="4.5"/>
+  <circle cx="252" cy="169" r="4.5" fill="#ffffff"/>
+
+  <!-- Floating golden & sea-crystal sparkles -->
+  <polygon points="94,96 102,114 120,122 102,130 94,148 86,130 68,122 86,114"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="418,104 425,119 440,126 425,133 418,148 411,133 396,126 411,119"
+           fill="#a6f9ff" stroke="#1c5087" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="424,398 431,412 445,419 431,426 424,440 417,426 403,419 417,412"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="88" cy="406" r="8.5" fill="#9cf7ff" stroke="#1c5087" stroke-width="4"/>
+</svg>

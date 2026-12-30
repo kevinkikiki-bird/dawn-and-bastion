@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="hullBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3FB0F0"/>
+      <stop offset="46%" stop-color="#1E66C4"/>
+      <stop offset="100%" stop-color="#103678"/>
+    </linearGradient>
+    <linearGradient id="hullTrim" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#FFF0B8"/>
+      <stop offset="50%" stop-color="#E8A944"/>
+      <stop offset="100%" stop-color="#9A5918"/>
+    </linearGradient>
+    <linearGradient id="deckWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7D59C"/>
+      <stop offset="55%" stop-color="#D69952"/>
+      <stop offset="100%" stop-color="#995D26"/>
+    </linearGradient>
+    <linearGradient id="sailCream" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#FFF6E2"/>
+      <stop offset="86%" stop-color="#EDD9B6"/>
+      <stop offset="100%" stop-color="#D4B788"/>
+    </linearGradient>
+    <linearGradient id="jibSail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="65%" stop-color="#F3E2C2"/>
+      <stop offset="100%" stop-color="#D7BA8B"/>
+    </linearGradient>
+    <linearGradient id="coralFlag" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#FF826E"/>
+      <stop offset="52%" stop-color="#EC433E"/>
+      <stop offset="100%" stop-color="#B81E2B"/>
+    </linearGradient>
+    <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8C2"/>
+      <stop offset="50%" stop-color="#F7BE38"/>
+      <stop offset="100%" stop-color="#B56D12"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp 3/4 top-down miniature sailing skiff gliding gently toward upper-right (transparent, no wake/shadow) -->
+
+  <!-- Outer Sapphire Hull Body (tilted gracefully toward upper-right) -->
+  <path d="M96 346 C86 322, 108 292, 152 272 C228 238, 326 218, 424 218 C436 218, 444 226, 440 238 C422 292, 366 362, 286 402 C210 438, 128 424, 96 346 Z" fill="url(#hullBlue)" stroke="#122754" stroke-width="11" stroke-linejoin="round"/>
+
+  <!-- Lower Sapphire Keel Shadow Band -->
+  <path d="M108 358 C144 416, 218 426, 288 392 C356 358, 404 302, 426 250 C392 292, 344 338, 280 368 C214 398, 150 396, 108 358 Z" fill="#0F2D6B" opacity="0.58"/>
+
+  <!-- Crisp Warm Honey-Wood Deck Interior (3/4 top-down view) -->
+  <path d="M126 332 C132 308, 166 286, 218 268 C278 246, 348 236, 408 234 C388 278, 340 326, 274 356 C210 386, 146 376, 126 332 Z" fill="url(#deckWood)" stroke="#4C2B10" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Subtle Wooden Deck Plank Lines -->
+  <g stroke="#8E5420" stroke-width="4.5" stroke-linecap="round" opacity="0.55">
+    <path d="M154 330 Q260 286 382 248" fill="none"/>
+    <path d="M180 350 Q276 310 364 274" fill="none"/>
+  </g>
+
+  <!-- Gilded Gunwale Trim Stripe & Cute Golden Bow Star Emblem -->
+  <path d="M112 340 C152 382, 220 386, 290 352 C352 322, 398 276, 422 232" fill="none" stroke="url(#hullTrim)" stroke-width="10" stroke-linecap="round"/>
+  <path d="M116 336 C154 374, 218 378, 286 346 C346 318, 390 274, 414 234" fill="none" stroke="#FFF6CC" stroke-width="3.5" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Cute Golden Star Emblem Mounted on Sapphire Bow Side -->
+  <path d="M352 322 L359 336 L374 339 L362 348 L365 363 L352 355 L339 363 L342 348 L330 339 L345 336 Z" fill="url(#goldStar)" stroke="#522B0C" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Sturdy Wooden Mast Rising Slightly Tilted Forward -->
+  <line x1="256" y1="308" x2="226" y2="80" stroke="#4C2B10" stroke-width="22" stroke-linecap="round"/>
+  <line x1="256" y1="308" x2="226" y2="80" stroke="#C98842" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- Front Plump Jib Sail Catching Breeze to Upper-Right -->
+  <path d="M238 118 C294 128, 356 164, 404 226 C356 232, 312 246, 272 268 C264 218, 250 166, 238 118 Z" fill="url(#jibSail)" stroke="#23375E" stroke-width="9.5" stroke-linejoin="round"/>
+  <path d="M254 140 C298 152, 344 180, 380 218" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Main Billowing Plump Cream Sail (Puffed Forward Right!) -->
+  <path d="M228 98 C294 118, 336 174, 334 252 C276 266, 212 292, 146 322 C136 244, 166 154, 228 98 Z" fill="url(#sailCream)" stroke="#23375E" stroke-width="10.5" stroke-linejoin="round"/>
+
+  <!-- Sail Stitch Rib & Soft Luminous Highlight Fold -->
+  <path d="M168 294 C216 268, 268 248, 316 238" fill="none" stroke="#D1AF7A" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M228 118 C272 138, 304 178, 312 232" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity="0.86"/>
+
+  <!-- Bold Golden Star Crest on the Billowing Main Sail (Crisp even at 50px!) -->
+  <path d="M236 166 L250 202 L286 212 L254 232 L258 268 L230 244 L196 258 L210 224 L188 196 L224 198 Z" fill="url(#goldStar)" stroke="#5C320E" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="234" cy="216" r="10" fill="#FFFBE0" opacity="0.88"/>
+
+  <!-- Wooden Boom Bar & Golden Mast Finial -->
+  <line x1="142" y1="324" x2="338" y2="250" stroke="#4C2B10" stroke-width="15" stroke-linecap="round"/>
+  <line x1="142" y1="324" x2="338" y2="250" stroke="#D4954C" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Jaunty Coral-Red Pennant Flag Fluttering from Masthead -->
+  <path d="M226 84 C266 64, 312 68, 356 84 L322 104 L348 124 C304 114, 264 112, 230 120 Z" fill="url(#coralFlag)" stroke="#5C1420" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M242 90 C272 80, 304 82, 330 90" fill="none" stroke="#FFB8AA" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+  <circle cx="225" cy="78" r="16" fill="url(#goldStar)" stroke="#522B0C" stroke-width="7"/>
+</svg>

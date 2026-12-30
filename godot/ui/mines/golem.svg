@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Chunky faceted quarry basalt stone -->
+    <linearGradient id="golemStone" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#8794a8"/>
+      <stop offset="48%" stop-color="#566275"/>
+      <stop offset="100%" stop-color="#313947"/>
+    </linearGradient>
+    <linearGradient id="golemDark" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#69758a"/>
+      <stop offset="55%" stop-color="#414b5c"/>
+      <stop offset="100%" stop-color="#272e3b"/>
+    </linearGradient>
+    <!-- Glowing golden-amber & cyan ore crystals -->
+    <linearGradient id="oreGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fffce0"/>
+      <stop offset="40%" stop-color="#ffd54f"/>
+      <stop offset="82%" stop-color="#eb8c22"/>
+      <stop offset="100%" stop-color="#ad4e15"/>
+    </linearGradient>
+    <radialGradient id="magmaHeart" cx="46%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#fffce6"/>
+      <stop offset="35%" stop-color="#ffd95e"/>
+      <stop offset="72%" stop-color="#ff7424"/>
+      <stop offset="100%" stop-color="#c42b1c"/>
+    </radialGradient>
+    <linearGradient id="oreCyan" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#e8fdff"/>
+      <stop offset="45%" stop-color="#63d6ff"/>
+      <stop offset="100%" stop-color="#2575c4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Erupting golden & cyan quarry ore crystals from massive shoulders -->
+  <polygon points="108,214 78,108 134,88 178,186"
+           fill="url(#oreGold)" stroke="#783b1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="88,112 130,96 144,164 114,178" fill="#fff8c9" opacity="0.78"/>
+  <polygon points="74,238 46,162 94,154 120,224"
+           fill="url(#oreCyan)" stroke="#2c639c" stroke-width="7" stroke-linejoin="round"/>
+
+  <polygon points="404,214 434,108 378,88 334,186"
+           fill="url(#oreGold)" stroke="#783b1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="382,96 424,112 398,178 368,164" fill="#ffe899" opacity="0.72"/>
+  <polygon points="438,238 466,162 418,154 392,224"
+           fill="url(#oreCyan)" stroke="#2c639c" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Chunky stone gauntlet arms framing the torso -->
+  <rect x="64" y="254" width="76" height="148" rx="28" fill="url(#golemDark)" stroke="#333c4d" stroke-width="8"/>
+  <rect x="74" y="344" width="56" height="24" rx="8" fill="url(#oreGold)" stroke="#783b1c" stroke-width="6"/>
+  <rect x="372" y="254" width="76" height="148" rx="28" fill="url(#golemDark)" stroke="#333c4d" stroke-width="8"/>
+  <rect x="382" y="344" width="56" height="24" rx="8" fill="url(#oreGold)" stroke="#783b1c" stroke-width="6"/>
+
+  <!-- Broad rounded-faceted basalt shoulder boulders -->
+  <path d="M90 218 C92 174, 146 156, 200 176 L192 276 L98 272 Z"
+        fill="url(#golemStone)" stroke="#333c4d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M422 218 C420 174, 366 156, 312 176 L320 276 L414 272 Z"
+        fill="url(#golemStone)" stroke="#333c4d" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M108 192 C126 176, 158 174, 184 186" fill="none" stroke="#b8c9de" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M404 192 C386 176, 354 174, 328 186" fill="none" stroke="#a6bad4" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Massive faceted quarry torso with gold belt & glowing magma star core -->
+  <path d="M138 206 L374 206 L354 426 C312 456, 200 456, 158 426 Z"
+        fill="url(#golemStone)" stroke="#333c4d" stroke-width="8.5" stroke-linejoin="round"/>
+  <polygon points="146,216 256,216 256,438 166,420" fill="#77869e" opacity="0.45"/>
+  <!-- Gold waist armor plates -->
+  <path d="M158 386 Q256 410 354 386 L348 418 Q256 442 164 418 Z"
+        fill="url(#oreGold)" stroke="#783b1c" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Glowing furnace core diamond in chest -->
+  <polygon points="256,250 318,312 256,374 194,312"
+           fill="url(#oreGold)" stroke="#783b1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="256,266 302,312 256,358 210,312"
+           fill="url(#magmaHeart)" stroke="#8c3219" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="256,282 266,302 286,312 266,322 256,342 246,322 226,312 246,302"
+           fill="#fffde8" opacity="0.92"/>
+
+  <!-- Cute stout monolith stone head with glowing amber visor & crown ore gem -->
+  <polygon points="256,48 282,114 230,114" fill="url(#oreGold)" stroke="#783b1c" stroke-width="6.5" stroke-linejoin="round"/>
+  <rect x="176" y="102" width="160" height="122" rx="30" fill="url(#golemDark)" stroke="#333c4d" stroke-width="8.5"/>
+  <path d="M196 118 L316 118" stroke="#9eb2cc" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+  <!-- Glowing amber-gold visor slit with two friendly fierce eye glows -->
+  <rect x="198" y="148" width="116" height="36" rx="16" fill="#2b1914" stroke="#783b1c" stroke-width="5.5"/>
+  <ellipse cx="228" cy="166" rx="18" ry="11" fill="url(#magmaHeart)"/>
+  <ellipse cx="284" cy="166" rx="18" ry="11" fill="url(#magmaHeart)"/>
+  <circle cx="224" cy="163" r="5" fill="#ffffff"/>
+  <circle cx="280" cy="163" r="5" fill="#ffffff"/>
+
+  <!-- Floating golden & cyan crystal sparkles -->
+  <polygon points="184,56 190,70 204,76 190,82 184,96 178,82 164,76 178,70"
+           fill="#ffe770" stroke="#85431c" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="444,398 450,411 463,417 450,423 444,436 438,423 425,417 438,411"
+           fill="#a8f5ff" stroke="#2c639c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="72" cy="420" r="8.5" fill="#ffe770" stroke="#85431c" stroke-width="4"/>
+</svg>

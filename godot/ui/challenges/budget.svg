@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="goldBorder" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#FFF4B5"/>
+      <stop offset="38%" stop-color="#F5BD3E"/>
+      <stop offset="78%" stop-color="#C9801B"/>
+      <stop offset="100%" stop-color="#8C4B0E"/>
+    </linearGradient>
+    <linearGradient id="brassGear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFE69A"/>
+      <stop offset="55%" stop-color="#D99632"/>
+      <stop offset="100%" stop-color="#874C14"/>
+    </linearGradient>
+    <linearGradient id="verdigrisField" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#2D9C8B"/>
+      <stop offset="48%" stop-color="#196B65"/>
+      <stop offset="100%" stop-color="#0E3E44"/>
+    </linearGradient>
+    <radialGradient id="coinFace" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFBE0"/>
+      <stop offset="32%" stop-color="#FFE068"/>
+      <stop offset="74%" stop-color="#EC9E24"/>
+      <stop offset="100%" stop-color="#B06210"/>
+    </radialGradient>
+    <linearGradient id="coinRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8C8"/>
+      <stop offset="50%" stop-color="#F2B438"/>
+      <stop offset="100%" stop-color="#9A5310"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle Brass Vault Gear Ears flanking upper shield -->
+  <g fill="url(#brassGear)" stroke="#47230C" stroke-width="8" stroke-linejoin="round">
+    <path d="M98 118 L54 114 L46 146 L76 164 L52 198 L72 224 L106 210 Z"/>
+    <path d="M414 118 L458 114 L466 146 L436 164 L460 198 L440 224 L406 210 Z"/>
+  </g>
+
+  <!-- Outer Heavy Golden Vault Shield Silhouette -->
+  <path d="M256 42 C316 68, 376 76, 428 84 L428 242 C428 352, 352 432, 256 472 C160 432, 84 352, 84 242 L84 84 C136 76, 196 68, 256 42 Z" fill="url(#goldBorder)" stroke="#47230C" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Top Bevel Specular Highlight on Shield Rim -->
+  <path d="M102 98 C154 90, 206 82, 256 58 C306 82, 358 90, 410 98" fill="none" stroke="#FFF9D6" stroke-width="8" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Deep Verdigris-Copper Vault Inner Shield Field -->
+  <path d="M256 76 C306 98, 354 106, 394 112 L394 240 C394 330, 332 396, 256 432 C180 396, 118 330, 118 240 L118 112 C158 106, 206 98, 256 76 Z" fill="url(#verdigrisField)" stroke="#47230C" stroke-width="8" stroke-linejoin="round"/>
+
+  <!-- Vault Cross-Brace Emboss Lines on Verdigris Field -->
+  <g stroke="#3AC6AF" stroke-width="5" stroke-linecap="round" opacity="0.34">
+    <line x1="256" y1="92" x2="256" y2="416"/>
+    <line x1="134" y1="242" x2="378" y2="242"/>
+  </g>
+
+  <!-- Corner Brass Vault Rivets on Shield Rim -->
+  <g fill="#FFF2B0" stroke="#5A2E0E" stroke-width="5">
+    <circle cx="102" cy="108" r="10"/>
+    <circle cx="410" cy="108" r="10"/>
+    <circle cx="102" cy="242" r="10"/>
+    <circle cx="410" cy="242" r="10"/>
+    <circle cx="256" cy="450" r="11"/>
+  </g>
+
+  <!-- Gleaming Central Minted Gold Coin Medallion -->
+  <circle cx="256" cy="246" r="112" fill="url(#coinRim)" stroke="#47230C" stroke-width="9"/>
+  <circle cx="256" cy="246" r="90" fill="url(#coinFace)" stroke="#8A4B10" stroke-width="6"/>
+
+  <!-- Glossy Diagonal Coin Sheen -->
+  <path d="M188 200 C206 168, 246 154, 286 164 L208 278 C184 256, 178 224, 188 200 Z" fill="#FFFFFF" opacity="0.38"/>
+
+  <!-- Crisp Radiant Mint Star & Central Vault Square Emblem on Coin -->
+  <path d="M256 174 L274 224 L324 246 L274 268 L256 318 L238 268 L188 246 L238 224 Z" fill="#FFF8D2" stroke="#7A3E0C" stroke-width="6.5" stroke-linejoin="round"/>
+  <rect x="239" y="229" width="34" height="34" rx="5" fill="#186660" stroke="#6B340A" stroke-width="5.5"/>
+  <rect x="247" y="237" width="10" height="10" rx="2" fill="#5FEAD2" opacity="0.72"/>
+
+  <!-- Four Cardinal Coin Mint Beads -->
+  <g fill="#FFF7C8" stroke="#7A3E0C" stroke-width="3.5">
+    <circle cx="204" cy="194" r="7"/>
+    <circle cx="308" cy="194" r="7"/>
+    <circle cx="204" cy="298" r="7"/>
+    <circle cx="308" cy="298" r="7"/>
+  </g>
+
+  <!-- Crisp Golden Crest Sparkle at Shield Apex -->
+  <path d="M256 54 L264 70 L280 78 L264 86 L256 102 L248 86 L232 78 L248 70 Z" fill="#FFFFFF" stroke="#B06B14" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

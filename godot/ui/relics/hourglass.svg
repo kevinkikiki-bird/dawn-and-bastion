@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 凝霜沙漏 (Frostbound Hourglass): gilded silver-gold frost hourglass with icy blue sand -->
+    <linearGradient id="hgGold" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="38%" stop-color="#ffd257"/>
+      <stop offset="76%" stop-color="#e38d22"/>
+      <stop offset="100%" stop-color="#9e4816"/>
+    </linearGradient>
+    <linearGradient id="hgGlass" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f2feff"/>
+      <stop offset="42%" stop-color="#b0efff"/>
+      <stop offset="82%" stop-color="#5cc4f5"/>
+      <stop offset="100%" stop-color="#2c75cc"/>
+    </linearGradient>
+    <linearGradient id="frostSand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4fbff"/>
+      <stop offset="45%" stop-color="#4fd4ff"/>
+      <stop offset="100%" stop-color="#1d6cd6"/>
+    </linearGradient>
+    <linearGradient id="silverCap" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="45%" stop-color="#bfe7ff"/>
+      <stop offset="100%" stop-color="#4e8cd6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Twin slender sculpted golden side pillars connecting top & bottom caps -->
+  <rect x="132" y="102" width="22" height="308" rx="11" fill="url(#hgGold)" stroke="#753a19" stroke-width="7.5"/>
+  <rect x="358" y="102" width="22" height="308" rx="11" fill="url(#hgGold)" stroke="#753a19" stroke-width="7.5"/>
+  <line x1="140" y1="118" x2="140" y2="394" stroke="#fff8cc" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+  <line x1="366" y1="118" x2="366" y2="394" stroke="#fff8cc" stroke-width="4" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Hourglass twin blown-crystal bulbs -->
+  <path d="M168 106 L344 106 C344 176, 294 226, 272 256 C294 286, 344 336, 344 406 L168 406 C168 336, 218 286, 240 256 C218 226, 168 176, 168 106 Z"
+        fill="url(#hgGlass)" stroke="#235b96" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Upper frost-sand pool & sparkling falling crystal trickle -->
+  <path d="M192 162 Q256 176 320 162 C308 198, 276 232, 256 250 C236 232, 204 198, 192 162 Z"
+        fill="url(#frostSand)" stroke="#2364ad" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M256 248 L256 336" stroke="#c4fcff" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="256" cy="276" r="5" fill="#ffffff"/>
+  <circle cx="256" cy="302" r="4.5" fill="#ffffff"/>
+
+  <!-- Lower glowing glacier-sand mound -->
+  <path d="M180 398 C196 350, 232 324, 256 320 C280 324, 316 350, 332 398 Z"
+        fill="url(#frostSand)" stroke="#2364ad" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="256,332 270,362 256,388 242,362" fill="#e6fdff" opacity="0.76"/>
+
+  <!-- Crisp curved glass specular reflections -->
+  <path d="M186 126 C188 164, 206 198, 228 224" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.82"/>
+  <path d="M186 382 C190 342, 208 310, 228 284" fill="none" stroke="#ffffff" stroke-width="7.5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Waist ice-crystal clasp collar -->
+  <ellipse cx="256" cy="256" rx="34" ry="15" fill="url(#hgGold)" stroke="#753a19" stroke-width="6.5"/>
+  <polygon points="256,236 272,256 256,276 240,256" fill="url(#silverCap)" stroke="#235b96" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="253" cy="253" r="4.5" fill="#ffffff"/>
+
+  <!-- Ornate sculpted top & bottom golden-frost caps -->
+  <rect x="114" y="74" width="284" height="36" rx="18" fill="url(#hgGold)" stroke="#753a19" stroke-width="8.5"/>
+  <rect x="132" y="82" width="248" height="10" rx="5" fill="#fff9d1" opacity="0.82"/>
+  <!-- Top frost crest diamond -->
+  <polygon points="256,42 292,76 256,94 220,76" fill="url(#silverCap)" stroke="#235b96" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="256,48 232,74 256,82" fill="#ffffff" opacity="0.82"/>
+
+  <rect x="114" y="402" width="284" height="36" rx="18" fill="url(#hgGold)" stroke="#753a19" stroke-width="8.5"/>
+  <rect x="132" y="410" width="248" height="10" rx="5" fill="#fff9d1" opacity="0.75"/>
+  <polygon points="256,468 290,436 256,422 222,436" fill="url(#silverCap)" stroke="#235b96" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Floating icy-blue & golden star sparkles -->
+  <polygon points="88,186 96,204 114,212 96,220 88,238 80,220 62,212 80,204"
+           fill="#c2f9ff" stroke="#235b96" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="426,246 434,264 452,272 434,280 426,298 418,280 400,272 418,264"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="96" cy="340" r="9" fill="#ffe873" stroke="#80411a" stroke-width="4"/>
+  <circle cx="422" cy="146" r="8.5" fill="#c2f9ff" stroke="#235b96" stroke-width="4"/>
+</svg>

@@ -1,0 +1,232 @@
+{
+  "1": {
+    "azimuth": 45,
+    "elevation": 43,
+    "file": "island_001.png",
+    "height": 489,
+    "png_sha256": "8b86e12e17daf29ece41e3cbbce4efc30bd848d6a2887a130010585ae5d58fc6",
+    "source_sha256": "ef424ebecba1144c3104da85078c74e05e30720f005c76944305cd377e3ccb84",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "100": {
+    "azimuth": 339,
+    "elevation": 37,
+    "file": "island_100.png",
+    "height": 461,
+    "png_sha256": "a028a36ccae4462b2b9a09a04d56330783f1dabecee4f43ad3a2190e60b6f519",
+    "source_sha256": "6483ea3849df129cbc73e51f4704a560f72f90f4578e5d1560dc1c1d386e7087",
+    "water_y": -1.6,
+    "width": 704
+  },
+  "101": {
+    "azimuth": 225,
+    "elevation": 39,
+    "file": "island_101.png",
+    "height": 478,
+    "png_sha256": "d57f133ca61c433f848d36bb79360e7d73f7295769b9a7557637fbf4e10788aa",
+    "source_sha256": "c1156566136b16e807453cff8eea50cdecd8e6c4af99675bce67905429d0edea",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "102": {
+    "azimuth": 45,
+    "elevation": 37,
+    "file": "island_102.png",
+    "height": 506,
+    "png_sha256": "677387e7b9374a49ab741add9174e7dfd2bb5da53904e448e512c81fab19cad6",
+    "source_sha256": "e8f5b3b4b4d2bfe4665263eabaf94b590883d2bf213fb8fc447367d978fe5ebc",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "103": {
+    "azimuth": 45,
+    "elevation": 41,
+    "file": "island_103.png",
+    "height": 509,
+    "png_sha256": "1a13d0106d1d896ca117689a6f01eac41049304015760f04cc06f1042587072c",
+    "source_sha256": "554fc82424e3bf70b196d8eb014fb2a96c5ca9070beb3a9cbed2135847c86475",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "104": {
+    "azimuth": 202,
+    "elevation": 35,
+    "file": "island_104.png",
+    "height": 457,
+    "png_sha256": "f6b3f5c2654a9f472b3c4f57d1e65e08c0d2bb712a8837da77ad68c6de9500c9",
+    "source_sha256": "183fce22003044655c9e6286d3fc7285bcc4fb4611d3a4ee998d22595c240c8b",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "105": {
+    "azimuth": 27,
+    "elevation": 39,
+    "file": "island_105.png",
+    "height": 507,
+    "png_sha256": "91c4dd834d4b2cb181aa39bb139597677cedabb58281f5a0fc4651947aebf798",
+    "source_sha256": "e7f17015ac3e9983d18dc47489486c846f8ef1017c1a72f1a773245c5a0c371b",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "106": {
+    "azimuth": 33,
+    "elevation": 36,
+    "file": "island_106.png",
+    "height": 506,
+    "png_sha256": "88f994327fa7796690605a87938a0ff97b05f07404783c2ef8b0f3a2ef9eb8d2",
+    "source_sha256": "edf3948cba0c1a8e7988f02270ce30230d7a085d498cc948915dc9233abcee74",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "107": {
+    "azimuth": 202,
+    "elevation": 35,
+    "file": "island_107.png",
+    "height": 503,
+    "png_sha256": "814879e514f50e1cca67fc7440460739e33ae9e39e7f7422383b7eaa35e71291",
+    "source_sha256": "0b9c05ccff8877be41d02d54aafd21aaab1a9fd40e82fb5f0df0805bc4426079",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "108": {
+    "azimuth": 53,
+    "elevation": 36,
+    "file": "island_108.png",
+    "height": 498,
+    "png_sha256": "1493bef762f2e6a47986f1f5271f9da20a4421dcf4b0b80bb13546c2a72ebd33",
+    "source_sha256": "bd878379f2275e7302ec1709cacd706d6a8264a9be02b1382646012325d9c4d7",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "109": {
+    "azimuth": 33,
+    "elevation": 36,
+    "file": "island_109.png",
+    "height": 509,
+    "png_sha256": "070055d9d4bb533c8e23ee4307d84a41d9a8aedb8aeff65795fc5dc1029baf14",
+    "source_sha256": "b8882d742b93150896fe6c651bd45896dde56e1a0006a5655a9c0f40139ef987",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "110": {
+    "azimuth": 45,
+    "elevation": 39,
+    "file": "island_110.png",
+    "height": 513,
+    "png_sha256": "776dc48fedba0918e449121d5f22ec2c92c78f390beb4f3c51a3af1cfb18ec6e",
+    "source_sha256": "eb95c6445c6b6427f81f697b005cb06358ce7705c13969b3b429a33b3eef1be4",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "2": {
+    "azimuth": 45,
+    "elevation": 39,
+    "file": "island_002.png",
+    "height": 512,
+    "png_sha256": "2938b1dd71a4fd795fa05bef48f965d2e099fc93579bc8e43984162eb2ade7db",
+    "source_sha256": "0ac62deff66aad1f82f3b2d628796e757da0cdb359f059f1a048808b66a6d5fb",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "201": {
+    "azimuth": 135,
+    "elevation": 40,
+    "file": "island_201.png",
+    "height": 481,
+    "png_sha256": "e58f7a145eee196d6915c34969da1b6a102ac5c4bfdd8fe9981292a3011d85ec",
+    "source_sha256": "4cddbc13eda1657494743b8257be409ccb12c33164b0e264f701792781d8489e",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "202": {
+    "azimuth": 339,
+    "elevation": 35,
+    "file": "island_202.png",
+    "height": 498,
+    "png_sha256": "bcab54a7290350c8452a4d1c93dee41a6d108dbf0dbee53ebe484218dc3d0bf1",
+    "source_sha256": "7d7e0d66d21b02516f5cea72c7b43b91a4031487123f4993d6a5b56b69c07408",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "203": {
+    "azimuth": 45,
+    "elevation": 42,
+    "file": "island_203.png",
+    "height": 483,
+    "png_sha256": "538e5392a94c5cc0f8222b56732bd43335d329f10b356cfe9f279783c592c21a",
+    "source_sha256": "1533851d6e3a8f7555fce173d70819d6076e5fc274f1e7a77699e8daa05a1f3e",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "204": {
+    "azimuth": 200,
+    "elevation": 36,
+    "file": "island_204.png",
+    "height": 522,
+    "png_sha256": "160c875608c8133fea4a228b7d8046e08fcc83bc4739508550aa6bc435b88e17",
+    "source_sha256": "fae4b9930656925d3f35e27f9328d0574e7fa104805f12b7a23b146e19067ff5",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "3": {
+    "azimuth": 135,
+    "elevation": 40,
+    "file": "island_003.png",
+    "height": 490,
+    "png_sha256": "af9bcd4dc48a9405571537e30591f81d5ad6cf97694cc6eb1004078c20a657f7",
+    "source_sha256": "984853d7f91d242723bbd7addbce71534bfaa91fa2b01fe12b206bbd294082dd",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "4": {
+    "azimuth": 45,
+    "elevation": 40,
+    "file": "island_004.png",
+    "height": 501,
+    "png_sha256": "1cac0250d187acbe619655f4635c71b8ae659a15f87fbdee1aab609d52667558",
+    "source_sha256": "45980aa152b54bceb999ecbd8256d7c52996fa9a501540822b5603de42ac4e8a",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "5": {
+    "azimuth": 45,
+    "elevation": 43,
+    "file": "island_005.png",
+    "height": 514,
+    "png_sha256": "f81638da12705f6f92d6ef310c9837477acbb81c2b74ac42775432da88bd0eaf",
+    "source_sha256": "e05fc9e6805ebe7ab9b6380af733b0e65ab776b6dcab1b0bde79cfe51003e9a6",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "6": {
+    "azimuth": 315,
+    "elevation": 39,
+    "file": "island_006.png",
+    "height": 507,
+    "png_sha256": "6492deaf3936567959aeed6e195b8c2a59c7925e2503854e015d0e944ca7813f",
+    "source_sha256": "d9bfcaff2d885e777449ece49fc6f55f3182a29278aadf665c7983d5bc7c26f4",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "7": {
+    "azimuth": 40,
+    "elevation": 39,
+    "file": "island_007.png",
+    "height": 497,
+    "png_sha256": "4ceb133cd75dcffd5866085893c240274979875c52baa67bde160e045c1c5ce3",
+    "source_sha256": "f6d8b74a7ba2ee4a0455de64d608372eb48a90e88a7b87ca8ca840d3c32c336e",
+    "water_y": -1.35,
+    "width": 704
+  },
+  "8": {
+    "azimuth": 43,
+    "elevation": 39,
+    "file": "island_008.png",
+    "height": 495,
+    "png_sha256": "1fdcdf2c9b5127b6f150a149bc3579b019004cd01bbffd42e39d7ccdab673f7e",
+    "source_sha256": "15900ca5c7d88707c95c3cdd786ae6c2428d09b9b2ae9b7dfc15f0fcfc9fd300",
+    "water_y": -1.35,
+    "width": 704
+  }
+}

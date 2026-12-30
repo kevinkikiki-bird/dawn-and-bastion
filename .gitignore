@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+
+# Godot 4+
+godot/.godot/
+godot/export_presets.cfg
+godot/export_credentials.cfg
+
+# Build & Export Outputs (keep outputs & signing keys outside repo)
+builds/
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*.key
+*.pem
+*.idsig
+.env
+.env.*
+
+# Node / Python / Temp
+node_modules/
+__pycache__/
+*.pyc
+*.tmp

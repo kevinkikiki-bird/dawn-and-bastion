@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="stormOrb" cx="40%" cy="35%" r="62%">
+      <stop offset="0%" stop-color="#faf0ff"/>
+      <stop offset="28%" stop-color="#c985ff"/>
+      <stop offset="68%" stop-color="#7635e0"/>
+      <stop offset="100%" stop-color="#411b8f"/>
+    </radialGradient>
+    <linearGradient id="boltGold" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fffee8"/>
+      <stop offset="35%" stop-color="#ffe35e"/>
+      <stop offset="78%" stop-color="#ffae29"/>
+      <stop offset="100%" stop-color="#e07319"/>
+    </linearGradient>
+    <linearGradient id="goldFrame" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff7bd"/>
+      <stop offset="38%" stop-color="#ffd459"/>
+      <stop offset="76%" stop-color="#e89427"/>
+      <stop offset="100%" stop-color="#b0561a"/>
+    </linearGradient>
+    <linearGradient id="wingFeather" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf5"/>
+      <stop offset="55%" stop-color="#ebe0ff"/>
+      <stop offset="100%" stop-color="#a888f0"/>
+    </linearGradient>
+    <linearGradient id="echoSwirl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0e3ff"/>
+      <stop offset="55%" stop-color="#a67ff7"/>
+      <stop offset="100%" stop-color="#693cc9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Echoing stylized storm-wind swirl curls -->
+  <path d="M104 374 C60 356, 52 308, 86 286 C106 274, 130 286, 126 308 C122 324, 102 326, 98 312 C94 334, 118 352, 150 350 Z"
+        fill="url(#echoSwirl)" stroke="#542b82" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M408 142 C450 160, 458 208, 424 230 C404 242, 380 230, 384 208 C388 192, 408 190, 412 204 C416 182, 392 164, 360 166 Z"
+        fill="url(#echoSwirl)" stroke="#542b82" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Twin plump winged golden-and-ivory storm crests -->
+  <path d="M168 202 C114 150, 56 154, 46 196 C40 222, 66 238, 92 238 C64 246, 58 274, 82 288 C102 300, 134 294, 168 276 Z"
+        fill="url(#wingFeather)" stroke="#733c20" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M166 200 C118 164, 72 166, 62 196 C88 206, 124 218, 162 232 Z"
+        fill="url(#goldFrame)" stroke="#733c20" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M74 188 C98 176, 128 186, 154 206" fill="none" stroke="#fff9cc" stroke-width="4.5" stroke-linecap="round"/>
+
+  <path d="M344 202 C398 150, 456 154, 466 196 C472 222, 446 238, 420 238 C448 246, 454 274, 430 288 C410 300, 378 294, 344 276 Z"
+        fill="url(#wingFeather)" stroke="#733c20" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M346 200 C394 164, 440 166, 450 196 C424 206, 388 218, 350 232 Z"
+        fill="url(#goldFrame)" stroke="#733c20" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M438 188 C414 176, 384 186, 358 206" fill="none" stroke="#fff4bd" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Ornate top crown finial & bottom storm chime pendant -->
+  <path d="M228 118 C228 74, 244 48, 256 44 C268 48, 284 74, 284 118 Z"
+        fill="url(#goldFrame)" stroke="#783c1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="78" r="14" fill="#dfb3ff" stroke="#5c2d85" stroke-width="5.5"/>
+  <circle cx="252" cy="74" r="5.5" fill="#ffffff"/>
+
+  <path d="M222 372 L290 372 L274 446 C268 462, 244 462, 238 446 Z"
+        fill="url(#goldFrame)" stroke="#783c1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="444" r="18" fill="url(#goldFrame)" stroke="#783c1c" stroke-width="6.5"/>
+  <circle cx="251" cy="439" r="6" fill="#fff9d1"/>
+
+  <!-- Sculpted outer golden astrolabe relic ring -->
+  <circle cx="256" cy="248" r="134" fill="url(#goldFrame)" stroke="#783c1c" stroke-width="8"/>
+  <circle cx="256" cy="248" r="120" fill="none" stroke="#fff9cc" stroke-width="5.5" opacity="0.88"/>
+
+  <!-- Glowing violet-amethyst storm orb with cyan & lilac colored rim highlights -->
+  <circle cx="256" cy="248" r="102" fill="url(#stormOrb)" stroke="#532882" stroke-width="7"/>
+  <path d="M180 220 C204 176, 266 164, 312 192" fill="none" stroke="#9beeff" stroke-width="6.5" stroke-linecap="round" opacity="0.78"/>
+  <path d="M188 286 C220 328, 288 334, 328 292" fill="none" stroke="#e5a6ff" stroke-width="6.5" stroke-linecap="round" opacity="0.80"/>
+  <ellipse cx="212" cy="202" rx="22" ry="14" transform="rotate(-32 212 202)" fill="#ffffff" opacity="0.72"/>
+
+  <!-- Four golden cardinal star studs on the relic ring -->
+  <g stroke="#783c1c" stroke-width="5.5" stroke-linejoin="round" fill="url(#goldFrame)">
+    <polygon points="256,102 266,120 284,130 266,140 256,158 246,140 228,130 246,120"/>
+    <polygon points="256,342 266,360 284,370 266,380 256,398 246,380 228,370 246,360"/>
+    <circle cx="134" cy="248" r="15"/>
+    <circle cx="378" cy="248" r="15"/>
+  </g>
+  <circle cx="130" cy="244" r="5" fill="#fff9cc"/>
+  <circle cx="374" cy="244" r="5" fill="#fff9cc"/>
+
+  <!-- Plump, bold golden-electric lightning bolt cutting heroically across the amethyst orb -->
+  <polygon points="282,126 196,246 250,246 218,368 322,232 266,232"
+           fill="url(#boltGold)" stroke="#753818" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="274,148 214,234 252,234 236,326 300,242 258,242"
+           fill="#fffde6" opacity="0.88"/>
+
+  <!-- Bright floating thunder & echo sparkles -->
+  <polygon points="104,92 112,110 130,118 112,126 104,144 96,126 78,118 96,110"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="416,356 424,374 442,382 424,390 416,408 408,390 390,382 408,374"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="390,82 396,95 409,101 396,107 390,120 384,107 371,101 384,95"
+           fill="#e8c7ff" stroke="#542b82" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="152" cy="414" r="9" fill="#b8f0ff" stroke="#2c639c" stroke-width="4"/>
+  <circle cx="348" cy="422" r="8" fill="#ffe770" stroke="#85431c" stroke-width="4"/>
+</svg>

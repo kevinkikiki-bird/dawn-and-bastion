@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="wingWhite" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#E4F6FF"/>
+      <stop offset="100%" stop-color="#9BD4EE"/>
+    </linearGradient>
+    <linearGradient id="wingMint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BFFFF4"/>
+      <stop offset="55%" stop-color="#48D9C8"/>
+      <stop offset="100%" stop-color="#1E8BA8"/>
+    </linearGradient>
+    <linearGradient id="platinumGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8D2"/>
+      <stop offset="46%" stop-color="#F2C04E"/>
+      <stop offset="100%" stop-color="#A66718"/>
+    </linearGradient>
+    <linearGradient id="lanternPane" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#1E4B78"/>
+      <stop offset="50%" stop-color="#13335A"/>
+      <stop offset="100%" stop-color="#1D5C7A"/>
+    </linearGradient>
+    <radialGradient id="starFlame" cx="50%" cy="46%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="36%" stop-color="#D8FFF8"/>
+      <stop offset="72%" stop-color="#4CF2DE"/>
+      <stop offset="100%" stop-color="#16A6C8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sweeping Left & Right Twin Platinum-Aqua Wings -->
+  <g stroke="#1C345E" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Left Wing Upper Tier -->
+    <path d="M196 226 C144 156, 78 134, 34 152 C52 192, 92 224, 152 240 Z" fill="url(#wingWhite)"/>
+    <!-- Left Wing Mid Tier -->
+    <path d="M188 250 C128 228, 72 232, 46 266 C78 294, 128 298, 184 282 Z" fill="url(#wingMint)"/>
+    <!-- Left Wing Lower Tier -->
+    <path d="M194 282 C148 296, 108 320, 92 352 C132 362, 174 342, 204 308 Z" fill="url(#wingWhite)"/>
+
+    <!-- Right Wing Upper Tier -->
+    <path d="M316 226 C368 156, 434 134, 478 152 C460 192, 420 224, 360 240 Z" fill="url(#wingWhite)"/>
+    <!-- Right Wing Mid Tier -->
+    <path d="M324 250 C384 228, 440 232, 466 266 C434 294, 384 298, 328 282 Z" fill="url(#wingMint)"/>
+    <!-- Right Wing Lower Tier -->
+    <path d="M318 282 C364 296, 404 320, 420 352 C380 362, 338 342, 308 308 Z" fill="url(#wingWhite)"/>
+  </g>
+
+  <!-- Crisp Gold Leading Wing Clasps -->
+  <g fill="url(#platinumGold)" stroke="#4C2B0E" stroke-width="6.5" stroke-linejoin="round">
+    <path d="M194 222 C164 218, 144 234, 148 262 C164 268, 184 260, 198 244 Z"/>
+    <path d="M318 222 C348 218, 368 234, 364 262 C348 268, 328 260, 314 244 Z"/>
+  </g>
+
+  <!-- Lantern Hanging Ring at Top -->
+  <circle cx="256" cy="76" r="24" fill="none" stroke="#4C2B0E" stroke-width="18"/>
+  <circle cx="256" cy="76" r="24" fill="none" stroke="url(#platinumGold)" stroke-width="9"/>
+
+  <!-- Central Starlight Lantern Glass Chamber -->
+  <polygon points="196,174 316,174 304,358 208,358" fill="url(#lanternPane)" stroke="#1C345E" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Radiant Aqua-Mint Starlight Core Inside Lantern -->
+  <ellipse cx="256" cy="268" rx="44" ry="66" fill="url(#starFlame)" opacity="0.96"/>
+  <path d="M256 196 L270 248 L310 268 L270 288 L256 340 L242 288 L202 268 L242 248 Z" fill="#FFFFFF" stroke="#22B8C8" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="268" r="14" fill="#FFF7B8"/>
+
+  <!-- Gilded Lantern Corner Ribs -->
+  <g stroke="#4C2B0E" stroke-width="13" stroke-linecap="round">
+    <line x1="202" y1="176" x2="212" y2="358"/>
+    <line x1="310" y1="176" x2="300" y2="358"/>
+  </g>
+  <g stroke="url(#platinumGold)" stroke-width="6.5" stroke-linecap="round">
+    <line x1="202" y1="176" x2="212" y2="358"/>
+    <line x1="310" y1="176" x2="300" y2="358"/>
+  </g>
+
+  <!-- Sculpted Platinum-Gold Lantern Dome Roof -->
+  <path d="M170 176 C182 128, 218 100, 256 96 C294 100, 330 128, 342 176 Z" fill="url(#platinumGold)" stroke="#4C2B0E" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M196 158 C210 128, 232 114, 256 112" fill="none" stroke="#FFFBE0" stroke-width="6.5" stroke-linecap="round" opacity="0.86"/>
+  <rect x="172" y="164" width="168" height="24" rx="10" fill="url(#platinumGold)" stroke="#4C2B0E" stroke-width="8"/>
+
+  <!-- Sculpted Lantern Base & Diamond Finial -->
+  <rect x="184" y="346" width="144" height="24" rx="10" fill="url(#platinumGold)" stroke="#4C2B0E" stroke-width="8"/>
+  <polygon points="212,370 300,370 256,458" fill="url(#platinumGold)" stroke="#4C2B0E" stroke-width="9" stroke-linejoin="round"/>
+  <polygon points="256,382 276,412 256,440 236,412" fill="#8CFFF2" stroke="#1C345E" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- Crisp Starlight Sparkles -->
+  <g fill="#FFF9CF" stroke="#C9881E" stroke-width="3">
+    <path d="M126 102 L133 118 L149 125 L133 132 L126 148 L119 132 L103 125 L119 118 Z"/>
+    <path d="M386 102 L393 118 L409 125 L393 132 L386 148 L379 132 L363 125 L379 118 Z"/>
+  </g>
+</svg>

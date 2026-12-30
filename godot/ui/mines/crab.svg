@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="shellMain" cx="42%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7F66"/>
+      <stop offset="42%" stop-color="#E43D33"/>
+      <stop offset="84%" stop-color="#A61D22"/>
+      <stop offset="100%" stop-color="#751118"/>
+    </radialGradient>
+    <linearGradient id="shellPlate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF9B7D"/>
+      <stop offset="50%" stop-color="#D9322B"/>
+      <stop offset="100%" stop-color="#8A171C"/>
+    </linearGradient>
+    <linearGradient id="goldArmor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF2AE"/>
+      <stop offset="48%" stop-color="#F2B43C"/>
+      <stop offset="100%" stop-color="#A86014"/>
+    </linearGradient>
+    <linearGradient id="clawGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF8C6D"/>
+      <stop offset="45%" stop-color="#E53E32"/>
+      <stop offset="100%" stop-color="#9A1A20"/>
+    </linearGradient>
+    <linearGradient id="legGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF9A68"/>
+      <stop offset="60%" stop-color="#D43A2E"/>
+      <stop offset="100%" stop-color="#8A1A1E"/>
+    </linearGradient>
+    <radialGradient id="eyeOrb" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFAD0"/>
+      <stop offset="60%" stop-color="#FFCE42"/>
+      <stop offset="100%" stop-color="#D97C14"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 8 Articulated Armored Legs (4 Left, 4 Right) -->
+  <g stroke="#541416" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round" fill="url(#legGrad)">
+    <!-- Left 4 legs -->
+    <path d="M136 274 L76 266 L54 302 L72 308 L92 284 L138 292 Z"/>
+    <path d="M134 306 L64 318 L48 358 L68 362 L84 334 L138 326 Z"/>
+    <path d="M144 338 L78 366 L70 410 L90 412 L102 380 L152 356 Z"/>
+    <path d="M168 366 L116 408 L114 446 L134 446 L142 416 L184 378 Z"/>
+    <!-- Right 4 legs -->
+    <path d="M376 274 L436 266 L458 302 L440 308 L420 284 L374 292 Z"/>
+    <path d="M378 306 L448 318 L464 358 L444 362 L428 334 L374 326 Z"/>
+    <path d="M368 338 L434 366 L442 410 L422 412 L410 380 L360 356 Z"/>
+    <path d="M344 366 L396 408 L398 446 L378 446 L370 416 L328 378 Z"/>
+  </g>
+  <!-- Golden Knee Rivets on Legs -->
+  <g fill="url(#goldArmor)" stroke="#541416" stroke-width="4.5">
+    <circle cx="84" cy="276" r="9"/>
+    <circle cx="76" cy="326" r="9"/>
+    <circle cx="92" cy="372" r="9"/>
+    <circle cx="128" cy="412" r="8"/>
+    <circle cx="428" cy="276" r="9"/>
+    <circle cx="436" cy="326" r="9"/>
+    <circle cx="420" cy="372" r="9"/>
+    <circle cx="384" cy="412" r="8"/>
+  </g>
+
+  <!-- Twin Massive Raised Armored Pincers (Top Front) -->
+  <!-- Left Arm & Shield Pincer -->
+  <path d="M150 242 C110 218, 80 174, 92 126 C104 82, 152 68, 186 98 C164 114, 156 138, 166 164 C178 148, 198 144, 214 156 C202 194, 180 228, 150 242 Z" fill="url(#clawGrad)" stroke="#541416" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M104 134 C112 104, 140 94, 164 106" fill="none" stroke="#FFC4AD" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <!-- Left Pincer Golden Guard Band -->
+  <path d="M114 202 C130 184, 152 178, 174 188 L164 212 C146 204, 128 210, 118 220 Z" fill="url(#goldArmor)" stroke="#541416" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Right Arm & Shield Pincer -->
+  <path d="M362 242 C402 218, 432 174, 420 126 C408 82, 360 68, 326 98 C348 114, 356 138, 346 164 C334 148, 314 144, 298 156 C310 194, 332 228, 362 242 Z" fill="url(#clawGrad)" stroke="#541416" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M408 134 C400 104, 372 94, 348 106" fill="none" stroke="#FFC4AD" stroke-width="6" stroke-linecap="round" opacity="0.8"/>
+  <!-- Right Pincer Golden Guard Band -->
+  <path d="M398 202 C382 184, 360 178, 338 188 L348 212 C366 204, 384 210, 394 220 Z" fill="url(#goldArmor)" stroke="#541416" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- Heavy Domed Armored Shield Carapace -->
+  <path d="M118 286 C112 226, 166 174, 256 174 C346 174, 400 226, 394 286 C388 352, 336 394, 256 394 C176 394, 124 352, 118 286 Z" fill="url(#shellMain)" stroke="#541416" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Gilded Rim Shield Trim Around Carapace -->
+  <path d="M132 292 C136 346, 184 380, 256 380 C328 380, 376 346, 380 292 C352 318, 308 334, 256 334 C204 334, 160 318, 132 292 Z" fill="url(#shellPlate)" stroke="#541416" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M126 286 C158 318, 204 334, 256 334 C308 334, 354 318, 386 286" fill="none" stroke="url(#goldArmor)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Central Golden Shield Crest / Boss on Carapace -->
+  <path d="M256 186 L296 226 L284 294 L256 318 L228 294 L216 226 Z" fill="url(#goldArmor)" stroke="#541416" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M256 206 L278 232 L270 282 L256 296 L242 282 L234 232 Z" fill="url(#shellMain)" stroke="#702814" stroke-width="4.5" stroke-linejoin="round"/>
+  <ellipse cx="246" cy="236" rx="10" ry="18" transform="rotate(-14 246 236)" fill="#FFCCBA" opacity="0.72"/>
+
+  <!-- Side Armor Boss Studs -->
+  <g fill="url(#goldArmor)" stroke="#541416" stroke-width="5">
+    <circle cx="176" cy="264" r="14"/>
+    <circle cx="336" cy="264" r="14"/>
+  </g>
+  <ellipse cx="170" cy="222" rx="22" ry="11" transform="rotate(-28 170 222)" fill="#FFD5C4" opacity="0.62"/>
+
+  <!-- Cute Armored Brow Visor & Stalked Golden Eyes -->
+  <path d="M174 206 C198 182, 314 182, 338 206 C310 198, 202 198, 174 206 Z" fill="url(#goldArmor)" stroke="#541416" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Eye Stalks -->
+  <rect x="200" y="150" width="16" height="32" rx="7" fill="url(#clawGrad)" stroke="#541416" stroke-width="6"/>
+  <rect x="296" y="150" width="16" height="32" rx="7" fill="url(#clawGrad)" stroke="#541416" stroke-width="6"/>
+  <!-- Left & Right Golden Eyes -->
+  <circle cx="208" cy="144" r="24" fill="url(#eyeOrb)" stroke="#541416" stroke-width="7"/>
+  <circle cx="212" cy="144" r="11" fill="#3B1418"/>
+  <circle cx="206" cy="138" r="5" fill="#FFFFFF"/>
+  <circle cx="304" cy="144" r="24" fill="url(#eyeOrb)" stroke="#541416" stroke-width="7"/>
+  <circle cx="300" cy="144" r="11" fill="#3B1418"/>
+  <circle cx="294" cy="138" r="5" fill="#FFFFFF"/>
+</svg>

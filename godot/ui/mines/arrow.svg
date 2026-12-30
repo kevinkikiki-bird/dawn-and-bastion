@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Warm ivory-cream watchtower limestone -->
+    <linearGradient id="towerStone" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf0"/>
+      <stop offset="48%" stop-color="#f2e1c2"/>
+      <stop offset="100%" stop-color="#cca87a"/>
+    </linearGradient>
+    <!-- Sapphire-azure conical storybook roof -->
+    <linearGradient id="roofBlue" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#87e2ff"/>
+      <stop offset="42%" stop-color="#409fd9"/>
+      <stop offset="100%" stop-color="#215e96"/>
+    </linearGradient>
+    <!-- Warm sculpted gold accents -->
+    <linearGradient id="towerGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="40%" stop-color="#ffd452"/>
+      <stop offset="78%" stop-color="#e38f22"/>
+      <stop offset="100%" stop-color="#ad5217"/>
+    </linearGradient>
+    <!-- Glowing starlight cyan emitter crystal -->
+    <radialGradient id="towerCyan" cx="42%" cy="36%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#9ff4ff"/>
+      <stop offset="76%" stop-color="#28b8f5"/>
+      <stop offset="100%" stop-color="#1969bd"/>
+    </radialGradient>
+    <!-- Coral pennant flag -->
+    <linearGradient id="pennantCoral" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffaa8f"/>
+      <stop offset="55%" stop-color="#f56e58"/>
+      <stop offset="100%" stop-color="#c43831"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Playful fluttering coral-peach pennant flag atop spire -->
+  <path d="M256 64 C298 54, 344 64, 380 86 C348 104, 304 116, 256 122 Z"
+        fill="url(#pennantCoral)" stroke="#752d20" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M272 78 C302 74, 330 78, 356 88" fill="none" stroke="#ffd2bf" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+  <rect x="246" y="64" width="20" height="84" rx="8" fill="url(#towerGold)" stroke="#753a19" stroke-width="6.5"/>
+
+  <!-- Plump rounded cream-limestone watchtower base & plinth -->
+  <path d="M126 392 C126 376, 140 368, 158 368 L354 368 C372 368, 386 376, 386 392 L396 430 C396 448, 380 456, 360 456 L152 456 C132 456, 116 448, 116 430 Z"
+        fill="url(#towerStone)" stroke="#703c20" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M142 384 L326 384" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Stout tapered watchtower masonry body with coral side buttresses -->
+  <path d="M168 232 L344 232 L362 374 L150 374 Z"
+        fill="url(#towerStone)" stroke="#703c20" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Left sunny sheen & right warm shadow -->
+  <polygon points="174,240 242,240 234,366 158,366" fill="#fffdf5" opacity="0.55"/>
+  <polygon points="292,240 338,240 354,366 302,366" fill="#c79e6d" opacity="0.45"/>
+  <!-- Coral-terracotta architectural corner buttress ribs -->
+  <rect x="136" y="256" width="38" height="114" rx="14" fill="url(#pennantCoral)" stroke="#752d20" stroke-width="7"/>
+  <rect x="338" y="256" width="38" height="114" rx="14" fill="url(#pennantCoral)" stroke="#752d20" stroke-width="7"/>
+  <!-- Warm golden waist collar band -->
+  <rect x="142" y="352" width="228" height="28" rx="12" fill="url(#towerGold)" stroke="#753a19" stroke-width="7"/>
+  <path d="M162 362 L322 362" stroke="#fff9cc" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Cute rounded arched arrow embrasure window with glowing cyan sheen -->
+  <path d="M226 344 L226 290 C226 270, 240 258, 256 258 C272 258, 286 270, 286 290 L286 344 Z"
+        fill="#244259" stroke="#703c20" stroke-width="7.5" stroke-linejoin="round"/>
+  <ellipse cx="250" cy="292" rx="11" ry="16" fill="url(#towerCyan)" opacity="0.85"/>
+  <circle cx="246" cy="285" r="4.5" fill="#ffffff"/>
+
+  <!-- Plump sapphire-blue conical roof with curved scalloped eaves -->
+  <path d="M114 238 C154 166, 206 120, 256 108 C306 120, 358 166, 398 238 Q256 266 114 238 Z"
+        fill="url(#roofBlue)" stroke="#29598a" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Luminous sunlit sky-blue roof highlight -->
+  <path d="M142 222 C176 168, 214 134, 250 120 C230 162, 206 196, 178 232 Z" fill="#b8f2ff" opacity="0.58"/>
+  <path d="M170 202 C194 164, 218 140, 242 128" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.82"/>
+
+  <!-- Golden eaves trim collar & star badge on roof front -->
+  <path d="M118 232 Q256 262 394 232 Q396 256 256 276 Q116 256 118 232 Z"
+        fill="url(#towerGold)" stroke="#753a19" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M144 246 Q256 268 368 246" fill="none" stroke="#fff9cc" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <polygon points="256,162 269,184 294,189 276,207 280,232 256,220 232,232 236,207 218,189 243,184"
+           fill="url(#towerGold)" stroke="#753a19" stroke-width="6.5" stroke-linejoin="round"/>
+  <circle cx="250" cy="192" r="7" fill="#fffde6" opacity="0.90"/>
+
+  <!-- Radiant faceted cyan starlight emitter crystal crowning the spire -->
+  <polygon points="256,36 284,74 256,112 228,74"
+           fill="url(#towerCyan)" stroke="#29598a" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="256,44 236,74 256,102" fill="#e0fbff" opacity="0.72"/>
+  <circle cx="249" cy="68" r="7.5" fill="#ffffff"/>
+
+  <!-- Cute floating golden & cyan sparkles -->
+  <polygon points="104,116 112,134 130,142 112,150 104,168 96,150 78,142 96,134"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="418,162 425,177 440,184 425,191 418,206 411,191 396,184 411,177"
+           fill="#a8f5ff" stroke="#2c639c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="416" cy="348" r="8.5" fill="#ffe770" stroke="#85431c" stroke-width="4"/>
+</svg>

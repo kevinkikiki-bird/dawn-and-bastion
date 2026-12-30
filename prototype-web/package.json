@@ -1,0 +1,9 @@
+{
+  "name": "iso-island-defender",
+  "version": "1.2.0",
+  "description": "星屿守望 (Dawn & Bastion) — 玩法验证原型与 Godot 4 双 AI 协作工作区",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

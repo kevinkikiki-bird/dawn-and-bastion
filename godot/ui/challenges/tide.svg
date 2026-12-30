@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="deepWave" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#36AEE8"/>
+      <stop offset="38%" stop-color="#1E68C6"/>
+      <stop offset="76%" stop-color="#143D94"/>
+      <stop offset="100%" stop-color="#0E2260"/>
+    </linearGradient>
+    <linearGradient id="innerTrough" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#173884"/>
+      <stop offset="100%" stop-color="#0C1B4E"/>
+    </linearGradient>
+    <linearGradient id="surfFoam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="56%" stop-color="#CCFFF8"/>
+      <stop offset="100%" stop-color="#64DCF0"/>
+    </linearGradient>
+    <radialGradient id="tidePearl" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="36%" stop-color="#FFF6EE"/>
+      <stop offset="68%" stop-color="#D8F3FF"/>
+      <stop offset="88%" stop-color="#F6C8EA"/>
+      <stop offset="100%" stop-color="#9A9CE2"/>
+    </radialGradient>
+    <linearGradient id="goldSwirl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF6BC"/>
+      <stop offset="50%" stop-color="#F5BC42"/>
+      <stop offset="100%" stop-color="#B06816"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Indigo Shadow Hollow Behind Pearl -->
+  <circle cx="244" cy="272" r="118" fill="url(#innerTrough)"/>
+
+  <!-- Sweeping Great Curling Ocean Wave Body -->
+  <path d="M84 374 C44 302, 52 194, 118 122 C188 46, 314 36, 396 102 C450 146, 474 220, 458 298 C442 380, 368 446, 276 462 C184 476, 118 436, 84 374 Z M234 156 C164 160, 128 228, 152 294 C174 352, 246 380, 306 346 C356 318, 372 248, 336 202 C310 170, 272 154, 234 156 Z" fill="url(#deepWave)" stroke="#11245C" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Luminous Inner Wave Current Highlight Bands -->
+  <path d="M126 154 C188 86, 298 78, 370 132 C414 166, 434 222, 424 282" fill="none" stroke="#64E4FF" stroke-width="12" stroke-linecap="round" opacity="0.65"/>
+  <path d="M402 346 C364 406, 292 436, 212 426" fill="none" stroke="#48B8F2" stroke-width="10" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Glowing Moonlit Pearl Cradled in the Wave Spiral -->
+  <circle cx="248" cy="264" r="82" fill="url(#tidePearl)" stroke="#2E3678" stroke-width="9"/>
+  <path d="M192 296 C218 326, 276 328, 306 296" fill="none" stroke="#8CEBFF" stroke-width="10" stroke-linecap="round" opacity="0.56"/>
+  <path d="M206 312 C232 330, 272 328, 294 310" fill="none" stroke="#F8A8D4" stroke-width="7" stroke-linecap="round" opacity="0.48"/>
+  <ellipse cx="216" cy="230" rx="26" ry="17" transform="rotate(-32 216 230)" fill="#FFFFFF" opacity="0.96"/>
+  <circle cx="200" cy="256" r="8" fill="#FFFFFF" opacity="0.88"/>
+
+  <!-- Dramatic Cresting White-Aqua Surf Foam Curl Embracing Top & Left -->
+  <path d="M116 142 C158 76, 250 48, 330 74 C368 86, 404 114, 420 156 C392 142, 364 146, 344 162 C332 132, 304 116, 266 118 C218 122, 184 156, 174 198 C156 178, 134 180, 118 202 C108 182, 108 158, 116 142 Z" fill="url(#surfFoam)" stroke="#14407A" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Lower Rolling Foam Swirl Wrapping Around Bottom Right of Pearl -->
+  <path d="M104 374 C156 426, 256 446, 338 408 C394 382, 434 334, 446 276 C422 308, 390 324, 356 322 C336 356, 286 382, 232 378 C178 374, 138 344, 118 308 C100 328, 96 354, 104 374 Z" fill="url(#surfFoam)" stroke="#14407A" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Golden Tide-Beacon Ring Accent Under Pearl -->
+  <path d="M168 350 C208 384, 282 388, 326 354" fill="none" stroke="#5A3310" stroke-width="18" stroke-linecap="round"/>
+  <path d="M168 350 C208 384, 282 388, 326 354" fill="none" stroke="url(#goldSwirl)" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Crisp Flying Sea-Spray Droplets & Starlight Sparkle -->
+  <g fill="#E4FFF9" stroke="#14407A" stroke-width="6">
+    <circle cx="80" cy="112" r="14"/>
+    <circle cx="436" cy="108" r="12"/>
+    <circle cx="456" cy="198" r="10"/>
+  </g>
+  <g fill="#FFF9CF" stroke="#C8821A" stroke-width="3">
+    <path d="M294 206 L300 220 L314 226 L300 232 L294 246 L288 232 L274 226 L288 220 Z"/>
+    <path d="M124 274 L129 286 L141 291 L129 296 L124 308 L119 296 L107 291 L119 286 Z"/>
+  </g>
+</svg>

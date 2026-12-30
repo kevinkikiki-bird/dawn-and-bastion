@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/camera/ortho_orbit_camera.gd" id="1_cam"]
+
+[node name="OrthoOrbitCamera" type="Node3D"]
+script = ExtResource("1_cam")
+
+[node name="ElevationPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.81649658, -0.57735027, 0, 0.57735027, 0.81649658, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="ElevationPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 24)
+projection = 1
+current = true
+size = 13.5
+near = 0.05
+far = 120.0

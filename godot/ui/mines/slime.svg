@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Plump glowing amber-honey magma slime jelly -->
+    <radialGradient id="slimeBody" cx="42%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="28%" stop-color="#ffba42"/>
+      <stop offset="68%" stop-color="#f26b21"/>
+      <stop offset="100%" stop-color="#b52d1d"/>
+    </radialGradient>
+    <radialGradient id="slimeBelly" cx="50%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#ffea8a" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ff8a24" stop-opacity="0.0"/>
+    </radialGradient>
+    <!-- Glowing golden-amber & ruby ore crystal shards -->
+    <linearGradient id="amberShard" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fffce0"/>
+      <stop offset="40%" stop-color="#ffd54f"/>
+      <stop offset="85%" stop-color="#e8861e"/>
+      <stop offset="100%" stop-color="#ad4b14"/>
+    </linearGradient>
+    <linearGradient id="rubyShard" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffd6cc"/>
+      <stop offset="42%" stop-color="#ff6b57"/>
+      <stop offset="85%" stop-color="#d42b2b"/>
+      <stop offset="100%" stop-color="#8c1824"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sprouting ruby & golden ore crystal shards on crown -->
+  <polygon points="158,218 118,128 176,102 214,196"
+           fill="url(#rubyShard)" stroke="#752b1e" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="126,130 172,110 176,162 152,188" fill="#ffb8a8" opacity="0.65"/>
+
+  <polygon points="354,218 394,126 336,104 298,196"
+           fill="url(#amberShard)" stroke="#7a3b1a" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="342,114 384,132 356,184 328,164" fill="#fff7bd" opacity="0.72"/>
+
+  <polygon points="256,48 308,136 292,226 220,226 204,136"
+           fill="url(#amberShard)" stroke="#7a3b1a" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="256,56 212,138 248,208 256,136" fill="#fffbe0" opacity="0.82"/>
+  <path d="M256 64 L256 198" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.88"/>
+
+  <!-- Plump adorable jelly dome body with scalloped bouncy base -->
+  <path d="M84 352 C74 260, 140 174, 256 174 C372 174, 438 260, 428 352 C422 414, 366 446, 256 446 C146 446, 90 414, 84 352 Z"
+        fill="url(#slimeBody)" stroke="#7a3419" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Soft translucent belly glow & warm peach rim bounce -->
+  <ellipse cx="256" cy="368" rx="126" ry="62" fill="url(#slimeBelly)"/>
+  <path d="M108 370 C128 416, 186 434, 256 434 C326 434, 384 416, 404 370"
+        fill="none" stroke="#ffbd73" stroke-width="5.5" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Tiny glossy jelly droplets & specular shine -->
+  <ellipse cx="164" cy="242" rx="34" ry="20" transform="rotate(-32 164 242)" fill="#ffffff" opacity="0.78"/>
+  <circle cx="132" cy="278" r="10.5" fill="#fffce6" opacity="0.82"/>
+  <circle cx="358" cy="252" r="14" fill="#ffe799" opacity="0.48"/>
+  <circle cx="332" cy="390" r="16" fill="#ffd973" opacity="0.40"/>
+  <circle cx="164" cy="396" r="11" fill="#ffe699" opacity="0.45"/>
+
+  <!-- Adorable big glossy smiling eyes & rosy cheeks -->
+  <ellipse cx="196" cy="320" rx="22" ry="27" fill="#3b1d14"/>
+  <ellipse cx="316" cy="320" rx="22" ry="27" fill="#3b1d14"/>
+  <circle cx="188" cy="310" r="8.5" fill="#ffffff"/>
+  <circle cx="204" cy="330" r="4" fill="#ffe7a8"/>
+  <circle cx="308" cy="310" r="8.5" fill="#ffffff"/>
+  <circle cx="324" cy="330" r="4" fill="#ffe7a8"/>
+  <!-- Rosy coral cheeks -->
+  <ellipse cx="148" cy="346" rx="23" ry="13" fill="#ff7466" opacity="0.72"/>
+  <ellipse cx="364" cy="346" rx="23" ry="13" fill="#ff7466" opacity="0.72"/>
+  <!-- Cute happy open smile -->
+  <path d="M234 336 Q256 368 278 336 Z" fill="#9c261f" stroke="#4d1e14" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M244 348 Q256 358 268 348" fill="none" stroke="#ff8a7a" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Cute floating golden ore sparkles -->
+  <polygon points="88,162 96,180 114,188 96,196 88,214 80,196 62,188 80,180"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="424,154 432,170 448,178 432,186 424,202 416,186 400,178 416,170"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="436" cy="272" r="9.5" fill="#ff9e42" stroke="#85431c" stroke-width="4"/>
+  <circle cx="72" cy="284" r="8.5" fill="#ffd966" stroke="#85431c" stroke-width="4"/>
+</svg>

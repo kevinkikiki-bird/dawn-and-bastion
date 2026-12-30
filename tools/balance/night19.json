@@ -1,0 +1,921 @@
+{
+  "seed": 17,
+  "game_seed": 17356,
+  "target_night": 19,
+  "surge": {
+    "cost": 240,
+    "kind": "overload",
+    "lane": 3,
+    "site": 9,
+    "spawned": 25,
+    "target": "golem",
+    "tick": 570,
+    "tower": "mortar"
+  },
+  "nights": [
+    {
+      "night": 1,
+      "purse": 205,
+      "boon": "",
+      "offers": [],
+      "orders": [
+        {
+          "cost": 35,
+          "kind": "farm",
+          "site": 13,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 2,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 55,
+          "kind": "arrow",
+          "site": 2,
+          "tick": 0,
+          "tier": 2
+        },
+        {
+          "cost": 70,
+          "kind": "frost",
+          "site": 11,
+          "tick": 0,
+          "tier": 1
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 300,
+          "x": 3,
+          "y": 0,
+          "z": 0.175999999046326
+        },
+        {
+          "tick": 840,
+          "x": 0,
+          "y": 0,
+          "z": 0.945600032806396
+        }
+      ],
+      "gold_ready": 0,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 75,
+      "leaks": 0,
+      "ticks": 840
+    },
+    {
+      "night": 2,
+      "purse": 75,
+      "boon": "frost",
+      "offers": [
+        "shield",
+        "harvest",
+        "frost"
+      ],
+      "orders": [
+        {
+          "cost": 75,
+          "kind": "mortar",
+          "site": 9,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 12,
+          "tick": 600,
+          "tier": 1
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 270,
+          "x": -1.88576006889343,
+          "y": 0,
+          "z": 3
+        }
+      ],
+      "gold_ready": 0,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 55,
+      "leaks": 0,
+      "ticks": 816
+    },
+    {
+      "night": 3,
+      "purse": 55,
+      "boon": "compass",
+      "offers": [
+        "orchard",
+        "hourglass",
+        "compass"
+      ],
+      "orders": [
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 7,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 55,
+          "kind": "arrow",
+          "site": 7,
+          "tick": 480,
+          "tier": 2
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 360,
+          "x": -2.07008004188538,
+          "y": 0,
+          "z": 3
+        }
+      ],
+      "gold_ready": 10,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 64,
+      "leaks": 0,
+      "ticks": 701
+    },
+    {
+      "night": 4,
+      "purse": 64,
+      "boon": "pierce",
+      "offers": [
+        "anchor",
+        "pierce",
+        "magma"
+      ],
+      "orders": [
+        {
+          "cost": 55,
+          "kind": "arrow",
+          "site": 12,
+          "tick": 0,
+          "tier": 2
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 4,
+          "tick": 480,
+          "tier": 1
+        },
+        {
+          "cost": 55,
+          "kind": "arrow",
+          "site": 4,
+          "tick": 720,
+          "tier": 2
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 450,
+          "x": 3,
+          "y": 0,
+          "z": 0.736000001430511
+        }
+      ],
+      "gold_ready": 9,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 45,
+      "leaks": 0,
+      "ticks": 936
+    },
+    {
+      "night": 5,
+      "purse": 45,
+      "boon": "prism",
+      "offers": [
+        "prism",
+        "ember",
+        "anchor"
+      ],
+      "orders": [
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 5,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 55,
+          "kind": "arrow",
+          "site": 5,
+          "tick": 720,
+          "tier": 2
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 60,
+          "x": -3,
+          "y": 0,
+          "z": 4.68266677856445
+        },
+        {
+          "tick": 600,
+          "x": 3,
+          "y": 0,
+          "z": 0.815333366394043
+        }
+      ],
+      "gold_ready": 0,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 83,
+      "leaks": 0,
+      "ticks": 1057
+    },
+    {
+      "night": 6,
+      "purse": 83,
+      "boon": "hourglass",
+      "offers": [
+        "magma",
+        "hourglass",
+        "pearl"
+      ],
+      "orders": [
+        {
+          "cost": 35,
+          "kind": "farm",
+          "site": 14,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 8,
+          "tick": 0,
+          "tier": 1
+        },
+        {
+          "cost": 55,
+          "kind": "arrow",
+          "site": 8,
+          "tick": 480,
+          "tier": 2
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 10,
+          "tick": 840,
+          "tier": 1
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 300,
+          "x": 3,
+          "y": 0,
+          "z": 0.431999981403351
+        },
+        {
+          "tick": 840,
+          "x": 0,
+          "y": 0,
+          "z": -1.95257604122162
+        }
+      ],
+      "gold_ready": 3,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 61,
+      "leaks": 0,
+      "ticks": 897
+    },
+    {
+      "night": 7,
+      "purse": 61,
+      "boon": "craft",
+      "offers": [
+        "magma",
+        "craft",
+        "anchor"
+      ],
+      "orders": [
+        {
+          "cost": 66,
+          "kind": "mortar",
+          "site": 9,
+          "tick": 0,
+          "tier": 2
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 3,
+          "tick": 480,
+          "tier": 1
+        },
+        {
+          "cost": 57,
+          "kind": "frost",
+          "site": 11,
+          "tick": 840,
+          "tier": 2
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 270,
+          "x": -2.27811193466187,
+          "y": 0,
+          "z": 3
+        },
+        {
+          "tick": 810,
+          "x": 3,
+          "y": 0,
+          "z": 1.25800001621246
+        }
+      ],
+      "gold_ready": 7,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 63,
+      "leaks": 0,
+      "ticks": 1114
+    },
+    {
+      "night": 8,
+      "purse": 63,
+      "boon": "falcon",
+      "offers": [
+        "ember",
+        "pearl",
+        "falcon"
+      ],
+      "orders": [
+        {
+          "cost": 48,
+          "kind": "arrow",
+          "site": 3,
+          "tick": 0,
+          "tier": 2
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 6,
+          "tick": 360,
+          "tier": 1
+        },
+        {
+          "cost": 48,
+          "kind": "arrow",
+          "site": 6,
+          "tick": 600,
+          "tier": 2
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 450,
+          "x": -3.42560005187988,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "gold_ready": 15,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 80,
+      "leaks": 0,
+      "ticks": 1006
+    },
+    {
+      "night": 9,
+      "purse": 80,
+      "boon": "anchor",
+      "offers": [
+        "shield",
+        "thunder",
+        "anchor"
+      ],
+      "orders": [
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 2,
+          "tick": 0,
+          "tier": 3
+        },
+        {
+          "cost": 48,
+          "kind": "arrow",
+          "site": 10,
+          "tick": 600,
+          "tier": 2
+        },
+        {
+          "cost": 45,
+          "kind": "arrow",
+          "site": 1,
+          "tick": 720,
+          "tier": 1
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 300,
+          "x": 3,
+          "y": 0,
+          "z": 0.473666667938232
+        },
+        {
+          "tick": 840,
+          "x": -1.68959999084473,
+          "y": 0,
+          "z": -3
+        }
+      ],
+      "gold_ready": 5,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 70,
+      "leaks": 0,
+      "ticks": 1010
+    },
+    {
+      "night": 10,
+      "purse": 70,
+      "boon": "thunder",
+      "offers": [
+        "shield",
+        "thunder",
+        "vault"
+      ],
+      "orders": [
+        {
+          "cost": 48,
+          "kind": "arrow",
+          "site": 1,
+          "tick": 0,
+          "tier": 2
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 12,
+          "tick": 720,
+          "tier": 3
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 60,
+          "x": -4.75248003005981,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "tick": 480,
+          "x": -3,
+          "y": 0,
+          "z": -1.86089837551117
+        },
+        {
+          "tick": 900,
+          "x": 3,
+          "y": 0,
+          "z": 1.76199996471405
+        },
+        {
+          "tick": 1320,
+          "x": 0,
+          "y": 0,
+          "z": -1.14898157119751
+        }
+      ],
+      "gold_ready": 22,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 113,
+      "leaks": 0,
+      "ticks": 1342
+    },
+    {
+      "night": 11,
+      "purse": 113,
+      "boon": "harvest",
+      "offers": [
+        "harvest",
+        "vault",
+        "shield"
+      ],
+      "orders": [
+        {
+          "cost": 40,
+          "kind": "farm",
+          "site": 13,
+          "tick": 0,
+          "tier": 2
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 4,
+          "tick": 0,
+          "tier": 3
+        },
+        {
+          "cost": 84,
+          "kind": "frost",
+          "site": 11,
+          "tick": 600,
+          "tier": 3
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 150,
+          "x": 2.44000005722046,
+          "y": 0,
+          "z": -3
+        },
+        {
+          "tick": 570,
+          "x": -3.17499995231628,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "gold_ready": 10,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 113,
+      "leaks": 0,
+      "ticks": 1035
+    },
+    {
+      "night": 12,
+      "purse": 113,
+      "boon": "pearl",
+      "offers": [
+        "pearl",
+        "vault",
+        "shield"
+      ],
+      "orders": [
+        {
+          "cost": 62,
+          "kind": "farm",
+          "site": 13,
+          "tick": 0,
+          "tier": 3
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 1,
+          "tick": 240,
+          "tier": 3
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 7,
+          "tick": 720,
+          "tier": 3
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 270,
+          "x": -3,
+          "y": 0,
+          "z": -0.37312000989914
+        },
+        {
+          "tick": 690,
+          "x": -2.05838680267334,
+          "y": 0,
+          "z": 3
+        }
+      ],
+      "gold_ready": 51,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 145,
+      "leaks": 0,
+      "ticks": 1218
+    },
+    {
+      "night": 13,
+      "purse": 145,
+      "boon": "magma",
+      "offers": [
+        "magma",
+        "vault",
+        "shield"
+      ],
+      "orders": [
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 8,
+          "tick": 0,
+          "tier": 3
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 6,
+          "tick": 240,
+          "tier": 3
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 3,
+          "tick": 600,
+          "tier": 3
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 330,
+          "x": -1.85719513893127,
+          "y": 0,
+          "z": 3.09532523155212
+        },
+        {
+          "tick": 750,
+          "x": -2.70151996612549,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "gold_ready": 70,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 145,
+      "leaks": 0,
+      "ticks": 1037
+    },
+    {
+      "night": 14,
+      "purse": 145,
+      "boon": "orchard",
+      "offers": [
+        "orchard",
+        "ember",
+        "shield"
+      ],
+      "orders": [
+        {
+          "cost": 97,
+          "kind": "mortar",
+          "site": 9,
+          "tick": 0,
+          "tier": 3
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 10,
+          "tick": 360,
+          "tier": 3
+        },
+        {
+          "cost": 75,
+          "kind": "arrow",
+          "site": 5,
+          "tick": 720,
+          "tier": 3
+        }
+      ],
+      "strikes": [
+        {
+          "tick": 210,
+          "x": 2.56733322143555,
+          "y": 0,
+          "z": -3
+        },
+        {
+          "tick": 630,
+          "x": 3,
+          "y": 0,
+          "z": 2.28799986839294
+        },
+        {
+          "tick": 1050,
+          "x": 0.50816011428833,
+          "y": 0,
+          "z": 3
+        }
+      ],
+      "gold_ready": 48,
+      "core_ready": 145,
+      "core_end": 145,
+      "gold_end": 138,
+      "leaks": 0,
+      "ticks": 1076
+    },
+    {
+      "night": 15,
+      "purse": 138,
+      "boon": "ember",
+      "offers": [
+        "vault",
+        "shield",
+        "ember"
+      ],
+      "orders": [],
+      "strikes": [
+        {
+          "tick": 60,
+          "x": 4.68266677856445,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "tick": 480,
+          "x": 3,
+          "y": 0,
+          "z": 2.74104499816895
+        },
+        {
+          "tick": 900,
+          "x": -1.48608005046844,
+          "y": 0,
+          "z": -3
+        },
+        {
+          "tick": 1320,
+          "x": 0,
+          "y": 0,
+          "z": 2.04571461677551
+        }
+      ],
+      "gold_ready": 138,
+      "core_ready": 145,
+      "core_end": 111,
+      "gold_end": 403,
+      "leaks": 1,
+      "ticks": 1567
+    },
+    {
+      "night": 16,
+      "purse": 403,
+      "boon": "vault",
+      "offers": [
+        "vault",
+        "shield"
+      ],
+      "orders": [],
+      "strikes": [
+        {
+          "tick": 120,
+          "x": -3,
+          "y": 0,
+          "z": 3.09920001029968
+        },
+        {
+          "tick": 540,
+          "x": -3,
+          "y": 0,
+          "z": -0.60193598270416
+        },
+        {
+          "tick": 960,
+          "x": 2.10416674613953,
+          "y": 0,
+          "z": 3
+        }
+      ],
+      "gold_ready": 418,
+      "core_ready": 111,
+      "core_end": 115,
+      "gold_end": 694,
+      "leaks": 0,
+      "ticks": 1211
+    },
+    {
+      "night": 17,
+      "purse": 694,
+      "boon": "shield",
+      "offers": [
+        "shield"
+      ],
+      "orders": [],
+      "strikes": [
+        {
+          "tick": 210,
+          "x": 3,
+          "y": 0,
+          "z": 1.2039999961853
+        },
+        {
+          "tick": 630,
+          "x": -3,
+          "y": 0,
+          "z": -0.55621337890625
+        },
+        {
+          "tick": 1050,
+          "x": 0,
+          "y": 0,
+          "z": 1.68939208984375
+        },
+        {
+          "tick": 1470,
+          "x": -1.05897331237793,
+          "y": 0,
+          "z": -3
+        }
+      ],
+      "gold_ready": 694,
+      "core_ready": 140,
+      "core_end": 149,
+      "gold_end": 1004,
+      "leaks": 0,
+      "ticks": 1685
+    },
+    {
+      "night": 18,
+      "purse": 1004,
+      "boon": "",
+      "offers": [],
+      "orders": [],
+      "strikes": [
+        {
+          "tick": 150,
+          "x": -2.00195360183716,
+          "y": 0,
+          "z": 3.33658933639526
+        },
+        {
+          "tick": 570,
+          "x": 0,
+          "y": 0,
+          "z": -0.44799995422363
+        },
+        {
+          "tick": 990,
+          "x": 0.540493488311768,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "gold_ready": 1004,
+      "core_ready": 149,
+      "core_end": 52,
+      "gold_end": 1280,
+      "leaks": 11,
+      "ticks": 1212
+    },
+    {
+      "night": 19,
+      "purse": 1280,
+      "boon": "",
+      "offers": [],
+      "orders": [],
+      "strikes": [
+        {
+          "tick": 210,
+          "x": -3,
+          "y": 0,
+          "z": 3.31900000572205
+        },
+        {
+          "tick": 630,
+          "x": 1.79999995231628,
+          "y": 0,
+          "z": -3
+        },
+        {
+          "tick": 1050,
+          "x": 0,
+          "y": 0,
+          "z": -1.9870400428772
+        }
+      ],
+      "gold_ready": 1280,
+      "core_ready": 52,
+      "core_end": 0,
+      "gold_end": 1454,
+      "leaks": 5,
+      "ticks": 1191
+    }
+  ]
+}

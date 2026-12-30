@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="magmaCore" cx="46%" cy="42%" r="54%">
+      <stop offset="0%" stop-color="#fffee6"/>
+      <stop offset="28%" stop-color="#ffdc5e"/>
+      <stop offset="62%" stop-color="#ff7424"/>
+      <stop offset="100%" stop-color="#c4251d"/>
+    </radialGradient>
+    <linearGradient id="magmaLeft" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="45%" stop-color="#ffb033"/>
+      <stop offset="100%" stop-color="#eb4423"/>
+    </linearGradient>
+    <linearGradient id="magmaRight" x1="15%" y1="15%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#ff8533"/>
+      <stop offset="52%" stop-color="#de3522"/>
+      <stop offset="100%" stop-color="#961c22"/>
+    </linearGradient>
+    <linearGradient id="flameCurl" x1="0%" y1="100%" x2="85%" y2="0%">
+      <stop offset="0%" stop-color="#eb3f20"/>
+      <stop offset="50%" stop-color="#ff9429"/>
+      <stop offset="100%" stop-color="#ffed85"/>
+    </linearGradient>
+    <linearGradient id="basalt" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#7d6470"/>
+      <stop offset="52%" stop-color="#57414d"/>
+      <stop offset="100%" stop-color="#3c2a36"/>
+    </linearGradient>
+    <linearGradient id="goldMain" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff7bd"/>
+      <stop offset="38%" stop-color="#ffd459"/>
+      <stop offset="76%" stop-color="#e89427"/>
+      <stop offset="100%" stop-color="#b5591a"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8cc"/>
+      <stop offset="50%" stop-color="#ffc545"/>
+      <stop offset="100%" stop-color="#c2631d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Playful stylized lava flame curls embracing the core -->
+  <path d="M126 300 C74 268, 64 196, 108 148 C96 184, 114 212, 146 218 C134 176, 152 134, 190 108 C178 148, 192 182, 214 202 Z"
+        fill="url(#flameCurl)" stroke="#7c3a1b" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M386 300 C438 268, 448 196, 404 148 C416 184, 398 212, 366 218 C378 176, 360 134, 322 108 C334 148, 320 182, 298 202 Z"
+        fill="url(#flameCurl)" stroke="#7c3a1b" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M114 262 C88 238, 86 198, 108 170 C108 198, 126 224, 154 236 Z" fill="#fff4ad" opacity="0.90"/>
+  <path d="M398 262 C424 238, 426 198, 404 170 C404 198, 386 224, 358 236 Z" fill="#ffe175" opacity="0.86"/>
+
+  <!-- Main faceted molten volcanic crystal heart -->
+  <polygon points="256,48 358,158 378,280 256,372 134,280 154,158"
+           fill="url(#magmaCore)" stroke="#783519" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Left sunlit facets & warm peach-rose colored bounce facet -->
+  <polygon points="256,48 154,158 206,192 256,120" fill="url(#magmaLeft)"/>
+  <polygon points="154,158 134,280 202,276 206,192" fill="url(#magmaLeft)" opacity="0.92"/>
+  <polygon points="154,158 134,280 174,242 184,178" fill="#ffc480" opacity="0.45"/>
+  <!-- Right warm ruby facets with coral rim reflection -->
+  <polygon points="256,48 358,158 306,192 256,120" fill="url(#magmaRight)" opacity="0.72"/>
+  <polygon points="358,158 378,280 310,276 306,192" fill="url(#magmaRight)" opacity="0.88"/>
+  <polygon points="358,158 378,280 342,256 334,186" fill="#ff9e66" opacity="0.35"/>
+  <!-- Glowing incandescent central facet -->
+  <polygon points="256,120 306,192 310,276 256,326 202,276 206,192" fill="url(#magmaCore)"/>
+  <polygon points="256,136 292,194 294,258 256,298 218,258 220,194" fill="#fff9cc" opacity="0.76"/>
+  <!-- Facet edge highlights -->
+  <path d="M256 60 L256 120 L206 192 L202 276" fill="none" stroke="#fffbe0" stroke-width="5.5" stroke-linecap="round" opacity="0.90"/>
+  <path d="M256 120 L306 192 L310 276" fill="none" stroke="#ffd873" stroke-width="4.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M166 168 L206 192 M346 168 L306 192" fill="none" stroke="#ffe58f" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <!-- Glossy creamy crystal highlight strokes -->
+  <path d="M238 90 L182 156 L190 172 L246 110 Z" fill="#ffffff" opacity="0.84"/>
+  <ellipse cx="232" cy="186" rx="14" ry="26" transform="rotate(-18 232 186)" fill="#ffffff" opacity="0.78"/>
+  <circle cx="218" cy="226" r="7.5" fill="#fffce6" opacity="0.90"/>
+
+  <!-- Volcanic basalt cradle bowl with glowing magma veins & warm coral rim bounce -->
+  <path d="M106 286 C112 368, 174 446, 256 462 C338 446, 400 368, 406 286 C366 322, 314 342, 256 344 C198 342, 146 322, 106 286 Z"
+        fill="url(#basalt)" stroke="#683320" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M126 306 C144 368, 192 424, 256 444 L256 352 C204 350, 158 332, 126 306 Z" fill="#735b66" opacity="0.62"/>
+  <path d="M132 332 C152 384, 196 424, 244 440" fill="none" stroke="#ff9c5e" stroke-width="4.5" stroke-linecap="round" opacity="0.52"/>
+  <path d="M380 332 C360 384, 316 424, 268 440" fill="none" stroke="#ff824d" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <!-- Glowing molten veins inside volcanic stone -->
+  <path d="M164 348 L194 374 L182 406 M216 364 L224 416 M346 348 L314 378 L328 408 M296 364 L288 416"
+        fill="none" stroke="#ff8224" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M164 348 L194 374 L182 406 M216 364 L224 416 M346 348 L314 378 L328 408 M296 364 L288 416"
+        fill="none" stroke="#ffeb85" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Ornate sculpted bright gold bezel claws & collar -->
+  <path d="M98 266 C92 316, 134 366, 206 376 L216 340 C166 330, 134 300, 136 254 C122 246, 104 252, 98 266 Z"
+        fill="url(#goldMain)" stroke="#783b1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M414 266 C420 316, 378 366, 306 376 L296 340 C346 330, 378 300, 376 254 C390 246, 408 252, 414 266 Z"
+        fill="url(#goldMain)" stroke="#783b1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M210 342 Q256 356 302 342 L292 406 Q256 424 220 406 Z"
+        fill="url(#goldRim)" stroke="#783b1c" stroke-width="7.5" stroke-linejoin="round"/>
+  <polygon points="256,422 282,444 256,468 230,444"
+           fill="url(#goldMain)" stroke="#783b1c" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M114 274 C118 308, 146 340, 194 352" fill="none" stroke="#fff9cc" stroke-width="6" stroke-linecap="round"/>
+  <path d="M398 274 C394 308, 366 340, 318 352" fill="none" stroke="#ffec9e" stroke-width="5.5" stroke-linecap="round" opacity="0.88"/>
+  <path d="M244 442 L256 430 L268 442" fill="none" stroke="#fff8cc" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Center plump golden star emblem on collar -->
+  <polygon points="256,348 267,367 288,371 273,386 276,407 256,397 236,407 239,386 224,371 245,367"
+           fill="url(#goldMain)" stroke="#783b1c" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="251" cy="374" r="6.5" fill="#fffde6" opacity="0.92"/>
+
+  <!-- Floating cute golden sparkles & glowing ember pearls -->
+  <polygon points="88,108 96,126 114,134 96,142 88,160 80,142 62,134 80,126"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="424,96 432,114 450,122 432,130 424,148 416,130 398,122 416,114"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="432,374 438,386 450,392 438,398 432,410 426,398 414,392 426,386"
+           fill="#ffd966" stroke="#85431c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="136" cy="84" r="10" fill="#ffa83d" stroke="#85431c" stroke-width="4"/>
+  <circle cx="378" cy="78" r="9" fill="#ffc24d" stroke="#85431c" stroke-width="4"/>
+  <circle cx="82" cy="364" r="8.5" fill="#ff8f33" stroke="#85431c" stroke-width="4"/>
+</svg>

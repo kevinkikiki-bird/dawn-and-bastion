@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Abyssal Ember Lord obsidian-crimson armor & fiery mantle -->
+    <linearGradient id="bossArmor" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#873847"/>
+      <stop offset="48%" stop-color="#571e2f"/>
+      <stop offset="100%" stop-color="#30101e"/>
+    </linearGradient>
+    <linearGradient id="bossCape" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ff8a2e"/>
+      <stop offset="50%" stop-color="#de2b28"/>
+      <stop offset="100%" stop-color="#8a1220"/>
+    </linearGradient>
+    <linearGradient id="bossGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="38%" stop-color="#ffd452"/>
+      <stop offset="76%" stop-color="#e38d22"/>
+      <stop offset="100%" stop-color="#a84e15"/>
+    </linearGradient>
+    <radialGradient id="emberCore" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#fffee8"/>
+      <stop offset="35%" stop-color="#ffdc5e"/>
+      <stop offset="72%" stop-color="#ff6b1f"/>
+      <stop offset="100%" stop-color="#b81a1a"/>
+    </radialGradient>
+    <linearGradient id="hornGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffe785"/>
+      <stop offset="48%" stop-color="#e87a24"/>
+      <stop offset="100%" stop-color="#782022"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping fiery ember cape & curled flames behind the Abyssal Lord -->
+  <path d="M98 288 C62 332, 62 400, 108 434 C132 414, 152 426, 174 448 L338 448 C360 426, 380 414, 404 434 C450 400, 450 332, 414 288 Z"
+        fill="url(#bossCape)" stroke="#70241c" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M96 368 C86 340, 100 314, 126 306" fill="none" stroke="#ffcf6e" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+  <path d="M416 368 C426 340, 412 314, 386 306" fill="none" stroke="#ffbd59" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Sweeping royal fiery demon horns -->
+  <path d="M180 184 C104 166, 62 114, 80 56 C108 94, 146 112, 200 124 Z"
+        fill="url(#hornGrad)" stroke="#702819" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M94 82 C116 108, 144 124, 184 136" fill="none" stroke="#fff7c2" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M332 184 C408 166, 450 114, 432 56 C404 94, 366 112, 312 124 Z"
+        fill="url(#hornGrad)" stroke="#702819" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M418 82 C396 108, 368 124, 328 136" fill="none" stroke="#ffea99" stroke-width="5.5" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Regal gilded armored shoulder pauldrons -->
+  <path d="M96 294 C102 246, 152 224, 208 242 L202 332 C152 336, 110 324, 96 294 Z"
+        fill="url(#bossArmor)" stroke="#682420" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M416 294 C410 246, 360 224, 304 242 L310 332 C360 336, 402 324, 416 294 Z"
+        fill="url(#bossArmor)" stroke="#682420" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Gold pauldron trim rims -->
+  <path d="M104 282 C122 252, 162 242, 198 254" fill="none" stroke="url(#bossGold)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M408 282 C390 252, 350 242, 314 254" fill="none" stroke="url(#bossGold)" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Armored chestplate with blazing golden star-ember amulet -->
+  <path d="M158 264 L354 264 L336 426 C296 458, 216 458, 176 426 Z"
+        fill="url(#bossArmor)" stroke="#682420" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M168 274 L256 274 L256 444 L184 420 Z" fill="#702b3c" opacity="0.52"/>
+  <polygon points="256,288 308,340 256,392 204,340"
+           fill="url(#bossGold)" stroke="#753819" stroke-width="7" stroke-linejoin="round"/>
+  <polygon points="256,304 292,340 256,376 220,340"
+           fill="url(#emberCore)" stroke="#872b19" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="256,316 264,332 280,340 264,348 256,364 248,348 232,340 248,332"
+           fill="#fffde8" opacity="0.92"/>
+
+  <!-- Ornate blazing golden crown above horned helm -->
+  <polygon points="184,132 198,66 232,102 256,46 280,102 314,66 328,132"
+           fill="url(#bossGold)" stroke="#753819" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="96" r="14" fill="url(#emberCore)" stroke="#753819" stroke-width="5"/>
+  <circle cx="252" cy="92" r="5" fill="#ffffff"/>
+
+  <!-- Cute-fierce volcanic-armored Demon Lord head & glowing ember eyes -->
+  <path d="M168 156 C168 118, 206 104, 256 104 C306 104, 344 118, 344 156 L336 244 C312 276, 200 276, 176 244 Z"
+        fill="url(#bossArmor)" stroke="#682420" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Gold brow guard -->
+  <path d="M166 154 Q256 176 346 154 L340 176 Q256 196 172 176 Z"
+        fill="url(#bossGold)" stroke="#753819" stroke-width="6.5" stroke-linejoin="round"/>
+  <!-- Shadowed face opening & blazing fierce-cute golden eyes -->
+  <path d="M188 182 Q256 196 324 182 L316 238 Q256 260 196 238 Z" fill="#260c14"/>
+  <path d="M202 204 L242 216 L208 228 Z" fill="url(#emberCore)"/>
+  <path d="M310 204 L270 216 L304 228 Z" fill="url(#emberCore)"/>
+  <circle cx="216" cy="214" r="5.5" fill="#ffffff"/>
+  <circle cx="296" cy="214" r="5.5" fill="#ffffff"/>
+
+  <!-- Floating royal golden & ember sparkles -->
+  <polygon points="104,190 111,205 126,212 111,219 104,234 97,219 82,212 97,205"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="408,190 415,205 430,212 415,219 408,234 401,219 386,212 401,205"
+           fill="#ffe770" stroke="#85431c" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="144" cy="64" r="9" fill="#ff9c38" stroke="#85431c" stroke-width="4"/>
+  <circle cx="368" cy="64" r="9" fill="#ff9c38" stroke="#85431c" stroke-width="4"/>
+</svg>

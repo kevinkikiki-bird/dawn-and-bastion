@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Coastal limestone & weathered verdigris bronze tower -->
+    <linearGradient id="beaconStone" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fff8e8"/>
+      <stop offset="52%" stop-color="#e3d5ba"/>
+      <stop offset="100%" stop-color="#a8987e"/>
+    </linearGradient>
+    <linearGradient id="beaconBronze" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#b87c4b"/>
+      <stop offset="48%" stop-color="#784b2c"/>
+      <stop offset="100%" stop-color="#3e2518"/>
+    </linearGradient>
+    <linearGradient id="beaconVerdigris" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#5ec7bd"/>
+      <stop offset="52%" stop-color="#2b8783"/>
+      <stop offset="100%" stop-color="#175257"/>
+    </linearGradient>
+    <!-- Ornate gilded plumage brazier gold -->
+    <linearGradient id="beaconGold" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="38%" stop-color="#ffd24c"/>
+      <stop offset="78%" stop-color="#de881e"/>
+      <stop offset="100%" stop-color="#9c4910"/>
+    </linearGradient>
+    <!-- Warm vermilion stained lantern glass -->
+    <linearGradient id="rubyGlass" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#ff8c42"/>
+      <stop offset="48%" stop-color="#e33c22"/>
+      <stop offset="100%" stop-color="#8c1814"/>
+    </linearGradient>
+    <!-- Radiant layered living beacon flame -->
+    <radialGradient id="fireOuter" cx="50%" cy="62%" r="58%">
+      <stop offset="0%" stop-color="#ffe066"/>
+      <stop offset="44%" stop-color="#ff781c"/>
+      <stop offset="82%" stop-color="#db2a14"/>
+      <stop offset="100%" stop-color="#8f1210"/>
+    </radialGradient>
+    <radialGradient id="fireInner" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#fff5a8"/>
+      <stop offset="78%" stop-color="#ffaa26"/>
+      <stop offset="100%" stop-color="#f05414"/>
+    </radialGradient>
+    <!-- Soft warm halo behind lantern flame -->
+    <radialGradient id="fireAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd25a" stop-opacity="0.72"/>
+      <stop offset="56%" stop-color="#ff6e24" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff4818" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle warm luminous aura behind the brazier flame -->
+  <circle cx="256" cy="210" r="142" fill="url(#fireAura)"/>
+
+  <!-- Stepped octagonal coastal stone & bronze plinth -->
+  <path d="M134 406 C136 390, 152 380, 174 380 L338 380 C360 380, 376 390, 378 406 L388 438 C388 454, 372 462, 348 462 L164 462 C140 462, 124 454, 124 438 Z"
+        fill="url(#beaconStone)" stroke="#4d3221" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M150 396 L336 396" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.76"/>
+  <rect x="148" y="362" width="216" height="28" rx="12" fill="url(#beaconVerdigris)" stroke="#1b4d52" stroke-width="7.5"/>
+
+  <!-- Tapered bronze lantern column with scrolled side buttresses -->
+  <path d="M196 276 L316 276 L334 366 L178 366 Z"
+        fill="url(#beaconBronze)" stroke="#3b2216" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M164 364 C158 326, 170 294, 196 286 L196 364 Z"
+        fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M348 364 C354 326, 342 294, 316 286 L316 364 Z"
+        fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Front ruby glass watch-window medallion -->
+  <rect x="228" y="298" width="56" height="58" rx="14" fill="url(#beaconGold)" stroke="#6b3814" stroke-width="6.5"/>
+  <rect x="240" y="309" width="32" height="36" rx="8" fill="url(#rubyGlass)" stroke="#6e1a12" stroke-width="4.5"/>
+  <ellipse cx="250" cy="321" rx="6" ry="9" fill="#ffd99e" opacity="0.78"/>
+
+  <!-- Hammered bronze & gilded-plumage fire brazier ("金翎火盆") -->
+  <path d="M150 242 L362 242 L326 290 L186 290 Z"
+        fill="url(#beaconBronze)" stroke="#3b2216" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Sculpted sweeping golden plumage wings cradling the brazier -->
+  <path d="M168 258 C124 244, 102 212, 110 176 C134 192, 152 204, 180 226 Z"
+        fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M344 258 C388 244, 410 212, 402 176 C378 192, 360 204, 332 226 Z"
+        fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M124 196 C138 210, 154 222, 170 236" stroke="#fffad6" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M388 196 C374 210, 358 222, 342 236" stroke="#fffad6" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <rect x="144" y="232" width="224" height="24" rx="11" fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7"/>
+
+  <!-- Open-work crimson-glass lantern pillars & glowing corner louvers -->
+  <rect x="166" y="136" width="24" height="102" rx="8" fill="url(#rubyGlass)" stroke="#6b2016" stroke-width="6.5"/>
+  <rect x="322" y="136" width="24" height="102" rx="8" fill="url(#rubyGlass)" stroke="#6b2016" stroke-width="6.5"/>
+  <rect x="158" y="134" width="14" height="104" rx="6" fill="url(#beaconBronze)" stroke="#3b2216" stroke-width="6"/>
+  <rect x="340" y="134" width="14" height="104" rx="6" fill="url(#beaconBronze)" stroke="#3b2216" stroke-width="6"/>
+
+  <!-- Volumetric dancing layered crimson-to-gold living flame core -->
+  <path d="M256 122 C282 152, 314 176, 312 212 C310 236, 288 248, 256 248 C224 248, 202 236, 200 212 C198 176, 230 152, 256 122 Z"
+        fill="url(#fireOuter)" stroke="#7c2012" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M256 148 C274 170, 290 188, 288 214 C286 232, 274 240, 256 240 C238 240, 226 232, 224 214 C222 188, 238 170, 256 148 Z"
+        fill="url(#fireInner)"/>
+  <ellipse cx="256" cy="212" rx="18" ry="22" fill="#ffffff" opacity="0.88"/>
+
+  <!-- Curved verdigris & bronze pagoda-lantern hood with golden finial -->
+  <path d="M126 140 C168 124, 206 94, 256 76 C306 94, 344 124, 386 140 C366 152, 342 154, 316 154 L196 154 C170 154, 146 152, 126 140 Z"
+        fill="url(#beaconVerdigris)" stroke="#1b4d52" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M168 126 C204 112, 230 96, 256 86" fill="none" stroke="#a6f7ed" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+  <rect x="138" y="132" width="236" height="22" rx="10" fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7"/>
+  <!-- Golden lantern top finial -->
+  <circle cx="256" cy="68" r="20" fill="url(#beaconGold)" stroke="#6b3814" stroke-width="7"/>
+  <polygon points="256,30 268,56 244,56" fill="url(#beaconGold)" stroke="#6b3814" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="250" cy="63" r="6" fill="#fffde6"/>
+
+  <!-- Floating golden ember sparkles -->
+  <polygon points="94,132 101,148 117,155 101,162 94,178 87,162 71,155 87,148"
+           fill="#ffe770" stroke="#7d3b14" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="418,128 425,144 441,151 425,158 418,174 411,158 395,151 411,144"
+           fill="#ffe770" stroke="#7d3b14" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="136" cy="86" r="10" fill="#ff9e38" stroke="#7d3b14" stroke-width="4"/>
+  <circle cx="384" cy="82" r="9" fill="#ff7d26" stroke="#7d3b14" stroke-width="4"/>
+</svg>

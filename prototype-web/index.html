@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星屿守望 · Dawn & Bastion (2.5D 海岛经营塔防)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- In-Game Battle HUD (hidden while in Campaign Lobby) -->
+  <div id="battle-hud" class="hud-layer hidden">
+    <div class="top-section">
+      <header class="top-hud-bar">
+        <!-- Left: Map Button + Gold + Core HP -->
+        <div class="top-side left">
+          <div class="hud-capsule resource-capsule">
+            <button id="btn-open-map" class="map-back-btn" title="返回关卡选择海图">
+              <span id="ico-map-btn" class="ico-slot"></span>
+              <span>关卡</span>
+            </button>
+
+            <div class="v-sep"></div>
+
+            <div class="res-item" title="当前金币与本波破晓预计收益">
+              <span id="ico-coin-top" class="ico-slot"></span>
+              <span id="gold-val" class="gold-num">135</span>
+              <span id="income-preview" class="income-tag">+30/波</span>
+            </div>
+
+            <div class="v-sep"></div>
+
+            <div class="res-item" title="星核圣坛耐久（归零则失守，剩余越高通关星级越高）">
+              <span id="ico-crystal-top" class="ico-slot"></span>
+              <div class="core-meter">
+                <div class="core-meter-top">
+                  <span>星核</span>
+                  <strong id="core-hp-text">100/100</strong>
+                </div>
+                <div class="bar-track">
+                  <div id="core-hp-fill" class="bar-fill core-fill" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Stage & Wave Capsule -->
+        <div class="top-center">
+          <div id="wave-pill" class="hud-capsule wave-capsule">
+            <div class="wave-main-row">
+              <span id="ico-phase" class="ico-slot"></span>
+              <span id="phase-label" class="wave-title">晨风浅滩 · 第 1 日</span>
+              <span id="wave-progress-tag" class="wave-badge">1/3</span>
+              <button id="btn-toggle-intel" class="intel-btn" title="查看本波魔物阵容与战术提示"></button>
+            </div>
+
+            <div id="night-progress-wrap" class="night-bar-row hidden">
+              <div class="bar-track night-track">
+                <div id="night-progress-fill" class="bar-fill night-fill" style="width: 0%"></div>
+              </div>
+              <span id="night-progress-text" class="night-count">0/6</span>
+            </div>
+
+            <div id="wave-intel-drawer" class="wave-intel-drawer">
+              <div id="wave-enemies-list" class="enemy-chips"></div>
+              <p id="wave-hint" class="wave-hint-txt"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Pure SVG System Toolbar -->
+        <div class="top-side right">
+          <div class="hud-capsule toolbar-capsule">
+            <button id="btn-speed" class="icon-btn" title="切换游戏倍速 (1x / 2x)">1x</button>
+            <button id="btn-bgm" class="icon-btn" title="开关海岛五声轻音乐"></button>
+            <button id="btn-mute" class="icon-btn" title="开关游戏音效"></button>
+            <button id="btn-center" class="icon-btn" title="重置并居中视角"></button>
+            <button id="btn-help" class="icon-btn" title="查看玩法说明"></button>
+            <button id="btn-restart" class="icon-btn danger" title="重新挑战本关"></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Sub-top row: Active Blessings (left) & Boss Bar / Toast (center) -->
+      <div class="sub-top-row">
+        <div id="blessings-strip" class="blessings-strip"></div>
+
+        <div class="center-alerts">
+          <div id="boss-bar-card" class="hud-capsule boss-capsule hidden">
+            <div class="boss-row">
+              <span class="boss-title-wrap">
+                <span id="ico-boss-crown" class="ico-slot"></span>
+                <span id="boss-name-label">深渊魔王·烬灭领主</span>
+              </span>
+              <span id="boss-hp-label">1050 / 1050</span>
+            </div>
+            <div class="bar-track boss-track">
+              <div id="boss-hp-fill" class="bar-fill boss-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div id="center-banner" class="center-banner hidden"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contextual Building Inspector (only appears when clicking an already placed building) -->
+    <aside id="inspector-card" class="hud-capsule inspector-popover hidden">
+      <div class="insp-header">
+        <div class="insp-title-wrap">
+          <span id="insp-ico" class="ico-slot"></span>
+          <span id="insp-title" class="insp-title">建筑详情</span>
+        </div>
+        <button id="btn-close-insp" class="mini-close" title="关闭 (ESC)"></button>
+      </div>
+      <p id="insp-desc" class="insp-desc"></p>
+      <div id="insp-stats" class="insp-stats"></div>
+      <div id="insp-target-wrap" class="insp-target-wrap hidden"></div>
+      <div id="insp-actions" class="insp-actions"></div>
+    </aside>
+
+    <!-- Minimalist Progressive Bottom Build & Action Dock -->
+    <footer class="bottom-section">
+      <div id="active-tool-tip" class="dock-tooltip hidden"></div>
+
+      <div class="hud-capsule command-dock">
+        <div id="build-dock" class="build-slots"></div>
+
+        <div class="dock-sep"></div>
+
+        <div class="action-buttons">
+          <button id="btn-pivot-mech" class="action-btn mech-btn hidden" title="转动纪念碑曲柄或切换彭罗斯视错觉天桥 (快捷键 R)">
+            <span id="ico-pivot-btn" class="ico-slot"></span>
+            <div class="act-text">
+              <span id="pivot-btn-title" class="act-title">旋转石桥</span>
+              <span id="pivot-btn-sub" class="act-sub">切换 · R</span>
+            </div>
+          </button>
+
+          <button id="btn-glider-mech" class="action-btn mech-btn hidden" title="横移升降浮空台座 (快捷键 M)">
+            <span id="ico-glider-btn" class="ico-slot"></span>
+            <div class="act-text">
+              <span class="act-title">滑移浮台</span>
+              <span class="act-sub">升降 · M</span>
+            </div>
+          </button>
+
+          <button id="btn-starfall" class="action-btn skill-btn hidden" title="主动神迹：星陨雷击 (快捷键 Space)">
+            <span id="ico-starfall-btn" class="ico-slot"></span>
+            <div class="act-text">
+              <span class="act-title">星陨雷击</span>
+              <span id="starfall-sub" class="act-sub">就绪 · Space</span>
+            </div>
+          </button>
+
+          <button id="btn-start-night" class="action-btn night-btn" title="结束白昼建设，迎战夜晚魔潮 (快捷键 Enter)">
+            <span id="night-cta-icon" class="ico-slot"></span>
+            <div class="act-text">
+              <span id="night-cta-title" class="act-title">迎战夜晚</span>
+              <span id="night-cta-sub" class="act-sub">开始战斗</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Campaign Level Select & Progression Lobby -->
+  <div id="campaign-modal" class="modal-backdrop">
+    <div class="campaign-lobby hud-capsule">
+      <div class="lobby-header">
+        <div class="lobby-brand">
+          <span id="ico-lobby-emblem" class="lobby-emblem"></span>
+          <div>
+            <h1>星屿守望 · 远征海图</h1>
+            <p class="lobby-sub">白昼在石砌台座经营灵田与防线，夜晚抵御沿古道入侵的深渊魔潮，逐步解锁强力武器</p>
+          </div>
+        </div>
+
+        <div class="campaign-progress-box">
+          <div class="prog-top-row">
+            <span id="camp-stage-count">通关进度 0 / 4</span>
+            <span id="camp-star-count" class="star-total-pill"></span>
+          </div>
+          <div class="bar-track camp-bar-track">
+            <div id="camp-progress-fill" class="bar-fill camp-bar-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Tabs: Normal Campaign vs Monument Valley Special Event -->
+      <div class="mode-tabs-row">
+        <button id="tab-normal-mode" class="mode-tab-btn active">
+          <span id="ico-tab-normal" class="ico-slot"></span>
+          <span>常规战役 · 星屿远征 (4关)</span>
+        </button>
+        <button id="tab-monument-mode" class="mode-tab-btn event-tab">
+          <span id="ico-tab-monument" class="ico-slot"></span>
+          <span>特别活动 · 纪念碑幻境 (3关)</span>
+        </button>
+      </div>
+
+      <!-- Progressive Weapon Armory Track (shown in Normal Mode) -->
+      <div id="armory-section" class="armory-section">
+        <div class="section-label">武器与神迹渐进解锁图鉴</div>
+        <div id="armory-track" class="armory-track"></div>
+      </div>
+
+      <!-- Monument Event Rules Banner (shown in Event Mode) -->
+      <div id="event-banner-box" class="armory-section event-banner-box hidden">
+        <div class="event-banner-title">纪念碑幻境秘境 · 活动规则（全武器与神迹默认开放）</div>
+        <div class="event-banner-desc">融合《纪念碑谷》正交几何建筑与空间解谜：点击地图上的「十字曲柄 [R]」旋转石桥或对齐彭罗斯视错觉断崖，点击「滑轨锚点 [M]」连塔带台跨谷滑移升上高台（高台享 +20% 射程与 +15% 伤害）！</div>
+      </div>
+
+      <!-- 4 Archipelago Stage Cards -->
+      <div id="stage-cards-grid" class="stage-cards-grid"></div>
+
+      <div class="lobby-footer">
+        <span class="footer-tip">提示：星核剩余耐久超过 85% 可获满星（3星）评定</span>
+        <div class="lobby-footer-btns">
+          <button id="btn-unlock-all" class="ghost-sm-btn"></button>
+          <button id="btn-reset-save" class="ghost-sm-btn danger-txt">重置存档</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dawn Blessing 3-Choose-1 Roguelite Modal -->
+  <div id="blessing-modal" class="modal-backdrop hidden">
+    <div class="modal-box blessing-modal-box hud-capsule">
+      <div class="blessing-header-tag">破晓神恩 · 流派强化</div>
+      <h2>选择一项星神赐福</h2>
+      <p>成功守住昨夜！选择一项本局永久增益强化海岛经济或防线（支持数字键 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 速选）：</p>
+      <div id="blessing-cards" class="blessing-cards-grid"></div>
+    </div>
+  </div>
+
+  <!-- Stage Victory / Defeat Modal -->
+  <div id="end-modal" class="modal-backdrop hidden">
+    <div class="modal-box hud-capsule">
+      <div id="end-icon" class="modal-svg-badge"></div>
+      <h2 id="end-title">关卡守护成功</h2>
+      <div id="end-stars-row" class="end-stars-row"></div>
+      <p id="end-desc"></p>
+
+      <!-- Newly Unlocked Weapon Spotlight -->
+      <div id="unlock-spotlight" class="unlock-spotlight hidden"></div>
+
+      <div id="end-stats" class="end-stats-grid"></div>
+      <div class="modal-actions">
+        <button id="btn-next-stage" class="modal-btn primary">前往下一关</button>
+        <button id="btn-endless" class="modal-btn primary hidden">无尽永夜挑战</button>
+        <button id="btn-retry-stage" class="modal-btn primary hidden">重新挑战本关</button>
+        <button id="btn-back-lobby" class="modal-btn secondary">返回关卡海图</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Guide Modal -->
+  <div id="help-modal" class="modal-backdrop hidden">
+    <div class="modal-box hud-capsule">
+      <div id="ico-help-badge" class="modal-svg-badge"></div>
+      <h2>《星屿守望》核心规则</h2>
+      <ul class="help-list">
+        <li><strong>建造台座与石板古道</strong>：魔物会沿着下沉的<strong>石板古道</strong>向星核推进；点击草地上的<strong>石砌圆环台座</strong>即可建造当前已解锁的灵田或防御塔，建筑之间留有充足间距互不遮挡。</li>
+        <li><strong>白昼经营 + 夜晚守卫</strong>：灵田在夜晚战斗与每次破晓都会自动产出金币；尽量先造 2~3 块灵田滚起经济，再升级弯道核心防御塔。</li>
+        <li><strong>武器逐步开放与满星评定</strong>：通关第 1~3 关将依次解锁<strong>熔岩重炮</strong>、<strong>霜星魔塔</strong>与<strong>星陨雷击</strong>；通关时星核剩余生命 ≥ 85% 即可摘取 3 星完美评价。</li>
+        <li><strong>便捷快捷键</strong>：数字键 <kbd>1</kbd>~<kbd>4</kbd> 切换建筑，点击已建建筑后按 <kbd>U</kbd> 升级、<kbd>X</kbd> 拆除，右键点击取消建造预览，按住右键拖拽或 <kbd>WASD</kbd> 平移视角。</li>
+      </ul>
+      <div class="modal-actions">
+        <button id="btn-close-help" class="modal-btn primary">继续守卫</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

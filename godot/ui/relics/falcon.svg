@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 巡空猎羽 (Falcon Plume): sweeping teal-azure & royal gold falcon wing feather -->
+    <linearGradient id="plumeTeal" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#e3fffc"/>
+      <stop offset="28%" stop-color="#6cf2e4"/>
+      <stop offset="68%" stop-color="#1cb5c4"/>
+      <stop offset="100%" stop-color="#17698f"/>
+    </linearGradient>
+    <linearGradient id="plumeDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4de0e8"/>
+      <stop offset="55%" stop-color="#1c8bb3"/>
+      <stop offset="100%" stop-color="#184a7d"/>
+    </linearGradient>
+    <linearGradient id="goldWing" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fff8c4"/>
+      <stop offset="38%" stop-color="#ffd559"/>
+      <stop offset="76%" stop-color="#e89425"/>
+      <stop offset="100%" stop-color="#ad521a"/>
+    </linearGradient>
+    <radialGradient id="skyGem" cx="38%" cy="34%" r="62%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#96f7ff"/>
+      <stop offset="76%" stop-color="#22b2eb"/>
+      <stop offset="100%" stop-color="#16569c"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Breezy cyan wind-swirl ribbons curving behind the plume -->
+  <path d="M98 336 C56 266, 76 168, 152 124 C194 98, 248 92, 286 112"
+        fill="none" stroke="#8ff7f2" stroke-width="14" stroke-linecap="round" opacity="0.62"/>
+  <path d="M98 336 C56 266, 76 168, 152 124 C194 98, 248 92, 286 112"
+        fill="none" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.82"/>
+  <path d="M216 402 C312 426, 408 370, 424 276 C432 230, 412 190, 386 168"
+        fill="none" stroke="#7beeff" stroke-width="11" stroke-linecap="round" opacity="0.54"/>
+
+  <!-- Main sweeping falcon feather silhouette (diagonal SW -> NE) -->
+  <!-- Lower shaded vane -->
+  <path d="M126 396 C158 340, 212 246, 294 148 C348 84, 416 54, 444 62 C448 112, 418 194, 358 266 C332 296, 302 318, 272 332 L286 300 L248 344 C210 368, 166 386, 126 396 Z"
+        fill="url(#plumeDeep)" stroke="#1a4e73" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Upper sunlit turquoise-cream vane with sculpted feather notches -->
+  <path d="M126 396 C138 342, 166 262, 218 186 L252 198 L234 162 C278 106, 356 64, 444 62 C398 118, 338 196, 266 276 C214 334, 168 374, 126 396 Z"
+        fill="url(#plumeTeal)" stroke="#1a4e73" stroke-width="8.5" stroke-linejoin="round"/>
+
+  <!-- Golden radiant tip accent on the upper feather edge -->
+  <path d="M322 104 C366 78, 412 64, 444 62 C438 96, 420 142, 388 188 C372 162, 352 128, 322 104 Z"
+        fill="url(#goldWing)" stroke="#7a3e1a" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M342 110 C376 88, 408 74, 430 72 C412 96, 394 128, 372 152 Z"
+        fill="#fff8d4" opacity="0.65"/>
+
+  <!-- Crisp feather barb highlight streaks -->
+  <path d="M236 218 L286 184 M204 274 L258 238 M176 322 L222 290 M292 266 L348 228 M264 308 L314 276"
+        stroke="#e6fffc" stroke-width="5.5" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Gleaming golden feather quill spine (rachis) -->
+  <path d="M78 438 C134 388, 224 294, 316 190 C360 140, 398 102, 424 78"
+        fill="none" stroke="#7a3e1a" stroke-width="20" stroke-linecap="round"/>
+  <path d="M78 438 C134 388, 224 294, 316 190 C360 140, 398 102, 424 78"
+        fill="none" stroke="url(#goldWing)" stroke-width="11.5" stroke-linecap="round"/>
+  <path d="M84 432 C142 380, 232 286, 324 182"
+        fill="none" stroke="#fffad6" stroke-width="4" stroke-linecap="round" opacity="0.90"/>
+
+  <!-- Ornate winged golden hunter's clasp & azure falcon-eye gem near the quill base -->
+  <path d="M126 328 C104 318, 80 326, 74 348 C96 352, 114 362, 128 378 L168 358 C164 338, 146 334, 126 328 Z"
+        fill="url(#goldWing)" stroke="#7a3e1a" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M188 386 C200 408, 192 434, 168 440 C164 418, 154 402, 138 388 L158 348 C178 352, 182 368, 188 386 Z"
+        fill="url(#goldWing)" stroke="#7a3e1a" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="152" cy="364" r="36" fill="url(#goldWing)" stroke="#7a3e1a" stroke-width="7.5"/>
+  <circle cx="152" cy="364" r="23" fill="url(#skyGem)" stroke="#1b5485" stroke-width="6"/>
+  <polygon points="152,344 162,364 152,384 142,364" fill="#ffffff" opacity="0.55"/>
+  <circle cx="144" cy="356" r="6" fill="#ffffff"/>
+
+  <!-- Floating golden & sky-cyan star sparkles -->
+  <polygon points="102,88 110,106 128,114 110,122 102,140 94,122 76,114 94,106"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="416,350 424,368 442,376 424,384 416,402 408,384 390,376 408,368"
+           fill="#ffe873" stroke="#80411a" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="432,146 439,160 453,167 439,174 432,188 425,174 411,167 425,160"
+           fill="#bdfcff" stroke="#1a5b82" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="292" cy="426" r="8.5" fill="#9df7ff" stroke="#1a5b82" stroke-width="4"/>
+</svg>
