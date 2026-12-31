@@ -7,6 +7,8 @@ const Mechanisms = preload("res://scripts/defense/island_mechanisms.gd")
 const Attack = preload("res://scripts/defense/breakwater_attack.gd")
 const DikeMarks = preload("res://scripts/defense/breakwater_marks.gd")
 const Bulwark = preload("res://scenes/main/tide_bulwark.gd")
+const Spire = preload("res://scenes/main/prism_spire.gd")
+const Nautilus = preload("res://scenes/main/mist_nautilus.gd")
 const Beacon = preload("res://scenes/main/kindling_beacon.gd")
 const Underpass = preload("res://scripts/defense/underpass.gd")
 const SunflowerBed = preload("res://scenes/main/sunflower_bed.gd")
@@ -19,6 +21,7 @@ const CameraScene = preload("res://scenes/camera/ortho_orbit_camera.tscn")
 
 var progress: Progress = Progress.new()
 var _planned_night := 0
+var _displayed_dock_night := 0
 var _upcoming: Array[StringName] = []
 var battle: Campaign
 var art: CampaignArt = CampaignArt.new()
@@ -55,6 +58,9 @@ func _ready() -> void:
 		match battle.stage.number:
 			Stage.MIRAGE:
 				camera.position = Vector3(0.48, 0.95, 0.14)
+			Stage.RAINBOW:
+				camera.default_ortho_size = 15.12
+				camera.position.y = 1.29
 			Stage.BREAKWATER:
 				camera.default_ortho_size = 14.7
 				camera.position = Vector3(0, 1.52, 0)
@@ -64,6 +70,11 @@ func _ready() -> void:
 				camera.position = Vector3(-0.44, 1.01, 0.06)
 	elif battle.stage.number == Stage.JADE:
 		camera.position.y = -0.08
+	elif battle.stage.number == Stage.LIGHT_DOCK:
+		# Both gates sit on the very edge of the harbor. Leave headroom
+		# for the north arch below the tabs and the south pad above the tray.
+		camera.default_ortho_size = 13.44
+		camera.position.y = 0.05
 	add_child(camera)
 	nav = Controller.new()
 	nav.name = "NavigationController"
@@ -113,6 +124,11 @@ func _ready() -> void:
 		battle.dike.layout_changed.connect(_marks.invalidate)
 		battle.dike.struck.connect(_batter)
 		battle.dike.kindled.connect(_flash)
+	if battle.light:
+		board.prism = Board.PrismMarks.new()
+		battle.light.exposure_changed.connect(_expose)
+		battle.light.flash.connect(board.prism.cast)
+		battle.light.refraction.connect(board.prism.spark)
 	for site: Vector3 in sites:
 		var pad: Node3D = Node3D.new()
 		pad.position = site
@@ -147,6 +163,19 @@ func _ready() -> void:
 	trial.core_hit.connect(_core_notice)
 	attach_view(art)
 	camera.view_snapped.connect(_snapped)
+
+
+func _expose(enemy: Trial.Enemy, lit: bool) -> void:
+	var shell := enemy.actor.visual as Nautilus
+	if shell:
+		shell.set_exposed(lit)
+
+
+func _on_shot(site: int, target: Vector3) -> void:
+	super(site, target)
+	var spire := towers.get(site) as Spire
+	if spire:
+		spire.pulse()
 
 
 func _flash(site: int) -> void:
@@ -253,13 +282,17 @@ func _snapped(q: int, revision: int) -> void:
 		_rotate_bridge()
 	if battle.stage.number == Stage.RELAY and q != battle.next_beacon():
 		battle.signal_time = 0.0
+	if battle.light:
+		for tower: Node3D in towers.values():
+			if tower is Spire:
+				tower.set_axis(q % 2 == 0)
 	_last_q = q
 	hud.quadrant = q
 	_sync()
 
 
 func _model(enemy: Trial.Enemy) -> void:
-	var body: Node3D = art.make_enemy(enemy.kind)
+	var body: Node3D = Nautilus.new() if enemy.kind == &"nautilus" else art.make_enemy(enemy.kind)
 	body.name = "UnitVisual"
 	enemy.actor.add_child(body)
 	enemy.actor.visual = body
@@ -312,6 +345,11 @@ func _sync() -> void:
 		selected = -1
 		ui.planting = false
 	board.targeting = ui.planting or ui.aiming
+	if battle.light:
+		if battle.stage.number == Stage.LIGHT_DOCK and _displayed_dock_night != battle.night and not nav.get_route().is_empty():
+			_displayed_dock_night = battle.night
+			board.sections = battle.route_sections()
+		ui.light_sections = board.sections
 	if battle.dike and selected >= 0 and selected < battle.dike.first:
 		ui.dike_links = _marks.preview_links(board, battle, selected)
 	super()
@@ -381,7 +419,7 @@ func _build(kind: StringName) -> void:
 	if ui.in_overlay() or selected < 0 or camera.is_transitioning() or not battle.can_build():
 		return
 	if not battle.build(selected, kind):
-		if kind in Campaign.Dike.SUPPORT and towers.has(selected):
+		if (kind in Campaign.Dike.SUPPORT or kind == &"spire") and towers.has(selected):
 			if kind == &"bulwark" and battle.dike.walls[selected].hp == 0:
 				hud.notify_player("潮盾礁已破损，天亮后自动修复")
 			else:
@@ -400,6 +438,10 @@ func _build(kind: StringName) -> void:
 		var shield := Bulwark.new()
 		shield.rotation.y = battle.dike.heading(selected)
 		_install(selected, shield)
+	elif kind == &"spire":
+		var spire := Spire.new()
+		_install(selected, spire)
+		spire.set_axis(camera.get_committed_quadrant() % 2 == 0, true)
 	elif kind == &"beacon":
 		_install(selected, Beacon.new())
 	else:
@@ -425,6 +467,8 @@ func _secondary() -> void:
 			_toggle_fields()
 		elif battle.dike:
 			_build(&"beacon")
+		elif battle.light:
+			_build(&"spire")
 		elif battle.has_mortar():
 			_build(&"mortar")
 	elif battle.sell(selected):
@@ -454,7 +498,7 @@ func action() -> void:
 func _choose(index: int) -> void:
 	if index < 0 or index >= battle.offers.size():
 		return
-	var name_text: String = Campaign.BOONS[battle.offers[index]][0]
+	var name_text: String = Campaign.blessing(battle.offers[index])[0]
 	if battle.choose(index):
 		hud.notify_player("已获得「%s」" % name_text)
 
@@ -489,7 +533,7 @@ func _toggle_book() -> void:
 		ui.book.hide()
 	else:
 		ui.book.present(battle)
-		if battle.dike and battle.structure(selected):
+		if (battle.dike or battle.light) and battle.structure(selected):
 			ui.book.select(ui.book.items.find(battle.structure(selected).kind))
 	_sync()
 
@@ -537,6 +581,12 @@ func _special_key(code: int) -> bool:
 	if code == KEY_M and battle.has_mortar() and not towers.has(selected) and not battle.is_field(selected):
 		_build(&"mortar")
 		return true
+	if code == KEY_T and battle.light:
+		if selected >= 0 and selected < battle.positions.size() and not towers.has(selected):
+			_build(&"spire")
+		else:
+			hud.notify_player("选中空台座后，按 T 建棱光塔")
+		return true
 	if code == KEY_T and battle.dike:
 		if selected >= 0 and not battle.is_wall_site(selected) and not towers.has(selected):
 			_build(&"beacon")
@@ -561,7 +611,7 @@ func _process(delta: float) -> void:
 			_planned_night = battle.night
 			_upcoming.clear()
 			for group: Array in battle.stage.wave_at(_planned_night):
-				if not _upcoming.has(group[0]):
+				if group[0] != &"nautilus" and not _upcoming.has(group[0]):
 					_upcoming.append(group[0])
 		if not _upcoming.is_empty():
 			art.prepare_enemy(_upcoming.pop_front())

@@ -16,6 +16,7 @@ const HINTS: Dictionary = {
 	100: "转视角接桥", 101: "星辉光渠", 102: "滑移浮台", 103: "高台折射",
 	104: "双桥换向", 105: "对面接桥", 106: "三向接桥",
 	107: "樱桥折返", 108: "双桥映月", 109: "四向接桥", 110: "双轨调兵",
+	205: "棱光破雾", 206: "双轨追光", 207: "转桥折光",
 }
 const ICONS: Dictionary = {
 	1: &"harvest", 2: &"magma", 3: &"frost", 4: &"thunder",
@@ -24,6 +25,7 @@ const ICONS: Dictionary = {
 	104: &"ice_tower", 105: &"magma", 106: &"thunder",
 	107: &"pearl", 108: &"compass", 109: &"prism", 110: &"anchor",
 	201: &"budget", 202: &"relay", 203: &"tide", 204: &"breakwater",
+	205: &"fog_bay", 206: &"light_dock", 207: &"rainbow",
 }
 const TILE_SIZE := Vector2(272, 304)
 # Even in a 640 by 360 landscape window each tab has a 44 px hit area.
@@ -48,6 +50,7 @@ var _pan := Pan.new()
 var _group_index: int = -1
 var _page: int = 0
 var _optical_pan := 0.0
+var _challenge_pan := 0.0
 var _story_pan := 0.0
 var _hover_t: Array[float] = []
 var _grid: bool = false
@@ -222,6 +225,7 @@ func present(number: int, progress: Progress) -> void:
 		if number in GROUPS[i]:
 			_group_index = i
 	_optical_pan = 0.0
+	_challenge_pan = 0.0
 	_story_pan = 0.0
 	for i: int in range(Stage.NORMAL.size()):
 		if _progress.unlocked(Stage.NORMAL[i]) and not _progress.preview:
@@ -238,7 +242,7 @@ func _group(i: int) -> void:
 	if i == _group_index:
 		return
 	_group_index = i
-	_load_route(_story_pan if i < 0 else (_optical_pan if i == 0 else 0.0))
+	_load_route([_story_pan, _optical_pan, 0.0, _challenge_pan][i + 1])
 
 
 func _load_route(fraction: float) -> void:
@@ -393,6 +397,8 @@ func _update_pan() -> void:
 		_story_pan = _pan.fraction
 	elif _group_index == 0:
 		_optical_pan = _pan.fraction
+	elif _group_index == 2:
+		_challenge_pan = _pan.fraction
 	_page = roundi(_pan.fraction)
 	_ocean.set_pan(_pan.fraction)
 	_position_islands()
@@ -630,8 +636,8 @@ func _draw_track() -> void:
 	var y := _track.size.y * 0.5
 	var width := _track.size.x
 	var f := _pan.fraction
-	_words(_track, Vector2(26, y), "近海", 18, WHITE.lerp(MINT, 1.0 - f))
-	_words(_track, Vector2(width - 26, y), "远海", 18, WHITE.lerp(MINT, f))
+	_words(_track, Vector2(26, y), "试炼" if _group_index == 2 else "近海", 18, WHITE.lerp(MINT, 1.0 - f))
+	_words(_track, Vector2(width - 26, y), "追光" if _group_index == 2 else "远海", 18, WHITE.lerp(MINT, f))
 	var a := Vector2(60, y)
 	var b := Vector2(width - 60, y)
 	_track.draw_line(a, b, Color(MINT, 0.40), 2.0, true)
@@ -710,6 +716,9 @@ func _summary(id: int) -> String:
 		Stage.BUDGET: return "白昼免费重布，入夜锁阵。没有收入、灵田和雷击"
 		Stage.RELAY: return "按顺序对准桥口，每站停留 1.5 秒，清场前点亮全部信标"
 		Stage.BREAKWATER: return "直路放潮盾礁，台座建引火灯塔。让箭穿过灯火，转桥把敌人引向盾前"
+		Stage.FOG_BAY: return "让棱光沿路照穿雾壳，再用箭塔追击。转动 90°，光带随之换向"
+		Stage.LIGHT_DOCK: return "把棱光塔装上浮台，沿轨道调往另一条航道，照亮两路敌人"
+		Stage.RAINBOW: return "转动一次，同时改变光带和断桥。照亮前队，再接通后队的捷径"
 		Stage.ENDLESS: return "每 5 夜迎战领主，满级塔可过载。最佳纪录 %d 夜" % _progress.endless_best
 	var stage: Stage = _stages[id]
 	var gates := "%d 处入口" % stage.entrances() if stage.gaps.is_empty() else "%d 座断桥" % stage.gaps.size()

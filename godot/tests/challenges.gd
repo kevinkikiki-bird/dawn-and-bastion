@@ -95,7 +95,7 @@ func _rosters() -> void:
 				_check(boss == (night % 5 == 0) and planned <= 50 and not stage.title_at(night).is_empty(), "bounded endless schedule and boss #%d" % night)
 				if night > 1:
 					_check(stage.health_scale(night) > stage.health_scale(night - 1), "increasing pressure #%d" % night)
-	_check(finite == 103, "103 authored nights before endless")
+	_check(finite == 115, "115 authored nights before endless")
 	var tide := Stage.new(Stage.ENDLESS)
 	_check(tide.wave_at(6)[0][3] != tide.wave_at(11)[0][3], "new entry direction on each tide")
 

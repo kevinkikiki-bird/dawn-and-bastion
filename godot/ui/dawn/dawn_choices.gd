@@ -102,13 +102,13 @@ func _draw_item(button: Button, index: int) -> void:
 	if index >= _offers.size():
 		return
 	var id: StringName = _offers[index]
-	var data: Array = Campaign.BOONS[id]
+	var data: Array = Campaign.blessing(id)
 	var glow: Color = _tint(id)
 	var hover: float = _focus[index]
 	var pop: float = smoothstep(0.0, 0.32, _age - 0.075 * index)
 	var phase: float = _age * 2.0 + index * 1.65
 	var center: Vector2 = Vector2(button.size.x * 0.5, 106)
-	var foot: Vector2 = Vector2(center.x, 198)
+	var foot: Vector2 = Vector2(center.x, 195)
 	# Subtle luminous starlight halo card rim on hover (airy, never opaque murky glass!)
 	if hover > 0.02:
 		var halo: StyleBoxFlat = StyleBoxFlat.new()
@@ -132,18 +132,19 @@ func _draw_item(button: Button, index: int) -> void:
 	_item(button, center + Vector2(0, lift), span, id, pop)
 	# Blessings unlocked beyond the first island share the advanced badge.
 	var req_tier: int = Campaign.REQUIREMENTS.get(id, 1)
-	if req_tier > 1:
-		var tag_w: float = 76.0
+	var prism := Campaign.Light.BOONS.has(id)
+	if req_tier > 1 or prism:
+		var tag_w: float = 84.0
 		var tag_box: StyleBoxFlat = StyleBoxFlat.new()
-		tag_box.bg_color = Color(glow, 0.22)
+		tag_box.bg_color = Color(INK.lerp(glow, 0.16), 0.93)
 		tag_box.border_color = Color(glow, 0.60)
 		tag_box.set_border_width_all(1)
 		tag_box.set_corner_radius_all(10)
-		button.draw_style_box(tag_box, Rect2(center.x - tag_w * 0.5, 206, tag_w, 20))
-		button.draw_string(get_theme_default_font(), Vector2(center.x - tag_w * 0.5, 220), "进阶赐福",
-			HORIZONTAL_ALIGNMENT_CENTER, tag_w, 12, glow.lightened(0.45))
-	_text(button, 252, data[0], 26, WHITE.lerp(glow, 0.28 + hover * 0.58))
-	_text(button, 289, data[1], 18, BODY)
+		button.draw_style_box(tag_box, Rect2(center.x - tag_w * 0.5, 211, tag_w, 21))
+		button.draw_string(get_theme_default_font(), Vector2(center.x - tag_w * 0.5, 226), "追光赐福" if prism else "进阶赐福",
+			HORIZONTAL_ALIGNMENT_CENTER, tag_w, 13, glow.lightened(0.62))
+	_text(button, 259, data[0], 26, WHITE.lerp(glow, 0.28 + hover * 0.58))
+	_text(button, 292, data[1], 18, BODY)
 	_text(button, 319, data[2], 18, BODY)
 	var key: Vector2 = Vector2(center.x, 358)
 	button.draw_circle(key, 15.5, Color(glow, 0.14 + hover * 0.22), true, -1, true)

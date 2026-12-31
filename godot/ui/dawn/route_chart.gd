@@ -185,6 +185,34 @@ func _draw_motion(tile: Button, theme_id: int, chart: Miniature, locked: bool) -
 						var lp: Vector2 = base_p + Vector2(dx, 0.0)
 						_shine(tile, lp, Vector2(14, 14), Color("#ff7442", g_val))
 						tile.draw_circle(lp, 2.2, Color("#ffe39c", 0.72 + g_val * 0.28), true, -1, true)
+		Stage.FOG_BAY:
+			if not locked:
+				for idx: int in [1, 5]:
+					var mp: Vector2 = chart.props[idx] + Vector2(0, -15)
+					var pulse: float = 0.48 + 0.24 * sin(_age * 2.3 + float(idx))
+					_shine(tile, mp, Vector2(18, 18), Color(CHART_GOLD, pulse))
+					Hud._star(tile, mp, 3.6 + pulse * 1.1, WHITE)
+				for b_i: int in range(3):
+					var off: Vector2 = [Vector2(-108, -12), Vector2(108, -8), Vector2(2, 74)][b_i]
+					var bp: Vector2 = MAP_CENTER + off + Vector2(0, sin(_age * 2.0 + float(b_i) * 1.7) * 2.2)
+					_shine(tile, bp, Vector2(14, 14), Color(SEA_FOAM, 0.56))
+					tile.draw_circle(bp, 2.4, CHART_GOLD, true, -1, true)
+		Stage.LIGHT_DOCK:
+			if not locked:
+				for b_i: int in range(2):
+					var tip: Vector2 = MAP_CENTER + (Vector2(-114, -6) if b_i == 0 else Vector2(114, -10))
+					var flutter: float = sin(_age * 3.1 + float(b_i) * 1.8) * 2.4
+					tile.draw_line(tip, tip + Vector2(9.0 if b_i == 0 else -9.0, flutter), Color("#ff7040"), 2.4, true)
+					_shine(tile, tip, Vector2(12, 12), Color(CHART_GOLD, 0.46 + 0.22 * sin(_age * 2.4 + b_i)))
+		Stage.RAINBOW:
+			if not locked:
+				var rb_cols: Array[Color] = [Color("#ff7b7b"), Color("#ffbe55"), Color("#56f2c8"), Color("#b89aff")]
+				for j: int in range(4):
+					var u: float = fposmod(_age * 0.26 + float(j) * 0.25, 1.0)
+					var x_p: float = lerpf(-78.0, 78.0, u)
+					var arc_y: float = -46.0 + pow((u - 0.5) * 2.0, 2.0) * 18.0
+					var sp: Vector2 = MAP_CENTER + Vector2(x_p, arc_y)
+					Hud._star(tile, sp, 3.8, Color(rb_cols[j], sin(u * PI)))
 
 
 func _miniature(id: int) -> Miniature:
@@ -345,7 +373,7 @@ func _draw_optical_miniature(tile: Control, id: int, chart: Miniature, center: V
 	# Cute compact miniature meadow islets tucked in clear open corners (echoing real y=0 farm islets!)
 	var islet_offsets: Array[Vector2] = [Vector2(-68, 22), Vector2(66, 24), Vector2(-56, -24)]
 	for k: int in range(islet_offsets.size()):
-		if id in [107, 108, Stage.RING, Stage.RELAY, Stage.BREAKWATER] or (id == Stage.PRACTICE and k == 2):
+		if id in [107, 108, Stage.RING, Stage.RELAY, Stage.BREAKWATER, Stage.RAINBOW] or (id == Stage.PRACTICE and k == 2):
 			continue
 		var ip: Vector2 = center + islet_offsets[k]
 		tile.draw_circle(ip + Vector2(0, 7), 10.5, Color(pier_col, 0.85), true, -1, true)
@@ -427,6 +455,8 @@ func _optical_palette(id: int, locked: bool) -> Dictionary:
 			p = {"pier": Color("#1b6c7a"), "wall": Color("#ceb987"), "deck": Color("#fffaf0"), "trim": Color("#f3c76d"), "accent": Color("#88f3e4")}
 		Stage.BREAKWATER:
 			p = {"pier": Color("#144c60"), "wall": Color("#2b828f"), "deck": Color("#f7efe0"), "trim": Color("#d8a866"), "accent": Color("#ff683e")}
+		Stage.RAINBOW:
+			p = {"pier": Color("#46599c"), "wall": Color("#a996e0"), "deck": Color("#fffdf9"), "trim": Color("#f5c97a"), "accent": Color("#ff9848")}
 		Stage.RING: # Polar crystals
 			p = {"pier": Color("#364991"), "wall": Color("#a087e5"), "deck": Color("#dbfff8"), "trim": Color("#aee7eb"), "accent": Color("#72fcd5")}
 		_: # 106 Jade Trio
@@ -500,6 +530,31 @@ func _draw_optical_landmarks(tile: Control, id: int, center: Vector2, accent: Co
 		return
 	if id in [107, 108, Stage.RING]:
 		_draw_far_skyway(tile, id, center, wall)
+		return
+	if id == Stage.RAINBOW:
+		# Sunrise 5-band rainbow ribbons arching gracefully behind the cloud-mist skyway
+		var rb_cols: Array[Color] = [Color("#ff6b6b"), Color("#ffae44"), Color("#ffe466"), Color("#4be8b8"), Color("#a17dff")]
+		for b_i: int in range(rb_cols.size()):
+			var arc_pts: PackedVector2Array = []
+			for j: int in range(25):
+				var u: float = float(j) / 24.0
+				var x_p: float = lerpf(-84.0, 84.0, u)
+				var y_p: float = -48.0 - float(b_i) * 3.0 + pow((u - 0.5) * 2.0, 2.0) * 22.0
+				arc_pts.append(center + Vector2(x_p, y_p))
+			tile.draw_polyline(arc_pts, Color(rb_cols[b_i], 0.72), 2.5, true)
+		# Fluffy cloud-mist banks & twin sunlit iridescent prism spires flanking left/right
+		for side_i: int in range(2):
+			var p: Vector2 = center + (Vector2(-94.0, 6.0) if side_i == 0 else Vector2(94.0, 4.0))
+			_draw_ellipse_arc(tile, p + Vector2(0, 6), Vector2(16, 7), Color(SEA_FOAM, 0.44), 1.3)
+			tile.draw_circle(p + Vector2(-7, 1), 6.5, Color("#eef4ff"), true, -1, true)
+			tile.draw_circle(p + Vector2(7, 1), 6.0, Color("#eef4ff"), true, -1, true)
+			tile.draw_circle(p + Vector2(0, -1), 8.0, WHITE, true, -1, true)
+			var c_main: Color = Color("#ffad42") if side_i == 0 else Color("#52ecc0")
+			var c_sub: Color = Color("#ff6b6b") if side_i == 0 else Color("#a17dff")
+			tile.draw_colored_polygon([p + Vector2(-5.0, -2), p + Vector2(5.0, -2), p + Vector2(0, -24)], INK)
+			tile.draw_colored_polygon([p + Vector2(-3.8, -2), p + Vector2(3.8, -2), p + Vector2(0, -22)], c_main)
+			tile.draw_colored_polygon([p + Vector2(2.0, -2), p + Vector2(8.0, -2), p + Vector2(6.5, -13)], c_sub)
+			Hud._star(tile, p + Vector2(0, -24), 3.6, WHITE)
 		return
 	var spots: Array[Vector2] = [Vector2(-92, 4), Vector2(88, 6)]
 	for sp: Vector2 in spots:
@@ -669,6 +724,8 @@ func _island_coast_shape(id: int, theta: float) -> float:
 		Stage.HARBOR: return 1.0 - 0.065 * cos(4.0 * theta) + 0.019 * cos(8.0 * theta)
 		Stage.BUDGET: return 1.0 + 0.036 * cos(8.0 * theta + 0.39) # Chamfered octagonal vault plateau
 		Stage.ENDLESS: return 1.0 + 0.044 * cos(4.0 * theta + 0.45) - 0.028 * sin(8.0 * theta) # Tide-carved headland
+		Stage.FOG_BAY: return 1.0 + 0.052 * cos(3.0 * theta + 0.7) - 0.036 * sin(6.0 * theta) # Sheltered turquoise crescent cove
+		Stage.LIGHT_DOCK: return 1.0 - 0.052 * cos(4.0 * theta) + 0.022 * cos(8.0 * theta) # Crisp nautical dockyard quay
 		101: return 1.0 + 0.032 * cos(8.0 * theta) # Chamfered coral octagon
 		102: return 1.0 + 0.062 * sin(3.0 * theta + 0.6) + 0.032 * cos(7.0 * theta) # Asymmetric amber terrace bay
 		_: return 1.0 + 0.040 * cos(4.0 * theta) + 0.026 * sin(8.0 * theta) # Jade stepped sanctum
@@ -681,6 +738,10 @@ func _land_palette(id: int, locked: bool) -> Dictionary:
 			p = {"top": Color("#5aaa93"), "rim": Color("#238171"), "cliff": Color("#c38840"), "rock": Color("#614830"), "beach": Color("#ecd886"), "road": Color("#fff2c7"), "gate": Color("#daaf49")}
 		Stage.ENDLESS:
 			p = {"top": Color("#557ca0"), "rim": Color("#2c6088"), "cliff": Color("#263977"), "rock": Color("#151554"), "beach": Color("#518abd"), "road": Color("#f2f9ff"), "gate": Color("#89e0f4")}
+		Stage.FOG_BAY:
+			p = {"top": Color("#64ccc2"), "rim": Color("#389a94"), "cliff": Color("#e0c99e"), "rock": Color("#4b7682"), "beach": Color("#f7edd4"), "road": Color("#fffbf0"), "gate": Color("#f2c55c")}
+		Stage.LIGHT_DOCK:
+			p = {"top": Color("#d4ebf8"), "rim": Color("#2a6aa3"), "cliff": Color("#1f4d80"), "rock": Color("#15335c"), "beach": Color("#f0dcb4"), "road": Color("#ffffff"), "gate": Color("#f57644")}
 		1: # Morning Breeze Shoal
 			p = {"top": Color("#4ea867"), "rim": Color("#387d50"), "cliff": Color("#c89e6b"), "rock": Color("#6e7e82"), "beach": Color("#ebd29c"), "road": Color("#fbf2dc"), "gate": Color("#f2e4cc")}
 		2: # Twin-Fork Quarry Bay
@@ -827,6 +888,40 @@ func _draw_biome_props(tile: Control, id: int, props: PackedVector2Array, locked
 				tile.draw_line(p, p + Vector2(0, -9), Color("#263f6e"), 2.6, true)
 				tile.draw_circle(p + Vector2(0, -11), 3.6, INK, true, -1, true)
 				tile.draw_circle(p + Vector2(0, -11), 2.4, lamp, true, -1, true)
+		elif id == Stage.FOG_BAY:
+			# Sea-glass pale cyan & warm-gold mirror beacon towers + frosted sea-glass & shell clusters
+			if k == 1 or k == 5:
+				var sg: Color = Color("#6be6e0").darkened(0.4) if locked else Color("#7cf2ea")
+				var gld: Color = CHART_GOLD.darkened(0.4) if locked else CHART_GOLD
+				tile.draw_circle(p + Vector2(0, 1.5), 5.0, Color(INK, 0.30), true, -1, true)
+				tile.draw_colored_polygon([p + Vector2(-5, 1), p + Vector2(5, 1), p + Vector2(3, -12), p + Vector2(-3, -12)], Color("#2c7c82"))
+				tile.draw_line(p + Vector2(-4, -10), p + Vector2(4, -10), gld, 2.2, true)
+				tile.draw_circle(p + Vector2(0, -15), 5.0, INK, true, -1, true)
+				tile.draw_circle(p + Vector2(0, -15), 3.5, gld, true, -1, true)
+				tile.draw_circle(p + Vector2(0, -15), 1.6, sg, true, -1, true)
+			elif k == 2 or k == 4 or k == 6:
+				_draw_mini_crystal(tile, p, Color("#49cfcc"), Color("#c9fff9"), locked)
+				tile.draw_circle(p + Vector2(5, 0), 2.8, Color("#ffdcc8") if not locked else LOCK_MIST, true, -1, true)
+		elif id == Stage.LIGHT_DOCK:
+			# Blue-white boatyard sheds + moored warm tangerine-coral sailboats flanking outer water
+			if k == 2 or k == 6:
+				var w_col: Color = Color("#ffffff").darkened(0.4) if locked else Color("#f8fbff")
+				var b_col: Color = Color("#2468a6").darkened(0.4) if locked else Color("#2874b8")
+				var o_col: Color = Color("#f66e3a").darkened(0.4) if locked else Color("#ff743e")
+				tile.draw_rect(Rect2(p + Vector2(-6.5, -7.5), Vector2(13, 8.5)), INK)
+				tile.draw_rect(Rect2(p + Vector2(-5.5, -6.5), Vector2(11, 6.5)), w_col)
+				tile.draw_colored_polygon([p + Vector2(-7.5, -6.5), p + Vector2(7.5, -6.5), p + Vector2(0, -13.5)], b_col)
+				tile.draw_line(p + Vector2(-5, -3.5), p + Vector2(5, -3.5), o_col, 2.2, true)
+			elif k == 0 or k == 3:
+				# Moored miniature warm tangerine-coral sailboat sitting just outside quay edge!
+				var bp: Vector2 = MAP_CENTER + (Vector2(-114.0, 12.0) if k == 0 else Vector2(114.0, 8.0))
+				var s_dir: float = 1.0 if k == 0 else -1.0
+				var sail_col: Color = Color("#ff6e3a").darkened(0.4) if locked else Color("#ff723e")
+				_draw_ellipse_arc(tile, bp + Vector2(0, 3), Vector2(12, 5), Color(SEA_FOAM, 0.45), 1.2)
+				tile.draw_colored_polygon([bp + Vector2(-8, -1), bp + Vector2(8, -1), bp + Vector2(5, 3), bp + Vector2(-5, 3)], Color("#235c96"))
+				tile.draw_line(bp + Vector2(0, -1), bp + Vector2(0, -18), Color("#6a4326"), 2.0, true)
+				tile.draw_colored_polygon([bp + Vector2(0, -17), bp + Vector2(0, -3), bp + Vector2(10.0 * s_dir, -3)], sail_col)
+				tile.draw_colored_polygon([bp + Vector2(0, -14), bp + Vector2(0, -3), bp + Vector2(-6.5 * s_dir, -3)], Color("#fff2d4") if not locked else LOCK_MIST)
 		elif id == 101:
 			_draw_mini_puff_tree(tile, p, Color("#2e8a7d"), Color("#63d4bd"), locked)
 		elif id == 102:

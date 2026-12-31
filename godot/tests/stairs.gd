@@ -1,7 +1,7 @@
 extends "res://tests/modes.gd"
 ## Exercise the real event view. The stair surfaces, free orbit and camera
 ## inspection gesture must agree without touching a player's progress.
-const LEVELS := [100, 103, 104, 105, 106, 107, 108, 204]
+const LEVELS := [100, 103, 104, 105, 106, 107, 108, 204, 207]
 const PRESS := Vector2(658, 469)
 const PULL := Vector2(679, 251)
 var min_top := INF
@@ -58,7 +58,7 @@ func _run() -> void:
 			_motion(PULL)
 			_check(not cam.is_inspecting_stairs(), "four optical views stay isometric")
 			_mouse(PULL, false)
-	_check(treads == 136, "all 136 physical steps tested once")
+	_check(treads == 152, "all 152 physical steps tested once")
 	game.queue_free()
 	await process_frame
 	print("Stairs: %d steps, max rise %.3f, vertical bounds %.1f..%.1f, %d checks, %d failures" %

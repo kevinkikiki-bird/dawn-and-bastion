@@ -4,6 +4,7 @@ extends "res://scripts/defense/defense_trial.gd"
 signal income(point: Vector3, amount: int)
 signal harvested(site: int)
 
+const Light = preload("res://scripts/defense/prism_light.gd")
 const Dike = preload("res://scripts/defense/breakwater.gd")
 const Stage = preload("res://scripts/defense/campaign_stage.gd")
 const Rules = preload("res://scripts/defense/campaign_balance.gd")
@@ -34,6 +35,7 @@ class Building extends RefCounted:
 
 var stage: Stage
 var dike: Dike
+var light: Light
 # Numbered tower pads come first. Farm sites have stable IDs outside that
 # range and are derived from the actual landscape of this stage.
 var fields: Array[Vector3] = []
@@ -70,11 +72,14 @@ var overload_left: float = 0.0
 
 func _init(number: int = Stage.SHOAL) -> void:
 	stage = Stage.new(number)
+	if number in Stage.LIGHT_ISLES:
+		light = Light.new()
+		preview_kind = &"spire"
 	if number == Stage.BREAKWATER:
 		dike = Dike.new(stage)
 	positions = stage.pads.duplicate()
 	_reset_mechanisms()
-	pause_on_turn = not stage.gaps.is_empty()
+	pause_on_turn = light != null or not stage.gaps.is_empty()
 	_starting_resources()
 
 
@@ -106,12 +111,50 @@ func has_mortar() -> bool:
 	return stage.armory >= Stage.MINE
 
 
+static func blessing(id: StringName) -> Array:
+	return Light.BOONS[id] if Light.BOONS.has(id) else BOONS[id]
+
+
 func allows_boon(id: StringName) -> bool:
+	if light:
+		return id in Light.POOL
 	if dike or stage.number == Stage.BUDGET or not BOONS.has(id) or stage.armory < REQUIREMENTS.get(id, 1):
 		return false
 	if id == &"falcon":
 		return stage.has_enemy(&"bat") or stage.has_enemy(&"ray")
 	return true
+
+
+func light_axis() -> Vector3:
+	return Light.axis(_camera.get_committed_quadrant())
+
+
+func in_range(site: int, feet: Vector3, gun: Gun = null) -> bool:
+	if not gun:
+		gun = gun_at(site)
+	if light and gun and gun.half_width > 0.0:
+		return Light.covers(gun, light_axis(), feet - positions[site])
+	return super(site, feet, gun)
+
+
+## Show a hint only for a lit traveler the other axis can catch right
+## now. Count each traveler once even if two ready lenses overlap.
+func turn_targets() -> int:
+	if not light or phase != Phase.DEFEND or _camera.is_transitioning():
+		return 0
+	var other := Light.axis(_camera.get_committed_quadrant() + 1)
+	var count := 0
+	for enemy in enemies:
+		if enemy.exposure <= 0.05 or enemy.refracted or enemy.light_axis == other or enemy.actor.inside_portal():
+			continue
+		for site: int in built:
+			if _cooldown[site] > 0.05:
+				continue
+			var gun := gun_at(site)
+			if gun.half_width > 0.0 and Light.covers(gun, other, enemy.actor.global_position - positions[site]):
+				count += 1
+				break
+	return count
 
 
 func core_hp() -> int:
@@ -149,6 +192,8 @@ func can_build() -> bool:
 
 
 func price(site: int, kind: StringName) -> int:
+	if kind == &"spire":
+		return Light.PRICE if light and site >= 0 and site < positions.size() and not structures.has(site) else -1
 	if kind in Dike.SUPPORT:
 		if not dike or structures.has(site):
 			return -1
@@ -206,6 +251,10 @@ func _calibrate(building: Building) -> void:
 	var gun: Gun = Gun.new()
 	var high: bool = high_ground(building.site)
 	var mult: float = 1.15 if high else 1.0
+	if building.kind == &"spire":
+		Light.tune(gun, high, boons)
+		building.gun = gun
+		return
 	if building.kind == &"mortar":
 		var boosted: bool = &"magma" in boons
 		gun.damage = roundi(Rules.SHELL_DAMAGE[i] * mult * (1.22 if boosted else 1.0))
@@ -262,7 +311,7 @@ func near_channel(site: int) -> bool:
 func refund(site: int) -> int:
 	if not structures.has(site):
 		return 0
-	if stage.number == Stage.BUDGET or (dike and phase == Phase.PLAN):
+	if stage.number == Stage.BUDGET or ((dike or light) and phase == Phase.PLAN):
 		return structure(site).spent
 	if is_wall_site(site):
 		return 0
@@ -322,6 +371,8 @@ func start() -> bool:
 	for lane: int in range(stage.entrances()):
 		if nav.get_route(stage.route_index(lane, branch)).is_empty():
 			return false
+	if light:
+		light.reset()
 	kills = 0
 	leaks = 0
 	spawned = 0
@@ -345,19 +396,50 @@ func start() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	# Keep the moving lens on the same combat clock as the enemy it lights.
+	if light and phase == Phase.DEFEND and _camera.is_transitioning():
+		return
 	_slide_towers(delta)
 	if phase != Phase.DEFEND:
 		return
 	super(delta)
 	if speedup and phase == Phase.DEFEND:
+		if light:
+			_slide_towers(delta)
 		super(delta)
 
 
 func _move_units(delta: float) -> void:
+	if light:
+		light.elapse(enemies, delta)
 	if dike:
 		nav.advance_units(delta, dike.movement(enemies, delta))
 	else:
 		super(delta)
+
+
+func _shoot(site: int, enemy: Enemy) -> void:
+	var gun := gun_at(site)
+	if gun.half_width == 0.0:
+		super(site, enemy)
+		return
+	fired.emit(site, enemy.aim_point())
+	var direction := light_axis()
+	var victims := light.sweep(positions[site], direction, gun, enemies, &"afterglow" in boons)
+	for victim in victims:
+		_hit(victim, gun.damage + light.refraction_bonus(victim, direction))
+		if phase != Phase.DEFEND:
+			break
+	if phase == Phase.DEFEND:
+		changed.emit()
+
+
+func _land_arrow(enemy: Enemy, damage: int) -> void:
+	# Resolve the light at impact. An arrow can be in flight at the moment
+	# the shell opens or closes. The reservation always uses its base damage.
+	if enemy.exposure > 0.0:
+		damage = roundi(damage * (100 + Light.arrow_bonus(&"afterglow" in boons)) / 100.0)
+	_hit(enemy, damage)
 
 
 func _step_arrows(delta: float) -> void:
@@ -557,6 +639,9 @@ func _dawn() -> void:
 	signal_time = 0.0
 	phase = Phase.PLAN
 	offers.clear()
+	if light:
+		_draw_light_offers()
+		return
 	for boon: StringName in BOONS:
 		if allows_boon(boon) and boon not in boons:
 			offers.append(boon)
@@ -569,6 +654,29 @@ func _dawn() -> void:
 				offers[2] = offers[index]
 			break
 	offers.resize(mini(3, offers.size()))
+
+
+func _draw_light_offers() -> void:
+	# First dawn introduces the three prisms. Further dawns always offer
+	# one unclaimed lens when available, alongside general-purpose choices.
+	var lenses: Array[StringName] = []
+	var others: Array[StringName] = []
+	for id in Light.POOL:
+		if id in boons:
+			continue
+		if Light.BOONS.has(id):
+			lenses.append(id)
+		else:
+			others.append(id)
+	if night == 2:
+		offers.assign(lenses)
+		return
+	lenses.shuffle()
+	others.shuffle()
+	if not lenses.is_empty():
+		offers.append(lenses.pop_back())
+	offers.append_array(others.slice(0, 3 - offers.size()))
+	offers.append_array(lenses.slice(0, 3 - offers.size()))
 
 
 func choose(index: int) -> bool:
@@ -600,7 +708,9 @@ func reset() -> void:
 	boons.clear()
 	offers.clear()
 	_elapsed = 0.0
-	preview_kind = &"arrow"
+	if light:
+		light.reset()
+	preview_kind = &"spire" if light else &"arrow"
 	_reset_mechanisms()
 	_starting_resources()
 	night = 1
@@ -622,7 +732,7 @@ func reset() -> void:
 func _hit(enemy: Enemy, damage: int) -> void:
 	# Add conditional bonuses, so a frozen plated boss cannot compound
 	# multiple damage multipliers into an exponential burst.
-	var factor := 1.0
+	var factor := 0.3 if enemy.kind == &"nautilus" and enemy.exposure <= 0.0 else 1.0
 	if enemy.chilled > 0 and &"frost" in boons:
 		factor += 0.18
 	if enemy.flying and &"falcon" in boons:
@@ -702,7 +812,14 @@ func _slide_towers(delta: float) -> void:
 
 func route_sections() -> Array[Dictionary]:
 	var indices: Array[int] = []
+	# On the dock, a long strip on the quiet bank is worth zero tonight.
+	# Keep roads on both banks intact, but preview the incoming routes.
+	var forecast: Array[Dictionary] = []
+	if stage.number == Stage.LIGHT_DOCK:
+		forecast = stage.forecast(night)
 	for i: int in range(stage.entrances()):
+		if not forecast.is_empty() and forecast[i].is_empty():
+			continue
 		indices.append(stage.route_index(i, branch))
 	return nav.get_walk_sections(indices)
 

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="rbPorcelain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#f2ecfa"/>
+      <stop offset="100%" stop-color="#b9b0de"/>
+    </linearGradient>
+    <linearGradient id="rbGold" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fff8c9"/>
+      <stop offset="42%" stop-color="#f7c442"/>
+      <stop offset="85%" stop-color="#c97b18"/>
+      <stop offset="100%" stop-color="#87450d"/>
+    </linearGradient>
+    <linearGradient id="rbPrismL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#9cf5ff"/>
+      <stop offset="100%" stop-color="#5a9cff"/>
+    </linearGradient>
+    <linearGradient id="rbPrismR" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0e3"/>
+      <stop offset="48%" stop-color="#ffaa70"/>
+      <stop offset="100%" stop-color="#a270ff"/>
+    </linearGradient>
+    <linearGradient id="rbCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="68%" stop-color="#edf2ff"/>
+      <stop offset="100%" stop-color="#c3d2f2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping 5-band sunrise rainbow arch framing the sky-steps -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M72 344 A184 184 0 0 1 440 344" stroke="#5c2848" stroke-width="112"/>
+    <path d="M72 344 A184 184 0 0 1 440 344" stroke="#ff666b" stroke-width="94"/>
+    <path d="M90 344 A166 166 0 0 1 422 344" stroke="#ffa83d" stroke-width="76"/>
+    <path d="M108 344 A148 148 0 0 1 404 344" stroke="#ffe259" stroke-width="58"/>
+    <path d="M126 344 A130 130 0 0 1 386 344" stroke="#45e6b6" stroke-width="40"/>
+    <path d="M144 344 A112 112 0 0 1 368 344" stroke="#9b78ff" stroke-width="22"/>
+    <path d="M156 344 A100 100 0 0 1 356 344" stroke="#46337a" stroke-width="7"/>
+  </g>
+  <!-- Soft sunlit specular sheen along outer rainbow rim -->
+  <path d="M96 246 A184 184 0 0 1 248 160" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity="0.58"/>
+
+  <!-- Central floating platinum-porcelain sky-aqueduct steps ascending toward prism crown -->
+  <g stroke="#39386b" stroke-width="8" stroke-linejoin="round">
+    <!-- Lower step platform -->
+    <polygon points="184,386 328,386 344,418 168,418" fill="url(#rbPorcelain)"/>
+    <polygon points="168,418 344,418 344,442 168,442" fill="#8d8ac7"/>
+    <!-- Mid step -->
+    <polygon points="204,352 308,352 322,386 190,386" fill="url(#rbPorcelain)"/>
+    <!-- Upper golden-trimmed bridge crown -->
+    <polygon points="222,318 290,318 304,352 208,352" fill="#fffdf8"/>
+    <line x1="220" y1="322" x2="292" y2="322" stroke="url(#rbGold)" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- Central iridescent faceted sunrise prism floating above the porcelain steps -->
+  <g stroke="#302b6b" stroke-width="8.5" stroke-linejoin="round">
+    <polygon points="256,144 198,236 256,252" fill="url(#rbPrismL)"/>
+    <polygon points="256,144 314,236 256,252" fill="url(#rbPrismR)"/>
+    <polygon points="198,236 256,318 256,252" fill="#5ec7ff"/>
+    <polygon points="314,236 256,318 256,252" fill="#a87aff"/>
+  </g>
+  <polygon points="256,166 218,232 256,244" fill="#ffffff" opacity="0.58"/>
+  <!-- Golden crown clasps on the central prism -->
+  <polygon points="256,126 232,164 256,154 280,164" fill="url(#rbGold)" stroke="#5c2f0d" stroke-width="6.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="242" r="14" fill="#ffffff" stroke="#ffbd3b" stroke-width="5"/>
+
+  <!-- Billowing white-platinum cloud-mist banks anchoring both ends of the rainbow -->
+  <path d="M44 374 C44 338, 76 312, 114 316 C128 288, 168 284, 192 310 C216 314, 232 334, 228 362 C226 388, 204 404, 174 404 L88 404 C60 404, 44 392, 44 374 Z"
+        fill="url(#rbCloud)" stroke="#48578a" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M468 374 C468 338, 436 312, 398 316 C384 288, 344 284, 320 310 C296 314, 280 334, 284 362 C286 388, 308 404, 338 404 L424 404 C452 404, 468 392, 468 374 Z"
+        fill="url(#rbCloud)" stroke="#48578a" stroke-width="8.5" stroke-linejoin="round"/>
+  <!-- Crisp cloud rim highlights -->
+  <path d="M76 346 C86 332, 104 328, 120 332 M436 346 C426 332, 408 328, 392 332"
+        fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Sunrise crown sparkles -->
+  <polygon points="256,42 265,64 287,73 265,82 256,104 247,82 225,73 247,64"
+           fill="#fff08a" stroke="#854512" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="94,132 100,146 114,152 100,158 94,172 88,158 74,152 88,146"
+           fill="#ffbfa0" stroke="#7d2c28" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="418,132 424,146 438,152 424,158 418,172 412,158 398,152 412,146"
+           fill="#9effe6" stroke="#1b6b64" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

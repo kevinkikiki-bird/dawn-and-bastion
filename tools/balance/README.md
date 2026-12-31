@@ -50,7 +50,7 @@ python3 tools/balance/summarize.py /tmp/new.jsonl --by=stage --strategies=mixed,
 
 ## 独立挑战的验证方法
 
-[201 的布阵实验](./budget_lab.md)按真实造价检验 330 金能否守完三夜。202 的 `challenges.gd` 实测信标顺序、停留时间、暂停、失败与重开。203 使用下列无尽对照，另有 `overload.gd` 以三个塔种的实际开火帧检查加速和到期恢复。204 的放盾、点火和开局实验见下文[双灯海堤](#204-双灯海堤)。
+[201 的布阵实验](./budget_lab.md)按真实造价检验 330 金能否守完三夜。202 的 `challenges.gd` 实测信标顺序、停留时间、暂停、失败与重开。203 使用下列无尽对照，另有 `overload.gd` 以三个塔种的实际开火帧检查加速和到期恢复。204 的放盾、点火和开局实验见下文[双灯海堤](#204-双灯海堤)。205–207 的光带布阵与转向时机见[追光群岛](#追光群岛)。
 
 ```sh
 godot --headless --path godot -s "$PWD/tools/balance/tide_lab.gd" -- \
@@ -124,6 +124,44 @@ godot --headless --path godot --fixed-fps 60 --script "$PWD/tools/balance/breakw
 
 `breakwater_stress.gd` 固定种子 204191，交替从三个夜次和四个朝向开始。每次用初始资金测试单个夜晚，包含多盾长队、夜里补盾、三路分流三种布阵。180 个样例共 3,300 只来敌、2,016 次转向、657 只怪经过传送门、963 次倍速切换。允许战败。脚本检查能否结算、建造扣费、耐久变化、飞行单位、单个攻击者和过桥规则。
 
+## 追光群岛
+
+三座岛分别让玩家选择光带方向、调度两座浮台、在接桥时改变队伍和光带的方向。下列对照用正式关卡、塔价、敌人、伤害和路线规则，在 Godot 4.3 中以每秒 60 个物理帧运行。实验只在内存中推进战斗。
+
+```sh
+godot --headless --path godot --fixed-fps 60 -s res://tests/prism.gd
+for experiment in --routes --all --budget --timing
+do
+  godot --headless --path godot --fixed-fps 60 -s "$PWD/tools/balance/light_lab.gd" -- "$experiment"
+done
+```
+
+可追加 `--id=206` 单测一岛。用 `--all --csv=/tmp/first-light.csv` 导出首夜明细，文件名需尚未使用。完整购买队列见 [light_lab.gd](./light_lab.gd) 的 `PLANS`。负数建棱光塔，正数建造或升级箭塔，数字绝对值是台座编号，0 种田。白天按队列花钱，买不起就等下个白天。整局对照用种子 1234，首个破晓默认选余晖琥珀，以后优先穿云破甲，未出现时取第一项。
+
+### 首夜能否守住
+
+`--all` 覆盖 3,680 局首夜。下表取默认 Q0、不转向、不在夜间补塔的子集。每格依次给出**守住阵型数 / 枚举阵型总数**，括号内为星核无损的阵型数。位置组合等权，数据不代表玩家胜率。
+
+| 岛屿 | 三座一级箭塔，135 金 | 一座棱光塔与两座一级箭塔，155 金 |
+| --- | ---: | ---: |
+| 205 雾灯浅湾 | 46 / 56（0） | 103 / 168（43） |
+| 206 逐光船坞 | 0 / 120（0） | 46 / 360（27） |
+| 207 虹顶天阶 | 60 / 120（0） | 155 / 360（42） |
+
+`--budget` 另枚举 Q0 下买塔后余款不足 45 金的 3,384 种开局，含二、三级箭塔，未投资灵田。这个集合与上表有重合。以 206 的 195 金为例，四箭塔有 31 / 210 种守住且全部漏怪，两棱光一箭塔有 56 / 360 种守住，其中 31 种无损。三棱光的 120 种摆法全败。要同时看光带能扫多远，以及箭塔能否在开壳后接上。
+
+### 何时转向
+
+`--routes` 跑 13 条整局路线，共 43 夜。以下各组首夜均为 Q0，动作从第二夜起执行。
+
+| 岛屿 | 同一购买队列下的对照 | 无损结果 |
+| --- | --- | --- |
+| 205 | 1 号棱光与 3、4 号箭塔开局。选余晖琥珀后，每夜停在 Q0 会在第二夜失守。每夜从 Q0 在第 11 秒转 Q1 可三星。改选琉璃广角镜，保持 Q0 同样能三星。 | 第 11 秒转向时击败 59 只，折射 16 次，剩余耐久 80 |
+| 206 | 9 号棱光与 4、5 号箭塔开局。次日把 9 号调往南门，第三天把 10 号调往北门，维持 Q0。完全不调度会败于第二夜，只调 9 号会败于第三夜。 | 击败 90 只，剩余耐久 95 |
+| 207 | 8、9 号棱光与 10 号箭塔开局。每夜从 Q3 在第 14 秒转到 Q2 接西桥。提前到第 10 秒会在第三夜失守，始终留在 Q0 则败于第四夜。 | 击败 127 只，折射 47 次，剩余耐久 105 |
+
+`--timing` 跑 90 局、315 个实际战斗夜。205 和 207 对三种镜片逐秒测第 7–20 秒，206 对比每种镜片下调一座或两座浮台。选余晖琥珀时，205 第 11–17 秒和 207 第 14–17 秒的整秒采样点均能三星。实验把相机吸附时长设为零，记录的是转向生效时刻。秒数从入夜起按模拟时间计，暂停不计时，2 倍速时等待减半。实玩时镜头还需要约 0.22 秒转到位，优先看「转向可折射」计数和怪群位置。
+
 ## 回归命令
 
 从仓库根目录运行。GPU 用例需图形窗口。逻辑用例和 Web 归档可直接在命令行运行。所有试玩和渲染测试均应使用独立进度。
@@ -131,7 +169,7 @@ godot --headless --path godot --fixed-fps 60 --script "$PWD/tools/balance/breakw
 ```sh
 set -e
 godot --headless --path godot --import
-for t in phase1 phase2 modes music pig arsenal locomotion model_preview almanac boon_effects voyage forecast stairs held_actions archipelago challenges breakwater breakwater_balance overload farm_balance rotation_stress
+for t in phase1 phase2 modes music pig arsenal locomotion model_preview almanac boon_effects voyage forecast stairs held_actions archipelago challenges breakwater breakwater_balance prism overload farm_balance rotation_stress fullscreen android_navigation island_cache
 do
   godot --headless --path godot --fixed-fps 60 --script "res://tests/$t.gd"
 done
@@ -144,10 +182,10 @@ node godot/tests/web_regression.mjs
 
 `pig` 和 `pig_render` 检查四套小猪动作、镜头范围、落水点、音效触发、暂停和跨关轮换。`arsenal` 可在无头和图形窗口中运行，覆盖防御塔起射、弹道、灵田收成、断桥传送以及暂停恢复。`locomotion` 用相同的物理位移检查 11 种造型在 30、60、120 和 144 Hz 下的步态，另查停止、传送和复用模型时的姿势。`model_preview` 通过实际的图鉴按键、鼠标及多指输入，验证战场暂停、旋转、换装、升级演示和释放预览视口。图形窗口还会检查模型四面在动态演示中的可见范围。
 
-`stairs` 核对 136 级踏面与单位落脚高度、镜头边界、鼠标与触摸手势。它还逐帧检查俯看时按 Q/E 转向的构图，验证起手轻微偏移不会误判手势。`stairs_render` 在四个停留方向上放满箭塔，逐级比较隐藏与显示敌人时的画面。改过模型或镜头后，可用下列命令每隔 15° 检查一次，覆盖旋转途中的遮挡。
+`stairs` 核对 152 级踏面与单位落脚高度、镜头边界、鼠标与触摸手势。它还逐帧检查俯看时按 Q/E 转向的构图，验证起手轻微偏移不会误判手势。`stairs_render` 在四个停留方向上放满箭塔，逐级比较隐藏与显示敌人时的画面。改过模型或镜头后，可用下列命令每隔 15° 检查一次，覆盖旋转途中的遮挡。
 
 ```sh
 godot --path godot --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script res://tests/stairs_render.gd -- --sweep
-# 103–108 和 204 的 120 级踏面另跑夜战光照，练习场没有夜战。
+# 103–108、204 和 207 的 136 级踏面另跑夜战光照，练习场没有夜战。
 godot --path godot --resolution 1280x720 --audio-driver Dummy --fixed-fps 60 --script res://tests/stairs_render.gd -- --sweep --night
 ```

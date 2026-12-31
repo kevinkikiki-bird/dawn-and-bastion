@@ -8,6 +8,14 @@ const ATLAS = preload("res://ui/dawn/treasures.png")
 const SLOTS: Dictionary = {&"pierce": 0, &"vault": 1, &"harvest": 2, &"craft": 3, &"shield": 4}
 const LIGHTS: Array[Color] = [Color("#7be3ff"), Color("#ffce65"), Color("#ffbd77"), Color("#5cffcd"), Color("#c5a4ff")]
 const ART: Dictionary = {
+	&"spire": preload("res://ui/mines/prism_spire.svg"),
+	&"nautilus": preload("res://ui/mines/nautilus.svg"),
+	&"fog_bay": preload("res://ui/challenges/fog_bay.svg"),
+	&"light_dock": preload("res://ui/challenges/light_dock.svg"),
+	&"rainbow": preload("res://ui/challenges/rainbow.svg"),
+	&"wide_lens": preload("res://ui/relics/wide_lens.svg"),
+	&"afterglow": preload("res://ui/relics/afterglow.svg"),
+	&"flywheel": preload("res://ui/relics/flywheel.svg"),
 	&"breakwater": preload("res://ui/challenges/breakwater.svg"),
 	&"beacon": preload("res://ui/mines/beacon.svg"),
 	&"bulwark": preload("res://ui/mines/bulwark.svg"),
@@ -38,6 +46,8 @@ const ART: Dictionary = {
 	&"prism": preload("res://ui/relics/prism.svg"),
 }
 const GLOW: Dictionary = {
+	&"spire": Color("#8affef"), &"nautilus": Color("#c3c0ff"),
+	&"wide_lens": Color("#8decff"), &"afterglow": Color("#ffb763"), &"flywheel": Color("#a7ffe0"),
 	&"bulwark": Color("#80e4fe"), &"beacon": Color("#ffac67"),
 	&"arrow": Color("#82ecff"), &"farm": Color("#adf19b"), &"mortar": Color("#ff9670"), &"ice_tower": Color("#84e4ff"),
 	&"slime": Color("#d2acff"), &"goblin": Color("#ffd099"), &"golem": Color("#a1e5ff"),

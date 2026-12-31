@@ -102,11 +102,12 @@ func _browse(battle: Campaign) -> void:
 	book.navigate(KEY_V)
 	_mouse(held_tile, false)
 	_check(book.page == 1 and book.current == 0, "a held tile cannot select another category's entry")
-	_layout(0, 7)
+	_layout(0, 8)
 	book.navigate(KEY_4)
 	book.navigate(KEY_DOWN)
+	_check(book.current == 7, "both rows of the bestiary now have four creatures")
 	book.navigate(KEY_8)
-	_check(book.current == 6, "shorter row keeps a valid selection")
+	_check(book.items[book.current] == &"nautilus", "last creature shortcut")
 	_click("Category2")
 	_layout(0, 4)
 	_check(battle.boons.is_empty() and battle.gold == battle.stage.initial_gold, "read-only browsing")
@@ -118,7 +119,7 @@ func _browse(battle: Campaign) -> void:
 
 func _data() -> void:
 	_check(Book.ORDER.size() == 16 and Campaign.BOONS.size() == 16, "all blessings")
-	_check(Book.CREATURES.size() == 7 and Campaign.STATS.size() == 7, "all creatures")
+	_check(Book.CREATURES.size() == 8 and Campaign.STATS.size() == 8, "all creatures")
 	_check(Book.BUILDINGS.size() == 4 and Campaign.COSTS.size() == 4, "all buildings")
 	var ids: Dictionary = {}
 	for id: StringName in Book.ORDER + Book.CREATURES + Book.BUILDINGS:

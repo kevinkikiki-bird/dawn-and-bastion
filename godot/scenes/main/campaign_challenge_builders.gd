@@ -11,6 +11,7 @@ extends RefCounted
 ## Self-contained (zero preloads) and Godot 4.3 headless-safe (`_fin()` on every PrimitiveMesh).
 
 const SEA_LEVEL: float = -1.35
+const LightBuilders = preload("res://scenes/main/campaign_light_builders.gd")
 
 
 class ChallengeSpinner extends Node3D:
@@ -27,10 +28,12 @@ class ChallengeSpinner extends Node3D:
 # ==============================================================================
 
 static func has_expedition_theme(stage_id: int) -> bool:
-	return stage_id == 201 or stage_id == 203
+	return stage_id == 201 or stage_id == 203 or LightBuilders.has_expedition_theme(stage_id)
 
 
 static func get_expedition_theme(stage_id: int) -> Dictionary:
+	if LightBuilders.has_expedition_theme(stage_id):
+		return LightBuilders.get_expedition_theme(stage_id)
 	if stage_id == 201:
 		# 限金守城: fairy-tale verdigris-copper patina fortress + burnished brass & champagne stone
 		return {
@@ -89,6 +92,8 @@ static func get_expedition_theme(stage_id: int) -> Dictionary:
 
 
 static func compute_expedition_cut(stage_id: int) -> Dictionary:
+	if LightBuilders.has_expedition_theme(stage_id):
+		return LightBuilders.compute_expedition_cut(stage_id)
 	var cut: Dictionary = {}
 	if stage_id == 201:
 		# Fortified symmetric octagonal vault island (cleanly keeps all roads & pads on land)
@@ -115,6 +120,11 @@ static func build_expedition_stage_props(props_root: Node3D, stage_id: int, land
 		mat_gold: StandardMaterial3D, mat_gold_soft: StandardMaterial3D,
 		mat_lantern_glow: StandardMaterial3D, mat_shadow_disc: StandardMaterial3D,
 		add_night_light_cb: Callable) -> Array[Vector3]:
+	if LightBuilders.has_expedition_theme(stage_id):
+		return LightBuilders.build_expedition_stage_props(
+			props_root, stage_id, land_set, road_heights, pad_set, theme,
+			mat_timber, mat_timber_dark, mat_gold, mat_gold_soft,
+			mat_lantern_glow, mat_shadow_disc, add_night_light_cb)
 	var blockers: Array[Vector3] = []
 	var reserved: Dictionary = {}
 	for core_c: Vector2i in [
@@ -447,10 +457,12 @@ static func _build_stage203_vortex_atoll(props_root: Node3D, land_set: Dictionar
 # ==============================================================================
 
 static func has_mirage_palette(stage_id: int) -> bool:
-	return stage_id == 202 or stage_id == 204
+	return stage_id == 202 or stage_id == 204 or LightBuilders.has_mirage_palette(stage_id)
 
 
 static func get_mirage_palette(stage_id: int) -> Dictionary:
+	if LightBuilders.has_mirage_palette(stage_id):
+		return LightBuilders.get_mirage_palette(stage_id)
 	if stage_id == 204:
 		# 双灯海堤: luminous glazed sea-teal terracotta & pale bronze seawall + warm red harbor lanterns
 		return {
@@ -497,6 +509,8 @@ static func get_mirage_palette(stage_id: int) -> Dictionary:
 
 
 static func build_mirage_gate_structure(holder: Node3D, style: StringName, mats: Dictionary) -> bool:
+	if LightBuilders.build_mirage_gate_structure(holder, style, mats):
+		return true
 	if style == &"breakwater":
 		return _build_breakwater_gate(holder, mats)
 	if style != &"relay":
@@ -536,6 +550,9 @@ static func build_mirage_gate_structure(holder: Node3D, style: StringName, mats:
 
 
 static func build_mirage_core_accents(shrine: Node3D, style: StringName, mats: Dictionary) -> void:
+	if style == &"rainbow":
+		LightBuilders.build_mirage_core_accents(shrine, style, mats)
+		return
 	if style == &"breakwater":
 		_build_breakwater_core(shrine, mats)
 		return
@@ -554,6 +571,8 @@ static func build_mirage_core_accents(shrine: Node3D, style: StringName, mats: D
 
 static func build_mirage_sea_accents(cluster: Node3D, idx: int, style: StringName,
 		mats: Dictionary, night_light_cb: Callable) -> bool:
+	if LightBuilders.build_mirage_sea_accents(cluster, idx, style, mats, night_light_cb):
+		return true
 	if style == &"breakwater":
 		return _build_breakwater_sea_accent(cluster, idx, mats, night_light_cb)
 	if style != &"relay":

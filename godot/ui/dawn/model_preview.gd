@@ -7,12 +7,15 @@ const Flowers = preload("res://scenes/main/sunflower_bed.gd")
 const Rules = preload("res://scripts/defense/campaign_trial.gd")
 const Shield = preload("res://scenes/main/tide_bulwark.gd")
 const Lantern = preload("res://scenes/main/kindling_beacon.gd")
+const Spire = preload("res://scenes/main/prism_spire.gd")
+const Nautilus = preload("res://scenes/main/mist_nautilus.gd")
 const AREA := Vector2(352, 220)
 const NONE := -2
 const MOUSE := -1
 # Target height, depth and vertical camera span. Include the tallest pose,
 # extended wings, the gun's resting muzzle and the rising harvest grains.
 const FRAME := {
+	&"spire": Vector3(0.55, 0, 1.52), &"nautilus": Vector3(0.35, 0, 1.04),
 	&"slime": Vector3(0.35, 0, 0.99), &"goblin": Vector3(0.42, -0.08, 1.16),
 	&"golem": Vector3(0.49, 0, 1.37), &"crab": Vector3(0.25, 0, 0.88),
 	&"bat": Vector3(0.98, 0, 1.04), &"ray": Vector3(0.97, 0.08, 0.95),
@@ -103,7 +106,11 @@ func display(kind: StringName, tier: int, mine: bool, keep_angle := false) -> vo
 	_until_action = 0.74 if kind == &"bulwark" else 0.42
 	_demo_step = 0
 	_speed = 0.0
-	if Rules.STATS.has(kind):
+	if kind == &"spire":
+		_model = Spire.new()
+	elif kind == &"nautilus":
+		_model = Nautilus.new()
+	elif Rules.STATS.has(kind):
 		_speed = float(Rules.STATS[kind].speed)
 		_model = _art.make_enemy(kind, mine)
 	elif kind == &"bulwark":
@@ -147,6 +154,14 @@ func _process(delta: float) -> void:
 			_model.set_integrity([1.0, 0.6, 0.25, 0.0][_demo_step])
 			if _demo_step:
 				_model.pulse()
+		elif _model is Spire:
+			_demo_step = (_demo_step + 1) % 4
+			_model.set_axis(_demo_step < 2)
+			if _demo_step % 2 == 1:
+				_model.pulse()
+		elif _model is Nautilus:
+			_demo_step = 1 - _demo_step
+			_model.set_exposed(_demo_step == 1)
 		elif _model is Lantern:
 			_model.pulse()
 		elif _field:

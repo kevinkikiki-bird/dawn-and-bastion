@@ -10,6 +10,10 @@ config/description="Orthographic 3D Island Day-Night Defense & Monument Optical-
 run/main_scene="res://scenes/main/modes.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://assets/icons/icon.svg"
+boot_splash/bg_color=Color(0.03529412, 0.14901961, 0.21960784, 1)
+boot_splash/image="res://assets/icons/launch.png"
+boot_splash/fullsize=true
+boot_splash/use_filter=true
 
 [debug]
 

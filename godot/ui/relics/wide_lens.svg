@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="wlGold" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fff7bf"/>
+      <stop offset="40%" stop-color="#f5be3d"/>
+      <stop offset="82%" stop-color="#c97a16"/>
+      <stop offset="100%" stop-color="#7d3f0c"/>
+    </linearGradient>
+    <radialGradient id="wlGlass" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#e8fdff"/>
+      <stop offset="32%" stop-color="#70dcff"/>
+      <stop offset="72%" stop-color="#1e8de8"/>
+      <stop offset="100%" stop-color="#114694"/>
+    </radialGradient>
+    <linearGradient id="wlBeamIn" x1="0%" y1="30%" x2="100%" y2="60%">
+      <stop offset="0%" stop-color="#ffdd66" stop-opacity="0.25"/>
+      <stop offset="45%" stop-color="#ffe785" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="wlRayTop" x1="0%" y1="50%" x2="100%" y2="20%">
+      <stop offset="0%" stop-color="#fff9cc"/>
+      <stop offset="45%" stop-color="#ffd84d"/>
+      <stop offset="100%" stop-color="#ff9924" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="wlRayMid" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#ffe36e"/>
+      <stop offset="100%" stop-color="#ffb82e" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="wlRayBot" x1="0%" y1="40%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#fff4b8"/>
+      <stop offset="48%" stop-color="#ffc83b"/>
+      <stop offset="100%" stop-color="#f28418" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Incoming focused golden light beam entering the convex lens from the left -->
+  <polygon points="36,226 168,240 166,278 36,292" fill="url(#wlBeamIn)" stroke="#9e5a10" stroke-width="6.5" stroke-linejoin="round"/>
+  <line x1="56" y1="259" x2="164" y2="259" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Wide-angle split golden rays fanning dramatically out to the right -->
+  <g stroke="#783d0c" stroke-width="6.5" stroke-linejoin="round">
+    <polygon points="278,224 442,92 468,144 294,248" fill="url(#wlRayTop)"/>
+    <polygon points="292,240 474,224 474,292 292,276" fill="url(#wlRayMid)"/>
+    <polygon points="294,268 468,368 442,420 278,292" fill="url(#wlRayBot)"/>
+  </g>
+  <!-- Crisp luminous core lines down each refracted wide-angle ray -->
+  <g stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.88">
+    <line x1="298" y1="230" x2="438" y2="126"/>
+    <line x1="306" y1="258" x2="454" y2="258"/>
+    <line x1="298" y1="286" x2="438" y2="386"/>
+  </g>
+
+  <!-- Ornate burnished-gold maritime convex-lens gimbal frame -->
+  <ellipse cx="224" cy="258" rx="84" ry="156" fill="#0f3c7d" stroke="#4f270b" stroke-width="18"/>
+  <ellipse cx="224" cy="258" rx="84" ry="156" fill="none" stroke="url(#wlGold)" stroke-width="16"/>
+
+  <!-- Glossy azure-cerulean biconvex crystal lens -->
+  <ellipse cx="224" cy="258" rx="68" ry="138" fill="url(#wlGlass)" stroke="#133d78" stroke-width="7.5"/>
+  <!-- Inner convex refraction bands & crisp specular lens gleam -->
+  <path d="M188 154 C172 198, 170 250, 178 308 C196 292, 206 248, 208 192 Z" fill="#ffffff" opacity="0.56"/>
+  <ellipse cx="204" cy="186" rx="16" ry="38" transform="rotate(-10 204 186)" fill="#ffffff" opacity="0.72"/>
+  <path d="M244 166 C268 206, 270 282, 244 352" fill="none" stroke="#9ef2ff" stroke-width="8" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Sculpted golden top/bottom lens mounts & delicate observatory handle -->
+  <path d="M192 94 L256 94 L244 126 L204 126 Z" fill="url(#wlGold)" stroke="#4f270b" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="224" cy="82" r="20" fill="url(#wlGold)" stroke="#4f270b" stroke-width="7"/>
+  <path d="M196 392 L252 392 L240 448 C236 462, 212 462, 208 448 Z" fill="url(#wlGold)" stroke="#4f270b" stroke-width="7.5" stroke-linejoin="round"/>
+
+  <!-- Bright optical focal flash right where golden ray splits in the azure glass -->
+  <path d="M244 214 L255 246 L287 258 L255 270 L244 302 L233 270 L201 258 L233 246 Z"
+        fill="#ffffff" stroke="#ffbd30" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <!-- Sparkles -->
+  <polygon points="104,136 111,152 127,159 111,166 104,182 97,166 81,159 97,152"
+           fill="#fff2a6" stroke="#854512" stroke-width="3.5" stroke-linejoin="round"/>
+  <polygon points="366,102 372,115 385,121 372,127 366,140 360,127 347,121 360,115"
+           fill="#b0f4ff" stroke="#185499" stroke-width="3.5" stroke-linejoin="round"/>
+</svg>

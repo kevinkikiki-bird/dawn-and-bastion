@@ -25,7 +25,7 @@ func _run() -> void:
 		await process_frame
 		await process_frame
 		await _island(id, game.active)
-	var expected_steps := 120 if night else 136
+	var expected_steps := 136 if night else 152
 	_check(samples == expected_steps * (24 if sweep else 4), "every tread in all requested views")
 	game.queue_free()
 	await process_frame

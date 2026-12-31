@@ -5,7 +5,7 @@ const Book = preload("res://ui/dawn/relic_book.gd")
 const Hud = preload("res://scripts/defense/defense_hud.gd")
 const NAMES: Dictionary = {
 	&"slime": "史莱姆", &"goblin": "哥布林", &"golem": "巨像", &"bat": "飞蝠",
-	&"boss": "领主", &"crab": "盾蟹", &"ray": "飞鳐",
+	&"boss": "领主", &"crab": "盾蟹", &"ray": "飞鳐", &"nautilus": "雾壳螺",
 }
 const IVORY = Hud.CREAM
 const YELLOW = Hud.GOLD

@@ -8,10 +8,13 @@ const ORDER: Array[StringName] = [
 	&"pierce", &"vault", &"harvest", &"craft", &"shield", &"magma", &"frost", &"thunder",
 	&"falcon", &"anchor", &"compass", &"ember", &"hourglass", &"orchard", &"pearl", &"prism",
 ]
-const CREATURES: Array[StringName] = [&"slime", &"goblin", &"golem", &"bat", &"boss", &"crab", &"ray"]
+const CREATURES: Array[StringName] = [&"slime", &"goblin", &"golem", &"bat", &"boss", &"crab", &"ray", &"nautilus"]
 const BUILDINGS: Array[StringName] = [&"arrow", &"farm", &"mortar", &"ice_tower"]
 const DIKE_BUILDINGS: Array[StringName] = [&"bulwark", &"beacon", &"arrow"]
+const LIGHT_BUILDINGS: Array[StringName] = [&"spire", &"arrow", &"farm"]
 const FACTS: Dictionary = {
+	&"spire": ["棱光塔", "转动 90° 切换光带方向"],
+	&"nautilus": ["雾壳螺", "雾壳减伤 70%，被棱光照亮后失效"],
 	&"bulwark": ["潮盾礁", "拦住地面怪，飞蝠可以越过", "耐久归零后让路，天亮自动修复"],
 	&"beacon": ["引火灯塔", "点燃穿过灯火的箭", "放在箭塔和道路之间，火力不叠加"],
 	&"slime": ["暗影史莱姆", "常成群推进，适合用箭塔拦截"],
@@ -150,14 +153,22 @@ func present(battle: Campaign) -> void:
 		_info = battle.stage.title + "   ·   本模式禁用灵田和赐福"
 	elif battle.dike:
 		_info = battle.stage.title + "   ·   守堤建筑指南"
+	elif battle.light:
+		_info = battle.stage.title + "   ·   追光指南"
 	if battle.phase == Hud.Trial.Phase.DEFEND:
 		_info += "   ·   战斗已暂停"
 	_age = 0.0
 	show()
-	set_page(2 if battle.dike else 0)
+	set_page(2 if battle.dike or battle.light else 0)
+
+
+func _blessings() -> Array[StringName]:
+	return Campaign.Light.POOL if _battle and _battle.light else ORDER
 
 
 func _buildings() -> Array[StringName]:
+	if _battle and _battle.light:
+		return LIGHT_BUILDINGS
 	return DIKE_BUILDINGS if _battle and _battle.dike else BUILDINGS
 
 
@@ -165,8 +176,8 @@ func set_page(index: int) -> void:
 	if index < 0 or index >= _categories.size():
 		return
 	page = index
-	items = [ORDER, CREATURES, _buildings()][index]
-	current = maxi(0, ORDER.find(_owned.back())) if page == 0 and not _owned.is_empty() else 0
+	items = [_blessings(), CREATURES, _buildings()][index]
+	current = maxi(0, items.find(_owned.back())) if page == 0 and not _owned.is_empty() else 0
 	for tab: Button in _categories:
 		tab.queue_redraw()
 	_arrange()
@@ -184,7 +195,7 @@ func _tab(tab: Button, index: int) -> void:
 		pill.set_border_width_all(1 if not active else 2)
 		pill.set_corner_radius_all(20)
 		tab.draw_style_box(pill, Rect2(Vector2(2, 2), tab.size - Vector2(4, 4)))
-	var counts: Array[int] = [ORDER.size(), CREATURES.size(), _buildings().size()]
+	var counts: Array[int] = [_blessings().size(), CREATURES.size(), _buildings().size()]
 	_text(tab, 27, "%s · %d" % [["赐福", "怪物", "建筑"][index], counts[index]], 18, ink)
 
 
@@ -218,7 +229,7 @@ func _arrange_preview() -> void:
 	_inspect.position = center - _inspect.size * 0.5
 	_inspect.visible = page != 0 and not _motion
 	_play.visible = page != 0
-	var can_change_tier := page == 2 and items[current] not in Campaign.Dike.SUPPORT
+	var can_change_tier := page == 2 and items[current] in BUILDINGS
 	_variant.visible = _motion and (can_change_tier or (page == 1 and items[current] in ModelView.MINE_FRAME))
 	var row := Vector2(center.x, _close.position.y + 28)
 	_play.position = row - _play.size * 0.5 - Vector2(90 if _variant.visible else 0, 0)
@@ -391,8 +402,8 @@ func _draw_turn(button: Button, direction: int) -> void:
 
 
 func _entry(id: StringName) -> Array:
-	if Campaign.BOONS.has(id):
-		return Campaign.BOONS[id]
+	if Campaign.BOONS.has(id) or Campaign.Light.BOONS.has(id):
+		return Campaign.blessing(id)
 	var facts: Array = FACTS[id]
 	if Campaign.STATS.has(id):
 		var stats: Dictionary = Campaign.STATS[id]
@@ -401,6 +412,11 @@ func _entry(id: StringName) -> Array:
 		if stats.has("resist"):
 			tip = "减速抗性 %d%%  ·  %s" % [roundi(stats.resist * 100.0), tip]
 		return [facts[0], numbers, tip]
+	if id == &"spire":
+		var amber := &"afterglow" in _owned
+		return [facts[0], "%d 金   ·   %s" % [Campaign.Light.PRICE, facts[1]],
+				"照亮 %.1f 秒，箭塔对亮目标伤害 +%d%%" % [
+						Campaign.Light.duration(amber), Campaign.Light.arrow_bonus(amber)]]
 	if id in Campaign.Dike.SUPPORT:
 		var cost := Campaign.Dike.WALL_PRICE if id == &"bulwark" else Campaign.Dike.LAMP_PRICE
 		return [facts[0], "%d 金   ·   %s" % [cost, facts[1]], facts[2]]
@@ -411,7 +427,7 @@ func _entry(id: StringName) -> Array:
 
 func _status(id: StringName) -> String:
 	var stage: Campaign.Stage = _battle.stage
-	if Campaign.BOONS.has(id):
+	if Campaign.BOONS.has(id) or Campaign.Light.BOONS.has(id):
 		if id in _owned:
 			return "本局已生效"
 		if _battle.dike or stage.number == Campaign.Stage.BUDGET:
@@ -422,6 +438,8 @@ func _status(id: StringName) -> String:
 		return "第 %d 关解锁 · 仅供预览" % tier if stage.armory < tier else "本关不可抽取"
 	if Campaign.STATS.has(id):
 		return "本岛出没" if stage.has_enemy(id) else "其他海岛出没"
+	if id == &"spire":
+		return "趁亮换向再照   ·   每只追加一次 %d 伤害" % Campaign.Light.REFRACTION
 	if id == &"bulwark":
 		return "放在直路上   ·   耐久 %d" % Campaign.Dike.DURABILITY
 	if id == &"beacon":

@@ -36,6 +36,7 @@ class Gun extends RefCounted:
 	var chill: float = 1.0
 	var duration: float = 0.0
 	var anti_air: bool = false
+	var half_width: float = 0.0
 	var burn: bool = false
 
 
@@ -50,6 +51,11 @@ class Enemy extends RefCounted:
 	var core_damage: int = CORE_DAMAGE
 	var armor: int = 0
 	var pending: int = 0
+	var exposure: float = 0.0
+	var exposure_span: float = 0.0
+	var unveiled: bool = false
+	var light_axis := Vector3.ZERO
+	var refracted := false
 	var flying: bool = false
 	var chilled: float = 0.0
 	var resistance: float = 0.0
@@ -151,8 +157,9 @@ func gun_at(_site: int) -> Gun:
 	return _basic
 
 
-func in_range(site: int, feet: Vector3) -> bool:
-	var gun: Gun = gun_at(site)
+func in_range(site: int, feet: Vector3, gun: Gun = null) -> bool:
+	if not gun:
+		gun = gun_at(site)
 	return gun != null and Layout.floor_point(positions[site]).distance_squared_to(
 			Layout.floor_point(feet)) <= gun.radius * gun.radius
 
@@ -274,9 +281,9 @@ func _choose_target(site: int, exclude: Array[Enemy] = []) -> Enemy:
 	for enemy: Enemy in enemies:
 		# Shots fired before a fall keep their target. New shots require
 		# visible feet at the entry or exit, in sync with the health bar.
-		if enemy in exclude or (enemy.flying and gun.splash > 0.0) or enemy.health <= enemy.pending or enemy.actor.inside_portal():
+		if enemy in exclude or (enemy.flying and gun.splash > 0.0) or (gun.half_width == 0.0 and enemy.health <= enemy.pending) or enemy.actor.inside_portal():
 			continue
-		if not in_range(site, enemy.actor.global_position):
+		if not in_range(site, enemy.actor.global_position, gun):
 			continue
 		var remaining: float = nav.remaining_cost(enemy.id)
 		if gun.duration > 0 and enemy.chilled > 0.2:
@@ -335,7 +342,11 @@ func _step_arrows(delta: float) -> void:
 		enemy.pending -= arrow.damage
 		if arrow.scorch > 0:
 			enemy.ignite(arrow.scorch)
-		_hit(enemy, arrow.damage)
+		_land_arrow(enemy, arrow.damage)
+
+
+func _land_arrow(enemy: Enemy, damage: int) -> void:
+	_hit(enemy, damage)
 
 
 func _step_shells(delta: float) -> void:

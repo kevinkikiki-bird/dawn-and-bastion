@@ -22,7 +22,7 @@ func _run() -> void:
 				_check(game._islands.size() <= 2, "bound idle islands %d" % id)
 		print("Trim %s: %d boards, %d nodes, %d MiB static" % [trim, game._islands.size(),
 				get_node_count() - baseline, OS.get_static_memory_usage() / 1048576.0])
-		_check(game._islands.size() == (2 if trim else 23), "all destinations visited")
+		_check(game._islands.size() == (2 if trim else 26), "all destinations visited")
 		if trim:
 			await _resume_islands()
 		game.queue_free()

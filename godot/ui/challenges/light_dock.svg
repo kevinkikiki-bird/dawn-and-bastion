@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="ldSun" cx="50%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#fffce0"/>
+      <stop offset="48%" stop-color="#ffdc6b"/>
+      <stop offset="100%" stop-color="#f59827"/>
+    </radialGradient>
+    <linearGradient id="ldOrangeSail" x1="15%" y1="5%" x2="88%" y2="95%">
+      <stop offset="0%" stop-color="#ff9954"/>
+      <stop offset="45%" stop-color="#ff622e"/>
+      <stop offset="100%" stop-color="#c93616"/>
+    </linearGradient>
+    <linearGradient id="ldCreamSail" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffef5"/>
+      <stop offset="55%" stop-color="#f7e7c8"/>
+      <stop offset="100%" stop-color="#d6ba90"/>
+    </linearGradient>
+    <linearGradient id="ldHullBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4ba0e3"/>
+      <stop offset="52%" stop-color="#205f9e"/>
+      <stop offset="100%" stop-color="#113363"/>
+    </linearGradient>
+    <linearGradient id="ldWood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b5743c"/>
+      <stop offset="50%" stop-color="#7c4722"/>
+      <stop offset="100%" stop-color="#522c14"/>
+    </linearGradient>
+    <linearGradient id="ldWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4faff"/>
+      <stop offset="46%" stop-color="#3bc5db"/>
+      <stop offset="100%" stop-color="#146394"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Warm coastal sun halo behind the sailboat mast -->
+  <circle cx="336" cy="146" r="68" fill="url(#ldSun)" stroke="#9e5214" stroke-width="7.5"/>
+  <circle cx="322" cy="130" r="22" fill="#ffffff" opacity="0.58"/>
+
+  <!-- Slender timber mast & maritime yardarm -->
+  <rect x="236" y="70" width="22" height="266" rx="10" fill="url(#ldWood)" stroke="#42210d" stroke-width="7.5"/>
+  <rect x="180" y="128" width="134" height="16" rx="8" fill="#f7fbff" stroke="#1c4775" stroke-width="6.5"/>
+  <!-- Fluttering warm-orange masthead pennant -->
+  <path d="M254 74 C290 66, 326 84, 358 76 C334 98, 298 106, 254 102 Z"
+        fill="url(#ldOrangeSail)" stroke="#6e210e" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="247" cy="68" r="15" fill="#ffd85e" stroke="#6b370d" stroke-width="6"/>
+
+  <!-- Billowing warm tangerine-coral mainsail (right) -->
+  <path d="M258 106 C348 150, 404 226, 412 318 C356 306, 304 304, 258 314 Z"
+        fill="url(#ldOrangeSail)" stroke="#691f0e" stroke-width="9.5" stroke-linejoin="round"/>
+  <!-- Crisp nautical cream stripe across the billowing tangerine sail -->
+  <path d="M262 214 C318 214, 366 226, 396 244 L404 274 C366 258, 316 248, 262 250 Z"
+        fill="#fff6df" opacity="0.92"/>
+  <path d="M276 144 C318 172, 352 204, 370 236"
+        fill="none" stroke="#ffd2a6" stroke-width="6.5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Sleek cream-ivory jib foresail (left) -->
+  <path d="M234 128 C178 184, 134 244, 108 314 C156 304, 198 304, 234 314 Z"
+        fill="url(#ldCreamSail)" stroke="#5c3d22" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M214 166 C182 204, 156 244, 138 286"
+        fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.80"/>
+
+  <!-- Crisp blue-and-white wooden boatyard hull with warm gold portholes -->
+  <path d="M84 328 L428 328 C416 376, 372 412, 314 420 L198 420 C140 412, 96 376, 84 328 Z"
+        fill="url(#ldHullBlue)" stroke="#10294d" stroke-width="9.5" stroke-linejoin="round"/>
+  <!-- White nautical sheer-band along upper hull -->
+  <path d="M98 336 L414 336 L404 362 L108 362 Z"
+        fill="#f7fbff" stroke="#18477a" stroke-width="5.5" stroke-linejoin="round"/>
+  <!-- Three gleaming brass portholes -->
+  <circle cx="192" cy="382" r="14" fill="#ffe175" stroke="#5c300c" stroke-width="5.5"/>
+  <circle cx="256" cy="384" r="14" fill="#ffe175" stroke="#5c300c" stroke-width="5.5"/>
+  <circle cx="320" cy="382" r="14" fill="#ffe175" stroke="#5c300c" stroke-width="5.5"/>
+
+  <!-- Sparkling turquoise harbor waves lapping the bow -->
+  <path d="M56 398 C94 364, 146 372, 178 400 C212 378, 240 378, 256 398 C272 378, 300 378, 334 400 C366 372, 418 364, 456 398 C440 448, 374 472, 256 474 C138 472, 72 448, 56 398 Z"
+        fill="url(#ldWave)" stroke="#10446b" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M104 414 C140 400, 174 418, 208 420 M304 420 C338 418, 372 400, 408 414"
+        fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.90"/>
+
+  <!-- Star sparkles -->
+  <polygon points="124,106 131,122 147,129 131,136 124,152 117,136 101,129 117,122"
+           fill="#ffe985" stroke="#7a3e12" stroke-width="4" stroke-linejoin="round"/>
+</svg>

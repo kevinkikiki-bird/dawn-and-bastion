@@ -287,9 +287,11 @@ func _source_hash(id: int) -> String:
 				inputs += ["scenes/main/campaign_mirage_builders.gd", "scenes/main/campaign_mirage_stairs.gd"]
 		if id in Stage.CHALLENGE:
 			inputs.append("scenes/main/campaign_challenge_builders.gd")
+			if id in Stage.LIGHT_ISLES:
+				inputs.append("scenes/main/campaign_light_builders.gd")
 		elif id in [5, 6, 7, 8, 107, 108, 109, 110]:
 			inputs.append("scenes/main/campaign_expansion_themes.gd")
-		if id in Stage.MECHANICAL or id == Stage.RELAY:
+		if id in Stage.MECHANICAL or id in [Stage.RELAY, Stage.LIGHT_DOCK]:
 			inputs.append("scripts/defense/island_mechanisms.gd")
 	var text := str(id, VIEWS[id], WIDTH, RENDER, MARGIN, ORTHO_SIZE, MSAA, MATTE_SHADER, layout)
 	for source: String in inputs:

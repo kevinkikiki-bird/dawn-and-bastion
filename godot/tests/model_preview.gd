@@ -61,7 +61,7 @@ func _run() -> void:
 	_check(battle._elapsed == started and battle.spawned == count and battle.gold == coins, "paused simulation")
 	_check(battle.phase == Trial.Phase.DEFEND and not battle.speedup and battle.structures.is_empty(),
 			"no construction or speed change under the model")
-	_check(normal.hud.quadrant == 0 and _models == 22, "complete catalogue without turning the island")
+	_check(normal.hud.quadrant == 0 and _models == 23, "complete catalogue without turning the island")
 	_button("Book/Motion")
 	await process_frame
 	_check(_book._model == null and not is_instance_valid(view), "art mode releases its render target")
@@ -151,7 +151,15 @@ func _inspect(view: Viewer, label: String) -> void:
 	await process_frame
 	_check(view == _book._model and view._model.is_visible_in_tree() and view._track.get_child_count() == 2,
 			"one camera and one current model for " + label)
-	if _book.page == 1:
+	if label == "nautilus":
+		var shell := view._model as Viewer.Nautilus
+		var phase := shell._phase
+		var unveiled := shell._exposed
+		view._until_action = 0.0
+		await process_frame
+		_check(shell._phase > phase and shell._exposed != unveiled and view._weapon == null,
+				"the shell crawls in place and opens to show its core")
+	elif _book.page == 1:
 		_check(view._track.position.z < z and view._weapon == null, "walk cycle for " + label)
 	else:
 		view._until_action = 0.0

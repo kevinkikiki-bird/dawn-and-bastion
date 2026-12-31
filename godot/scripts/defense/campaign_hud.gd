@@ -21,6 +21,8 @@ const Book = preload("res://ui/dawn/relic_book.gd")
 const BOOK_ICON = preload("res://ui/relics/book.svg")
 const TRAY_WIDTH: float = 748.0
 var _blocked := false
+var light_sections: Array[Dictionary] = []
+var _turn_targets := 0
 var dike_links := Vector2i.ZERO
 var brief := Brief.new()
 var voyage: Voyage = Voyage.new()
@@ -70,6 +72,8 @@ func _ready() -> void:
 	_glide.tooltip_text = "移动选中的浮台  G"
 	_glide.draw.connect(_draw_mech_decor.bind(_glide, "G", Color("#b86b18")))
 	_second.mouse_entered.connect(_mortar_range.bind(true))
+	_place.mouse_entered.connect(_mortar_range.bind(false))
+	_place.mouse_exited.connect(_mortar_range.bind(false))
 	_second.mouse_exited.connect(_mortar_range.bind(false))
 	_fields = _button("Fields", "", Color("#e4f3ae"), INK)
 	_fields.pressed.connect(toggle_fields.emit)
@@ -143,6 +147,11 @@ func _draw_guide() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
+	if battle and battle.light and not in_overlay():
+		var targets := battle.turn_targets()
+		if targets != _turn_targets:
+			_turn_targets = targets
+			queue_redraw()
 	# A placement can become blocked (or free again) between two shots.
 	if battle and battle.dike and battle.phase == Trial.Phase.DEFEND and _place.visible \
 			and battle.is_wall_site(selected) and not battle.structure(selected):
@@ -229,6 +238,9 @@ func _draw_field_button() -> void:
 
 
 func _mortar_range(over: bool) -> void:
+	if battle.light:
+		battle.preview_kind = &"arrow" if _place.visible and _place.is_hovered() and not OS.has_feature("mobile") else &"spire"
+		return
 	battle.preview_kind = &"arrow"
 	if _ice.visible and _ice.is_hovered():
 		battle.preview_kind = &"frost"
@@ -303,7 +315,7 @@ func refresh() -> void:
 		_fields.tooltip_text = "查看可放盾的直路  F"
 	_fields.queue_redraw()
 	_place.visible = can_edit
-	_second.visible = can_edit and (building != null or field or battle.has_mortar() or battle.dike != null)
+	_second.visible = can_edit and (building != null or field or battle.has_mortar() or battle.dike != null or battle.light != null)
 	_mortar_range(_second.is_hovered())
 	if can_edit:
 		var kind: StringName = building.kind if building != null else (&"farm" if field else &"arrow")
@@ -329,6 +341,14 @@ func refresh() -> void:
 					_place.tooltip_text = "已部署，无需升级"
 				_second.disabled = preview or (road and playing)
 				_second.tooltip_text = "白昼可全额收回" if road or not playing else "按投入的 75% 出售"
+		if battle.light:
+			if building == null and not field:
+				_second.tooltip_text = "建棱光塔  T"
+				_second.disabled = preview or battle.gold < Campaign.Light.PRICE
+			elif building:
+				_second.tooltip_text = "白昼出售全额返还" if not playing else "按投入的 75% 出售"
+				if building.kind == &"spire":
+					_place.tooltip_text = "转动视角即可换向"
 		if battle.overload_left > 0 and battle.overload_site == selected:
 			_second.disabled = true
 			_second.tooltip_text = "过载结束后可出售"
@@ -367,12 +387,31 @@ func _draw() -> void:
 			_text(Vector2(35, 182), "过载已用", 16, MUTED)
 		elif battle.overload_site < 0 and battle.built.any(battle.is_max_tower):
 			_text(Vector2(35, 182), "点满级塔过载" if OS.has_feature("mobile") else "选满级塔过载  ·  X", 16, MINT)
+	if battle.light and playing:
+		_text(Vector2(35, 129), "破壳   %d 只" % battle.light.opened, 17, GOLD)
+		_text(Vector2(35, 157), "单束最多   %d 只" % battle.light.best, 17, MINT)
+		_text(Vector2(35, 185), "折射   %d 次" % battle.light.crosses, 17, CREAM)
+		if _turn_targets > 0 and not preview:
+			_draw_prism_turn()
 	if battle.dike and playing:
 		_text(Vector2(35, 129), "点燃  %d 支" % battle.dike.fires, 17, GOLD)
 		_text(Vector2(35, 157), "挡住  %d 击" % battle.dike.blows, 17, MINT)
 	if _notice_left > 0:
 		_toast(_notice)
 	_draw_tray()
+
+
+# The cue sits directly over the two actions that can trigger it. It
+# remains part of the HUD painting and never intercepts a swipe or tap.
+func _draw_prism_turn() -> void:
+	var ink := GOLD if _turn_targets >= 2 else MINT
+	var center := Vector2(139, size.y - 57)
+	var y := size.y - 101.0
+	var text := "转向可折射  ·  %d 只" % _turn_targets
+	_text(Vector2(24, y), text, 18, ink, 230, HORIZONTAL_ALIGNMENT_CENTER)
+	for angle: float in [0.0, PI]:
+		draw_arc(center, 31.0, angle - 0.83, angle + 0.83, 22, Color(ink, 0.85), 2.1, true)
+		_star(self, center + Vector2.from_angle(angle) * 38, 4.5, ink)
 
 
 func bridge_label() -> String:
@@ -385,6 +424,11 @@ func _draw_tray() -> void:
 	var title: String
 	var hint: String
 	var mine: bool = battle.has_mortar()
+	if battle.light and battle.phase != Trial.Phase.REPORT and not planting:
+		var structure := battle.structure(selected)
+		if selected < 0 or (not battle.is_field(selected) and (not structure or structure.kind == &"spire")):
+			_light_tray()
+			return
 	if battle.dike and battle.phase != Trial.Phase.REPORT and not inspecting:
 		_dike_tray()
 		return
@@ -396,6 +440,8 @@ func _draw_tray() -> void:
 				hint = "解锁萤灯苇湾，进入第二片海域"
 			elif battle.stage.number < 4:
 				hint = ["解锁双岔矿湾与熔岩重炮", "解锁云崖飞渡与霜星魔塔", "解锁终焉星渊与星陨雷击"][battle.stage.number - 1]
+		elif battle.light:
+			hint = _light_retry_tip()
 		elif battle.dike:
 			hint = "把灯塔放在箭塔和路面之间，试试转向中湾石阶"
 		elif battle.relay_missed:
@@ -489,6 +535,116 @@ func _draw_tray() -> void:
 	if inspecting:
 		title = "俯看石阶"
 		hint = "松手回到原视角，路线保持不变"
+	_tray(title, hint, TRAY_WIDTH if _place.visible else 648)
+
+
+func _light_retry_tip() -> String:
+	if battle.stage.number == Campaign.Stage.LIGHT_DOCK:
+		if battle.night == 1:
+			return "首夜只走北门，试试在 9 号放棱光塔，4、5 号放箭塔"
+		if battle.night == 2:
+			return "第二夜改走南门，开战前先把 9 号浮台移到南路"
+		return "两门同时来袭，让两座浮台各照一条路，再补箭塔防空"
+	if battle.light.opened == 0:
+		return "没照破雾壳。点台座看金色光带，沿来袭方向布塔"
+	if battle.stage.number == Campaign.Stage.RAINBOW:
+		return "先让前队走长阶，再转向接桥。前队会留在原路上"
+	if &"wide_lens" in battle.boons:
+		return "用广角镜守弯道，试试 1、2 号棱光塔配 4 号箭塔"
+	if battle.night > 1 and battle.light.crosses == 0:
+		return "本夜没有折射。让前队过弯，罗盘亮起时转向再照"
+	return "白昼卖塔全额返还。试试把箭塔移到光带附近"
+
+
+func _bay_tip(playing: bool) -> String:
+	if not playing and battle.structure(1) == null and battle.gold >= Campaign.Light.PRICE:
+		return "试试在 2 号补棱光塔，照亮弯道" if quadrant % 2 == 0 else "在 2 号补棱光塔，转动 90° 也能照到弯道"
+	if &"wide_lens" in battle.boons:
+		return "广角镜能照到相邻一排，也可以守住同一方向"
+	if playing and battle.light.crosses > 0:
+		return "折射成功   ·   每只敌人只能触发一次"
+	if &"afterglow" in battle.boons:
+		return "余晖保留 4.6 秒   ·   等前队过弯，罗盘亮起时再转"
+	if &"flywheel" in battle.boons:
+		return "飞轮加快照射   ·   等怪群聚到弯道再转向"
+	return "等前队过弯，看到罗盘提示时转向可触发折射"
+
+
+func _light_tray() -> void:
+	var title := ""
+	var hint := ""
+	if inspecting:
+		title = "俯看道路"
+		hint = "松手回到原视角，光带与路线保持不变"
+	elif selected >= 0:
+		var placed := battle.structure(selected) != null
+		var amber := &"afterglow" in battle.boons
+		if not placed and battle.preview_kind == &"arrow":
+			title = "%d 号台座  ·  疾风箭塔" % (selected + 1)
+			hint = "照亮后箭伤 +%d%%，在光带附近布防" % Campaign.Light.arrow_bonus(amber)
+		else:
+			var gun := battle.gun_at(selected)
+			var center := battle.positions[selected]
+			var length := Campaign.Light.covered_length(gun, battle.light_axis(), center, light_sections)
+			var dock := battle.stage.number == Campaign.Stage.LIGHT_DOCK
+			title = ("棱光塔  ·  今夜覆盖 %.1f 格" if dock else "棱光塔  ·  覆盖 %.1f 格路面") % length
+			# Only the fixed roads can compare the next view without
+			# implicitly promising a route that disappears on a bridge turn.
+			if battle.stage.gaps.is_empty():
+				var other := Campaign.Light.covered_length(gun, Campaign.Light.axis(quadrant + 1), center, light_sections)
+				hint = "转动 90° 后覆盖 %.1f 格" % other
+				var platform := dock and selected >= battle.stage.pads.size()
+				if length < 0.1 and platform and battle.night <= 2 and (center.z < 0.0) != (battle.night == 1):
+					hint = "今夜只守%s，点青色箭头把塔移过去" % battle.stage.gate_name(battle.night - 1)
+				elif length < 0.1 and other < 0.1:
+					hint = "两个方向都照不到今夜路线，建议换位"
+				elif platform:
+					var side := "北路" if center.z < 0.0 else "南路"
+					hint = "%s浮台   ·   %s" % [side, hint]
+			elif length < 0.1:
+				hint = "光带未照到路面，试试转桥或换位"
+			elif battle.high_ground(selected):
+				hint = "高台加成   ·   射程 +20%  伤害 +15%"
+			else:
+				hint = "照亮 %.1f 秒，箭伤 +%d%%" % [Campaign.Light.duration(amber), Campaign.Light.arrow_bonus(amber)]
+	elif battle.phase == Trial.Phase.DEFEND:
+		title = "第 %d 夜   ·   来袭 %d/%d   ·   漏过 %d" % [
+				battle.night, battle.spawned, battle.total, battle.leaks]
+		hint = "趁金光未灭转向再照，每只可折射一次，伤害 +%d" % Campaign.Light.REFRACTION
+		if battle.stage.number == Campaign.Stage.FOG_BAY and battle.night > 1:
+			hint = _bay_tip(true)
+		elif battle.stage.number == Campaign.Stage.RAINBOW:
+			hint = "转桥换光，趁亮再照可折射。前队走原路"
+		elif battle.stage.number == Campaign.Stage.LIGHT_DOCK:
+			hint = "点青色箭头调动浮台，转动视角换光向"
+			if battle.night < 3:
+				hint = "今夜只守%s   ·   点青色箭头调动浮台" % battle.stage.gate_name(battle.night - 1)
+	else:
+		title = "棱光破雾   ·   箭塔追击"
+		hint = "先在 1 号建棱光塔，转动 90° 可换向" if quadrant % 2 == 0 else "试试 2 号棱光塔，转动 90° 可换向"
+		if battle.stage.number == Campaign.Stage.LIGHT_DOCK:
+			hint = "先在 9 号建棱光塔，浮台能调往另一条路" if quadrant % 2 == 0 else "转动 90°，让浮台的光带沿长路照射"
+		elif battle.stage.number == Campaign.Stage.RAINBOW:
+			hint = ["9 号高台可照到长阶，转动同时换光和接桥", "7 号高台沿东桥照射，转向同时改路", "在 2 号建棱光塔，照亮前往西桥的敌人", "3 号对准入口，转动 90° 可照向另一排"][quadrant]
+		if not battle.built.is_empty():
+			var count := 0
+			for site in battle.built:
+				if battle.structure(site).kind == &"spire":
+					count += 1
+			title = "棱光塔 %d 座   ·   箭塔 %d 座" % [count, battle.built.size() - count]
+			if count:
+				hint = "雾壳减伤 70%，照亮后再用箭塔追击"
+				if battle.night > 1:
+					hint = "白昼出售全额返还，按来敌方向调整光带"
+		if battle.stage.number == Campaign.Stage.FOG_BAY and battle.night > 1:
+			hint = _bay_tip(false)
+		if battle.stage.number == Campaign.Stage.LIGHT_DOCK:
+			if battle.night == 1:
+				hint = "今夜只守北门   ·   9 号浮台建棱光塔，4 或 5 号建箭塔" if quadrant % 2 == 0 else "今夜只守北门   ·   转动 90° 让光带沿北路照射"
+			elif battle.night == 2:
+				hint = "今夜只守南门   ·   点青色箭头调 9 号浮台去南路" if not battle.to_high[0] else "9 号已调往南路   ·   白天卖塔全额返还"
+			elif battle.night >= 3:
+				hint = "南北门同时来袭，建议两座浮台各守一路"
 	_tray(title, hint, TRAY_WIDTH if _place.visible else 648)
 
 
@@ -601,7 +757,9 @@ func _offer_art(button: Button, primary: bool) -> void:
 		kind = &"frost"
 	if battle.dike and building == null:
 		kind = &"bulwark" if battle.is_wall_site(selected) else (&"arrow" if primary else &"beacon")
-	var caption: String = {&"bulwark": "放潮盾礁", &"beacon": "引火灯塔", &"frost": "霜星魔塔", &"arrow": "疾风箭塔", &"mortar": "熔岩重炮", &"farm": "确认种植"}[kind]
+	if battle.light and not primary and not field and not building:
+		kind = &"spire"
+	var caption: String = {&"spire": "棱光塔", &"bulwark": "放潮盾礁", &"beacon": "引火灯塔", &"frost": "霜星魔塔", &"arrow": "疾风箭塔", &"mortar": "熔岩重炮", &"farm": "确认种植"}[kind]
 	var cost: int = battle.price(selected, kind)
 	var amount: String = str(cost)
 	if building != null:
@@ -610,7 +768,7 @@ func _offer_art(button: Button, primary: bool) -> void:
 		if primary and cost < 0:
 			caption = "已满级"
 			amount = ""
-		if kind in Dike.SUPPORT:
+		if kind in Dike.SUPPORT or kind == &"spire":
 			if primary:
 				caption = "已部署"
 				if kind == &"bulwark" and battle.dike.walls[selected].hp <= 0:
@@ -640,7 +798,7 @@ func _offer_art(button: Button, primary: bool) -> void:
 	# Subtle shortcut badge tucked cleanly in upper-right corner of build pill
 	if button == _ice:
 		_key_badge(button, Vector2(button.size.x - 15, 12), "I", true)
-	elif kind == &"beacon" and building == null:
+	elif kind in [&"beacon", &"spire"] and building == null:
 		_key_badge(button, Vector2(button.size.x - 15, 12), "T", true)
 	elif not primary and building == null and not field and not battle.dike:
 		_key_badge(button, Vector2(button.size.x - 15, 12), "M", true)

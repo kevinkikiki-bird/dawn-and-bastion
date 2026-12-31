@@ -14,6 +14,7 @@ signal view_drag_started(from_quadrant: int, revision: int)
 signal view_preview_updated(yaw_deg: float, nearest_quadrant: int, revision: int)
 signal view_snapped(quadrant: int, revision: int)
 signal zoom_changed(ortho_size: float)
+signal gesture_release_consumed(touch_index: int)
 signal rotation_blocked(locked_quadrant: int, reason: String)
 
 const QUADRANT_COUNT: int = 4
@@ -269,6 +270,10 @@ func _handle_screen_touch_release(touch_index: int) -> void:
 	if _active_touches.is_empty():
 		var was_suppressed: bool = _suppress_drag_until_all_touches_released
 		_suppress_drag_until_all_touches_released = false
+		# A handled release never reaches the board's _input. Forward
+		# just that index without letting a swipe turn into a tap.
+		if was_suppressed or _is_dragging:
+			gesture_release_consumed.emit(touch_index)
 		if was_suppressed:
 			if not is_equal_approx(_current_yaw_deg, quadrant_to_yaw_deg(_committed_quadrant)) and not _is_snapping:
 				_animate_return_to_locked_quadrant()

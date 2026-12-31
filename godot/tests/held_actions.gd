@@ -21,6 +21,8 @@ func _run() -> void:
 		_actions()
 		await _enter(Campaign.Stage.BUDGET)
 		_dawn()
+		if _touch:
+			await _after_gesture()
 		game.queue_free()
 		await process_frame
 	print("Held actions: %d checks, %d failures" % [checks, failures])
@@ -52,6 +54,64 @@ func _press(at: Vector2, down: bool, cancel: bool = false, finger: int = 0) -> v
 		event.pressed = down
 		event.canceled = cancel
 		root.push_input(event, true)
+
+
+func _drag_to(at: Vector2, finger := 0) -> void:
+	var motion := InputEventScreenDrag.new()
+	motion.index = finger
+	motion.window_id = root.get_window_id()
+	motion.position = root.get_final_transform() * at
+	Input.parse_input_event(motion)
+	Input.flush_buffered_events()
+
+
+func _tap_action(button: Button) -> void:
+	var at := button.get_global_rect().get_center()
+	_press(at, true)
+	_press(at, false)
+
+
+# The camera receives input before its parent and consumes the end of
+# a gesture. The next finger must be able to press a button immediately.
+func _after_gesture() -> void:
+	await _enter(Campaign.Stage.RAINBOW)
+	await process_frame
+	var cam := normal.camera
+	cam.snap_duration_sec = 0.0
+	var p := normal.get_viewport().get_visible_rect().size * 0.5
+	_press(p, true)
+	_drag_to(p + Vector2.UP * 185.0)
+	_check(cam.is_inspecting_stairs(), "touch enters stair view")
+	_press(p + Vector2.UP * 185.0, false)
+	_check(normal._touches.is_empty(), "stair release reaches board")
+	_tap_action(normal.ui._right)
+	_check(cam.get_committed_quadrant() == 1, "first tap rotates after lift")
+	_press(p, true)
+	_drag_to(p + Vector2.LEFT * 195.0)
+	_press(p + Vector2.LEFT * 195.0, false)
+	_check(normal._touches.is_empty(), "horizontal release reaches board")
+	var before := cam.get_committed_quadrant()
+	_tap_action(normal.ui._left)
+	_check(cam.get_committed_quadrant() == posmod(before - 1, 4), "first tap after a swipe")
+	_press(p, true)
+	_press(p + Vector2(90, 0), true, false, 1)
+	_drag_to(p + Vector2(125, 0), 1)
+	_press(p, false)
+	_check(normal._touches.size() == 1 and normal._touches.has(1), "another finger is still down")
+	_press(p + Vector2(125, 0), false, false, 1)
+	_check(normal._touches.is_empty(), "last pinch release, nonzero finger")
+	cam.snap_to_quadrant(0)
+	var pad := cam.project_world_to_screen(battle.positions[8])
+	_press(pad, true, false, 2)
+	_press(pad, false, false, 2)
+	_check(normal.selected == 8, "different touch index can select a pad")
+	_tap_action(normal.ui._second)
+	_check(battle.structure(8) != null, "build on first tap")
+	_press(p, true)
+	_drag_to(p + Vector2.RIGHT * 210.0)
+	_press(p + Vector2.RIGHT * 210.0, false)
+	_tap_action(normal.ui._main)
+	_check(battle.phase == Trial.Phase.DEFEND, "first tap starts night after rotation")
 
 
 func _hold(button: Button) -> Vector2:

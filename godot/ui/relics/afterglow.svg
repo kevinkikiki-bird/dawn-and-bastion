@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="agHalo" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#ffe785" stop-opacity="0.72"/>
+      <stop offset="68%" stop-color="#ff992e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="agAmber" cx="42%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#fff4ad"/>
+      <stop offset="30%" stop-color="#ffbe3b"/>
+      <stop offset="68%" stop-color="#f27316"/>
+      <stop offset="100%" stop-color="#9e3108"/>
+    </radialGradient>
+    <radialGradient id="agSun" cx="48%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="44%" stop-color="#fff5a8"/>
+      <stop offset="82%" stop-color="#ffc933"/>
+      <stop offset="100%" stop-color="#ff8c1a"/>
+    </radialGradient>
+    <linearGradient id="agGold" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#fff7c4"/>
+      <stop offset="44%" stop-color="#f7c23e"/>
+      <stop offset="85%" stop-color="#c47314"/>
+      <stop offset="100%" stop-color="#783a0b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle warm sunset glow aura -->
+  <circle cx="256" cy="264" r="224" fill="url(#agHalo)"/>
+
+  <!-- Ornate golden filigree bezel ring cradling the amber teardrop -->
+  <path d="M256 62 C338 118, 412 206, 408 308 C404 398, 338 456, 256 458 C174 456, 108 398, 104 308 C100 206, 174 118, 256 62 Z"
+        fill="url(#agAmber)" stroke="#5e1f08" stroke-width="11" stroke-linejoin="round"/>
+
+  <!-- Faceted translucent honey-amber inner bevel planes -->
+  <path d="M256 96 C322 146, 376 220, 374 304 C372 376, 320 426, 256 428 C192 426, 140 376, 138 304 C136 220, 190 146, 256 96 Z"
+        fill="none" stroke="#ffdf80" stroke-width="5.5" opacity="0.58"/>
+  <path d="M148 312 C164 380, 210 420, 256 424 C302 420, 348 380, 364 312 C334 364, 294 390, 256 392 C218 390, 178 364, 148 312 Z"
+        fill="#a83206" opacity="0.42"/>
+
+  <!-- Glowing sculpted 8-point golden sun trapped inside the translucent amber heart! -->
+  <g transform="translate(256 286)">
+    <!-- 8 crisp solar rays -->
+    <g fill="#fff094" stroke="#b84a0b" stroke-width="5.5" stroke-linejoin="round">
+      <polygon points="0,-116 16,-70 -16,-70"/>
+      <polygon points="0,116 16,70 -16,70"/>
+      <polygon points="-116,0 -70,-16 -70,16"/>
+      <polygon points="116,0 70,-16 70,16"/>
+      <polygon points="-82,-82 -38,-60 -60,-38"/>
+      <polygon points="82,-82 60,-38 38,-60"/>
+      <polygon points="-82,82 -60,38 -38,60"/>
+      <polygon points="82,82 38,60 60,38"/>
+    </g>
+    <!-- Sun core disc -->
+    <circle cx="0" cy="0" r="64" fill="url(#agSun)" stroke="#b84d0b" stroke-width="7"/>
+    <circle cx="-18" cy="-20" r="20" fill="#ffffff" opacity="0.86"/>
+  </g>
+
+  <!-- Glossy curved resin specular highlight on upper-left amber dome -->
+  <path d="M162 246 C168 186, 200 138, 240 106 C214 152, 198 198, 192 252 Z"
+        fill="#ffffff" opacity="0.54"/>
+  <ellipse cx="182" cy="274" rx="10" ry="18" transform="rotate(-12 182 274)" fill="#ffffff" opacity="0.62"/>
+
+  <!-- Antique-gold top bail & twin cradling filigree claws -->
+  <path d="M216 96 C230 70, 244 48, 256 42 C268 48, 282 70, 296 96 C276 112, 236 112, 216 96 Z"
+        fill="url(#agGold)" stroke="#522409" stroke-width="7.5" stroke-linejoin="round"/>
+  <circle cx="256" cy="48" r="16" fill="url(#agGold)" stroke="#522409" stroke-width="6.5"/>
+  <!-- Lower cradling gold leaf clasps -->
+  <path d="M114 358 C134 414, 184 456, 256 468 C216 446, 174 422, 146 376 Z"
+        fill="url(#agGold)" stroke="#522409" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M398 358 C378 414, 328 456, 256 468 C296 446, 338 422, 366 376 Z"
+        fill="url(#agGold)" stroke="#522409" stroke-width="7" stroke-linejoin="round"/>
+  <circle cx="256" cy="458" r="16" fill="url(#agGold)" stroke="#522409" stroke-width="6.5"/>
+
+  <!-- Sunset ember sparkles -->
+  <polygon points="104,132 111,148 127,155 111,162 104,178 97,162 81,155 97,148"
+           fill="#fff2a6" stroke="#8c3d0c" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="408,148 414,162 428,168 414,174 408,188 402,174 388,168 402,162"
+           fill="#ffd970" stroke="#8c3d0c" stroke-width="4" stroke-linejoin="round"/>
+</svg>

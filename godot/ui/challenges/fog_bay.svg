@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="fbGold" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fff7c2"/>
+      <stop offset="40%" stop-color="#f7c442"/>
+      <stop offset="82%" stop-color="#cf811b"/>
+      <stop offset="100%" stop-color="#8b480e"/>
+    </linearGradient>
+    <linearGradient id="fbGlass" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#dcfffd"/>
+      <stop offset="45%" stop-color="#6ae5df"/>
+      <stop offset="100%" stop-color="#1f8e96"/>
+    </linearGradient>
+    <linearGradient id="fbTower" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9cf2ec"/>
+      <stop offset="50%" stop-color="#35a6ad"/>
+      <stop offset="100%" stop-color="#195c6e"/>
+    </linearGradient>
+    <radialGradient id="fbSun" cx="46%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="36%" stop-color="#fff099"/>
+      <stop offset="76%" stop-color="#ffba33"/>
+      <stop offset="100%" stop-color="#e37914"/>
+    </radialGradient>
+    <linearGradient id="fbBeamL" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#ffe785" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#fff6c7" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="fbBeamR" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffe785" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#fff6c7" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="fbShell" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#fff8ea"/>
+      <stop offset="55%" stop-color="#f7cfb8"/>
+      <stop offset="100%" stop-color="#d49078"/>
+    </linearGradient>
+    <linearGradient id="fbWave" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d9fffc"/>
+      <stop offset="48%" stop-color="#48d9d2"/>
+      <stop offset="100%" stop-color="#12758f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping warm-gold mirror beacon rays parting the bay mist -->
+  <polygon points="220,164 42,102 42,226 220,192" fill="url(#fbBeamL)"/>
+  <polygon points="292,164 470,102 470,226 292,192" fill="url(#fbBeamR)"/>
+
+  <!-- Soft translucent coastal sea-mist clouds behind the mirror tower -->
+  <g fill="#dffbf9" opacity="0.88" stroke="#368d99" stroke-width="6.5" stroke-linejoin="round">
+    <path d="M98 308 C84 274, 118 242, 156 250 C172 224, 214 224, 228 256 L228 326 L98 326 Z"/>
+    <path d="M414 308 C428 274, 394 242, 356 250 C340 224, 298 224, 284 256 L284 326 L414 326 Z"/>
+  </g>
+
+  <!-- Faceted sea-glass beacon tower pedestal -->
+  <path d="M188 372 L212 248 L300 248 L324 372 Z"
+        fill="url(#fbTower)" stroke="#154759" stroke-width="9" stroke-linejoin="round"/>
+  <polygon points="226,256 256,256 250,362 208,362" fill="#b4faf5" opacity="0.34"/>
+  <!-- Warm gilded collar & sea-glass lantern cup -->
+  <rect x="196" y="232" width="120" height="24" rx="11" fill="url(#fbGold)" stroke="#592e0d" stroke-width="7.5"/>
+  <path d="M174 202 C180 232, 208 244, 256 244 C304 244, 332 232, 338 202 L322 194 L190 194 Z"
+        fill="url(#fbGlass)" stroke="#154d5c" stroke-width="7.5" stroke-linejoin="round"/>
+
+  <!-- Ornate burnished-gold mirror beacon ring cradling glowing solar orb -->
+  <circle cx="256" cy="174" r="82" fill="none" stroke="#592e0d" stroke-width="24"/>
+  <circle cx="256" cy="174" r="82" fill="none" stroke="url(#fbGold)" stroke-width="13"/>
+  <!-- Top & side gilded beacon clasps -->
+  <circle cx="256" cy="84" r="20" fill="url(#fbGold)" stroke="#592e0d" stroke-width="7"/>
+  <circle cx="172" cy="174" r="15" fill="url(#fbGold)" stroke="#592e0d" stroke-width="6"/>
+  <circle cx="340" cy="174" r="15" fill="url(#fbGold)" stroke="#592e0d" stroke-width="6"/>
+  <!-- Radiant sunlit beacon mirror lens -->
+  <circle cx="256" cy="174" r="56" fill="url(#fbSun)" stroke="#8c4c0e" stroke-width="7.5"/>
+  <ellipse cx="238" cy="154" rx="20" ry="13" transform="rotate(-24 238 154)" fill="#ffffff" opacity="0.88"/>
+  <!-- Inner sea-glass prism glint diamond -->
+  <polygon points="256,142 276,174 256,206 236,174" fill="url(#fbGlass)" stroke="#1b6778" stroke-width="4.5" opacity="0.86"/>
+  <circle cx="251" cy="166" r="7" fill="#ffffff" opacity="0.95"/>
+
+  <!-- Pearlescent scallop shell & shell-sand cove cushion at tower base -->
+  <path d="M126 390 C134 338, 174 316, 214 336 C234 322, 278 322, 298 336 C338 316, 378 338, 386 390 Z"
+        fill="url(#fbShell)" stroke="#6e3e2d" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M256 384 L212 336 M256 384 L256 328 M256 384 L300 336"
+        stroke="#b8745e" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Crystal turquoise shallow bay wave curving cleanly underneath -->
+  <path d="M62 396 C100 356, 152 362, 186 394 C216 374, 240 374, 256 394 C272 374, 296 374, 326 394 C360 362, 412 356, 450 396 C432 446, 368 470, 256 474 C144 470, 80 446, 62 396 Z"
+        fill="url(#fbWave)" stroke="#134c61" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M108 408 C142 394, 172 412, 206 414 M306 414 C340 412, 370 394, 404 408"
+        fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.90"/>
+
+  <!-- Twin star sparkles -->
+  <polygon points="122,74 129,90 145,97 129,104 122,120 115,104 99,97 115,90"
+           fill="#ffea80" stroke="#7d4112" stroke-width="4" stroke-linejoin="round"/>
+  <polygon points="392,76 398,89 411,95 398,101 392,114 386,101 373,95 386,89"
+           fill="#a6fff9" stroke="#1b6778" stroke-width="4" stroke-linejoin="round"/>
+</svg>

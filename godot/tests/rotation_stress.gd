@@ -13,7 +13,7 @@ const Practice = preload("res://scenes/main/defense_sandbox.tscn")
 const Workshop = preload("res://scenes/main/illusion_bridge_sandbox.tscn")
 const DT := 1.0 / 60.0
 const EPS := 0.00001
-const ISLANDS := [104, 105, 106, 107, 108, 109, 202, Stage.BREAKWATER]
+const ISLANDS := [104, 105, 106, 107, 108, 109, 202, Stage.BREAKWATER, Stage.RAINBOW]
 
 # Independently measure the authored lane. The optical gap has one unit
 # of traversal time split over the adjoining two visible half-tiles.
@@ -172,9 +172,9 @@ func _run() -> void:
 	label = "coverage"
 	_check(fixed_turns == 12 * (Stage.Data.LEVELS.size() - ISLANDS.size()), "missing fixed roads")
 	_check(relays == 11 and training_turns == 12 and locks == 2, "missing controls")
-	_check(pairs == ISLANDS.size() * 12 and cases == 795 and delivered == cases * 4, "incomplete matrix")
-	_check(transfers > 0 and reversals == transfers and reopens == 63, "missing second turns")
-	_check(waves == 21 and previews > relay_previews and mix_transfers > 0 and natural_leaks > 0,
+	_check(pairs == ISLANDS.size() * 12 and cases == 885 and delivered == cases * 4, "incomplete matrix")
+	_check(transfers > 0 and reversals == transfers and reopens == 69, "missing second turns")
+	_check(waves == 24 and previews > relay_previews and mix_transfers > 0 and natural_leaks > 0,
 			"missing mixed-wave coverage")
 	_check(natural_leaks + canceled == releases, "wave traveler accounting")
 	print("Rotation: pairs=", pairs, " cases=", cases, " arrivals=", delivered,
@@ -222,7 +222,7 @@ func _map() -> void:
 	routes.clear()
 	var stage := board.battle.stage
 	_check(cam.get_committed_quadrant() == 0, "wrong starting view")
-	_check((0 in stage.views) == (stage.number != 108), "wrong initial stairs/bridge")
+	_check((0 in stage.views) == (stage.number not in [108, Stage.RAINBOW]), "wrong initial stairs/bridge")
 	_check(board.battle.pause_on_turn and not board.rig.pairs.is_empty(), "missing optical controls")
 	flight = Lane.new(nav, board.battle.stage, 0, true)
 	_check(flight.path.size() == 2 and is_equal_approx(nav.get_route_cost(1), flight.total), "flight edge")
@@ -584,7 +584,8 @@ func _fixed_turns() -> void:
 	var t := board.battle
 	var version := nav.get_path_version()
 	var graph := nav.get_route()
-	_check(nav.split_fork < 0 and not t.pause_on_turn, "fixed camera stopped the clock")
+	var hold_beam := t.stage.number in Stage.LIGHT_ISLES
+	_check(nav.split_fork < 0 and t.pause_on_turn == hold_beam, "fixed road turn policy")
 	_check(t.start(), "fixed stage could not start")
 	for i: int in range(36):
 		t._physics_process(DT)
@@ -603,8 +604,11 @@ func _fixed_turns() -> void:
 			cam.snap_to_quadrant(target)
 			cam._snap_tween.custom_step(DT)
 			t._physics_process(DT)
-			_check(cam.is_transitioning() and is_equal_approx(t._elapsed, elapsed + DT), "clock stopped")
-			_check(nav.remaining_cost(lead.id) < remaining, "fixed road traveler stopped")
+			_check(cam.is_transitioning() and is_equal_approx(t._elapsed, elapsed if hold_beam else elapsed + DT), "turn clock")
+			if hold_beam:
+				_check(nav.remaining_cost(lead.id) == remaining, "travel during prism aim")
+			else:
+				_check(nav.remaining_cost(lead.id) < remaining, "fixed road traveler stopped")
 			var position := lead.actor.global_position
 			cam._snap_tween.custom_step(0.2)
 			cam.snap_duration_sec = 0.0
@@ -613,6 +617,9 @@ func _fixed_turns() -> void:
 			_check(nav.get_path_version() == version and graph == nav.get_route(), "changed fixed road graph")
 			var toggle := t.stage.forks > 0 and absi(target - q) % 2 == 1
 			_check(t.branch == (1 - branch if toggle else branch), "wrong crank response")
+			if hold_beam:
+				t._physics_process(DT)
+				_check(nav.remaining_cost(lead.id) < remaining and is_equal_approx(t._elapsed, elapsed + DT), "aim did not release travel")
 			fixed_turns += 1
 	t.reset()
 

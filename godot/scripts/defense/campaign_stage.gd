@@ -17,11 +17,16 @@ const BUDGET: int = 201
 const RELAY: int = 202
 const ENDLESS: int = 203
 const BREAKWATER: int = 204
+const FOG_BAY: int = 205
+const LIGHT_DOCK: int = 206
+const RAINBOW: int = 207
+const LIGHT_ISLES: Array[int] = [FOG_BAY, LIGHT_DOCK, RAINBOW]
 const NORMAL: Array[int] = [1, 2, 3, 4, 5, 6, 7, 8]
 const OPTICAL: Array[int] = [PRACTICE, MIRAGE, GALLERY, TRIO, 107, 108, RING]
 const MECHANICAL: Array[int] = [CORAL, AMBER, JADE, HARBOR]
-const CHALLENGE: Array[int] = [BUDGET, RELAY, ENDLESS, BREAKWATER]
-const EVENTS: Array[int] = [PRACTICE, CORAL, AMBER, JADE, MIRAGE, GALLERY, TRIO, 107, 108, RING, HARBOR, BUDGET, RELAY, ENDLESS, BREAKWATER]
+const CHALLENGE: Array[int] = [BUDGET, RELAY, ENDLESS, BREAKWATER, FOG_BAY, LIGHT_DOCK, RAINBOW]
+const EVENTS: Array[int] = [PRACTICE, CORAL, AMBER, JADE, MIRAGE, GALLERY, TRIO, 107, 108, RING, HARBOR,
+		BUDGET, RELAY, ENDLESS, BREAKWATER, FOG_BAY, LIGHT_DOCK, RAINBOW]
 const CHANNEL: Array[Vector3] = [Vector3(-1, 0, 1), Vector3(0, 0, 1), Vector3(0, 0, 2), Vector3(1, 0, 2), Vector3(2, 0, 2)]
 
 var number: int
@@ -76,7 +81,7 @@ func has_next() -> bool:
 
 func next_island() -> int:
 	# The last mechanism stage follows 103, while 104 belongs to the bridge group.
-	for group: Array in [NORMAL, OPTICAL, MECHANICAL]:
+	for group: Array in [NORMAL, OPTICAL, MECHANICAL, LIGHT_ISLES]:
 		var i: int = group.find(number)
 		if i >= 0 and i + 1 < group.size():
 			return group[i + 1]
@@ -113,7 +118,7 @@ func graph_definition() -> Dictionary:
 	var paths: Array[PackedInt64Array] = []
 	var core: int = -1
 	var routes: Array = lanes.duplicate()
-	if armory >= 3 and gaps.is_empty():
+	if gaps.is_empty() and (armory >= 3 or has_enemy(&"bat") or has_enemy(&"ray")):
 		for i: int in range(entrances()):
 			routes.append([lanes[i][0], lanes[i][-1]])
 	for lane: Array in routes:

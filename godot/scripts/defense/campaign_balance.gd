@@ -2,6 +2,7 @@ extends RefCounted
 ## Economy and equipment for the campaign. The free bridge practice field
 ## has its own fixed rules in DefenseTrial.
 const STATS: Dictionary = {
+	&"nautilus": {"hp": 146, "speed": 1.16, "reward": 5, "damage": 16, "armor": 0},
 	&"slime": {"hp": 65, "speed": 1.25, "reward": 3, "damage": 10, "armor": 0},
 	&"goblin": {"hp": 58, "speed": 1.92, "reward": 3, "damage": 10, "armor": 0},
 	&"golem": {"hp": 230, "speed": 0.82, "reward": 7, "damage": 20, "armor": 7},

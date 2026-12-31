@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Soft lake-blue & warm-gold refraction aura -->
+    <radialGradient id="prismAura" cx="50%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#a8fbff" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#3cc9e8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#1c78a8" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Warm ivory observatory marble & deep slate-blue base -->
+    <linearGradient id="obsMarble" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf2"/>
+      <stop offset="52%" stop-color="#eadcc4"/>
+      <stop offset="100%" stop-color="#baa688"/>
+    </linearGradient>
+    <linearGradient id="obsNavy" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#488ab8"/>
+      <stop offset="48%" stop-color="#245985"/>
+      <stop offset="100%" stop-color="#153559"/>
+    </linearGradient>
+    <linearGradient id="obsTeal" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#6ae0ed"/>
+      <stop offset="50%" stop-color="#299ab8"/>
+      <stop offset="100%" stop-color="#175c7d"/>
+    </linearGradient>
+    <!-- Gleaming observatory brass & gilded gold -->
+    <linearGradient id="brassGold" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#fff8bf"/>
+      <stop offset="36%" stop-color="#ffd554"/>
+      <stop offset="76%" stop-color="#de8b1e"/>
+      <stop offset="100%" stop-color="#9c4f12"/>
+    </linearGradient>
+    <!-- Vertical lake-blue faceted prism crystal -->
+    <linearGradient id="crystalLight" x1="18%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="36%" stop-color="#b8fbff"/>
+      <stop offset="100%" stop-color="#48d4f0"/>
+    </linearGradient>
+    <linearGradient id="crystalMid" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#7ef2ff"/>
+      <stop offset="52%" stop-color="#24b3db"/>
+      <stop offset="100%" stop-color="#12689c"/>
+    </linearGradient>
+    <linearGradient id="crystalDeep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2999c9"/>
+      <stop offset="100%" stop-color="#0f4c7a"/>
+    </linearGradient>
+    <!-- Radiant gilded mirror condensing lens -->
+    <radialGradient id="goldLens" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fff4a3"/>
+      <stop offset="76%" stop-color="#ffb82e"/>
+      <stop offset="100%" stop-color="#d46b10"/>
+    </radialGradient>
+    <!-- Twin horizontal gilded light ray glints -->
+    <linearGradient id="rayL" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#fff5a8" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#ffd04c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd04c" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rayR" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#fff5a8" stop-opacity="0.92"/>
+      <stop offset="60%" stop-color="#ffd04c" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd04c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft luminous prism refraction aura -->
+  <circle cx="256" cy="212" r="154" fill="url(#prismAura)"/>
+
+  <!-- Subtle twin horizontal golden beam glints communicating the ±X optical axis -->
+  <polygon points="94,202 36,184 36,240 94,222" fill="url(#rayL)"/>
+  <polygon points="418,202 476,184 476,240 418,222" fill="url(#rayR)"/>
+
+  <!-- Circular stepped ivory-marble & deep-navy observatory pedestal -->
+  <path d="M132 414 C132 396, 152 384, 180 384 L332 384 C360 384, 380 396, 380 414 L388 442 C388 458, 368 468, 342 468 L170 468 C144 468, 124 458, 124 442 Z"
+        fill="url(#obsNavy)" stroke="#153252" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M150 374 C150 356, 174 346, 206 346 L306 346 C338 346, 362 356, 362 374 L370 416 C370 430, 348 440, 318 440 L194 440 C164 440, 142 430, 142 416 Z"
+        fill="url(#obsMarble)" stroke="#4f3722" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M168 362 L322 362" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" opacity="0.75"/>
+  <!-- Brass azimuth dial collar & angled observatory tripod struts -->
+  <rect x="160" y="330" width="192" height="28" rx="13" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="7.5"/>
+  <path d="M180 340 L312 340" stroke="#fffcd4" stroke-width="4.5" stroke-linecap="round" opacity="0.85"/>
+  <path d="M164 434 L190 356 L210 356 L192 436 Z" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M348 434 L322 356 L302 356 L320 436 Z" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="6.5" stroke-linejoin="round"/>
+
+  <!-- Tealed rotary turntable column & open brass observatory gimbal yoke -->
+  <path d="M204 282 L308 282 L320 332 L192 332 Z" fill="url(#obsTeal)" stroke="#164b66" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M196 276 C190 250, 206 232, 232 232 L280 232 C306 232, 322 250, 316 276 L312 294 L200 294 Z"
+        fill="url(#brassGold)" stroke="#6e3c14" stroke-width="7.5" stroke-linejoin="round"/>
+  <!-- Brass meridian astrolabe ring framing the vertical prism crystal -->
+  <circle cx="256" cy="206" r="108" fill="none" stroke="#6e3c14" stroke-width="20"/>
+  <circle cx="256" cy="206" r="108" fill="none" stroke="url(#brassGold)" stroke-width="11"/>
+  <path d="M174 136 A108 108 0 0 1 280 102" fill="none" stroke="#fffcd8" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- Twin Gilded Double-Headed Observatory Telescope Barrels (pointing left & right ±X!) -->
+  <!-- Left barrel -->
+  <path d="M196 184 L126 172 L126 252 L196 240 Z" fill="url(#obsTeal)" stroke="#164b66" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M132 162 L92 152 L92 272 L132 262 Z" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="7.5" stroke-linejoin="round"/>
+  <rect x="136" y="168" width="18" height="88" rx="7" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="6"/>
+  <ellipse cx="92" cy="212" rx="18" ry="52" fill="url(#goldLens)" stroke="#6e3c14" stroke-width="7"/>
+  <ellipse cx="89" cy="198" rx="6" ry="18" fill="#ffffff" opacity="0.88"/>
+
+  <!-- Right barrel -->
+  <path d="M316 184 L386 172 L386 252 L316 240 Z" fill="url(#obsTeal)" stroke="#164b66" stroke-width="7.5" stroke-linejoin="round"/>
+  <path d="M380 162 L420 152 L420 272 L380 262 Z" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="7.5" stroke-linejoin="round"/>
+  <rect x="358" y="168" width="18" height="88" rx="7" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="6"/>
+  <ellipse cx="420" cy="212" rx="18" ry="52" fill="url(#goldLens)" stroke="#6e3c14" stroke-width="7"/>
+  <ellipse cx="417" cy="198" rx="6" ry="18" fill="#ffffff" opacity="0.88"/>
+
+  <!-- Vertical Faceted Lake-Blue Prism Crystal suspended cleanly in the optical chamber -->
+  <polygon points="256,64 304,140 294,252 256,316 218,252 208,140"
+           fill="url(#crystalMid)" stroke="#164e78" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="256,72 256,204 214,142" fill="url(#crystalLight)"/>
+  <polygon points="256,72 298,142 256,204" fill="url(#crystalMid)"/>
+  <polygon points="214,142 256,204 256,308 224,250" fill="url(#crystalMid)"/>
+  <polygon points="256,204 298,142 288,250 256,308" fill="url(#crystalDeep)"/>
+  <!-- Luminous refraction core heart & facet ridge sheen -->
+  <polygon points="256,118 278,196 256,262 234,196" fill="#ebfeff" opacity="0.76"/>
+  <line x1="256" y1="74" x2="256" y2="306" stroke="#f2ffff" stroke-width="4" opacity="0.84"/>
+  <polyline points="216,144 256,204 296,144" fill="none" stroke="#f2ffff" stroke-width="3.5" opacity="0.86"/>
+  <circle cx="242" cy="150" r="9.5" fill="#ffffff" opacity="0.96"/>
+  <!-- Outer brass trunnion collar holding the optical chamber -->
+  <rect x="192" y="196" width="128" height="32" rx="14" fill="none" stroke="#6e3c14" stroke-width="11"/>
+  <rect x="192" y="196" width="128" height="32" rx="14" fill="none" stroke="url(#brassGold)" stroke-width="6"/>
+  <circle cx="256" cy="212" r="14" fill="url(#goldLens)" stroke="#6e3c14" stroke-width="5.5"/>
+
+  <!-- Golden observatory finial orb atop meridian ring -->
+  <circle cx="256" cy="96" r="14" fill="url(#brassGold)" stroke="#6e3c14" stroke-width="6"/>
+  <circle cx="252" cy="92" r="4.5" fill="#fffee0"/>
+
+  <!-- Crisp optical starlight sparkles -->
+  <polygon points="116,96 123,114 141,121 123,128 116,146 109,128 91,121 109,114"
+           fill="#ffe978" stroke="#6e3c14" stroke-width="4.5" stroke-linejoin="round"/>
+  <polygon points="396,92 402,107 417,113 402,119 396,134 390,119 375,113 390,107"
+           fill="#b2faff" stroke="#164e78" stroke-width="4.2" stroke-linejoin="round"/>
+</svg>

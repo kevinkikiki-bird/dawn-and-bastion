@@ -2,12 +2,14 @@ extends Control
 ## Screen annotations are derived from the same world coordinates as targeting.
 ## Draw the two halves of an optical route independently, never across the gap.
 
+const PrismMarks = preload("res://scripts/defense/prism_marks.gd")
 const Trial = preload("res://scripts/defense/defense_trial.gd")
 const GOLD: Color = Color("#ffce62")
 const INK: Color = Color("#123648")
 const MINT: Color = Color("#75ffe2")
 
 var trial: Trial
+var prism: PrismMarks
 var camera: OrthoOrbitCamera
 var selected: int = -1
 var hide_guides: bool = false
@@ -50,6 +52,9 @@ func _ready() -> void:
 
 func _on_state() -> void:
 	if trial.phase == Trial.Phase.PLAN:
+		if prism:
+			prism.flashes.clear()
+			prism.sparks.clear()
 		_bursts.clear()
 		_blasts.clear()
 		_beams.clear()
@@ -74,6 +79,8 @@ func _on_impact(point: Vector3, defeated: bool) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
+	if prism:
+		prism.tick(delta)
 	for i: int in range(_beams.size() - 1, -1, -1):
 		_beams[i].age += delta
 		if _beams[i].age >= _beams[i].duration:
@@ -110,6 +117,8 @@ func _draw() -> void:
 		_sites()
 	_mortar_effects()
 	_draw_magic()
+	if prism:
+		prism.draw_casts(self, camera)
 	for enemy: Trial.Enemy in trial.enemies:
 		if enemy.actor.inside_portal():
 			continue
@@ -130,6 +139,8 @@ func _draw() -> void:
 		var fill_w: float = maxf(2.0, width * 2.0 * health)
 		draw_rect(Rect2(pos - Vector2(width, bar_h * 0.5), Vector2(fill_w, bar_h)), tint)
 		draw_rect(Rect2(pos - Vector2(width, bar_h * 0.5), Vector2(fill_w, 1.6)), tint.lightened(0.42))
+		if prism:
+			prism.status(self, pos, enemy, width)
 		if enemy.burn_ticks > 0:
 			var flame := pos + Vector2(width + 7, -1)
 			draw_circle(flame, 4.5, Color("#e94d28"), true, -1, true)
@@ -230,7 +241,11 @@ func _mortar_effects() -> void:
 
 func _range_preview() -> void:
 	var center: Vector3 = trial.positions[selected]
-	var radius: float = trial.gun_at(selected).radius
+	var gun := trial.gun_at(selected)
+	if prism and gun.half_width > 0.0:
+		prism.preview(self, camera, center, gun)
+		return
+	var radius: float = gun.radius
 	var outline: PackedVector2Array = []
 	for i: int in range(96):
 		var direction: Vector3 = Vector3.RIGHT.rotated(Vector3.UP, i * TAU / 96.0)
@@ -247,8 +262,16 @@ func _range_preview() -> void:
 
 func _route() -> void:
 	var sites: Array[int] = trial.built
-	if selected >= 0 and trial.gun_at(selected) != null:
+	# Resolve a prospective building once for this paint pass, not once
+	# per road dot. Recompute on the next frame for moving platforms.
+	var guns: Array[Trial.Gun] = []
+	var sample := trial.gun_at(selected) if selected >= 0 else null
+	if sample:
 		sites = [selected]
+		guns.append(sample)
+	else:
+		for site in sites:
+			guns.append(trial.gun_at(site))
 	# The dotted trail belongs to the pavement. Leave a clear silhouette
 	# around each moving rig, including the near-side pose at the bridge.
 	var silhouettes: Array[Rect2] = []
@@ -267,8 +290,8 @@ func _route() -> void:
 			if _behind_actor(pixel, silhouettes):
 				continue
 			var active: bool = false
-			for site: int in sites:
-				if trial.in_range(site, world):
+			for index in sites.size():
+				if trial.in_range(sites[index], world, guns[index]):
 					active = true
 					break
 			var pulse: float = pow(maxf(0.0, cos((prefix + t * section.cost) * 1.75 - _time * 3.3)), 5.0)
@@ -342,6 +365,15 @@ func marker_positions() -> PackedVector2Array:
 		reserved.append(Rect2(_project(entry), Vector2.ZERO).grow(px * 0.35 + 12.0))
 	for spot: Vector3 in road_markers:
 		reserved.append(Rect2(_project(spot), Vector2.ZERO).grow(22.0))
+	# A raised lens on the near plinth can project directly below a
+	# farther plinth. Reserve its silhouette for the live labels and taps.
+	if prism:
+		for site in trial.built:
+			var foot := _project(trial.positions[site])
+			var top := _project(trial.positions[site] + Vector3.UP * 1.14)
+			var margin := px * 0.39 + 12.0
+			reserved.append(Rect2(top - Vector2(margin, 13.0),
+					Vector2(2.0 * margin, foot.y - top.y + 25.0)))
 	var anchors: PackedVector2Array = []
 	for point: Vector3 in trial.positions:
 		anchors.append(_project(point))

@@ -7,7 +7,7 @@ extends Control
 ##   `group = -1` Regular Campaign (pages 0..1), `0` Rotating Mirage (pages 0..1),
 ##   `1` Mechanism Islands (page 0), `2` Standalone Challenges (page 0).
 ## - `set_pan(fraction: float) -> void`
-##   Continuous 0..1 pan progress between near-sea (0) and far-sea (1), active on groups -1 and 0.
+##   Continuous 0..1 pan progress between near-sea (0) and far-sea (1), active on groups -1, 0 and 2.
 ##   Safe to call every frame during touch/mouse dragging in both landscape and route chart views.
 ##
 ## Guarantees:
@@ -171,7 +171,7 @@ func _sync_processing() -> void:
 
 
 func _supports_pan() -> bool:
-	return _group == -1 or _group == 0
+	return _group in [-1, 0, 2]
 
 
 func _process(delta: float) -> void:
@@ -219,7 +219,7 @@ func _cache_group_palettes(group: int) -> void:
 	_p0_reef_accent = p0["reef_accent"] as Color
 	_p0_coral_accent = p0["coral_accent"] as Color
 
-	if group == -1 or group == 0:
+	if group in [-1, 0, 2]:
 		var p1: Dictionary = _region_palette(group, 1)
 		_p1_center = p1["center"] as Color
 		_p1_mid = p1["mid"] as Color
@@ -265,7 +265,7 @@ func _snap_current_to_targets() -> void:
 
 
 ## Updates the ocean color story and subtle edge accents for the active voyage region/page.
-## `group`: -1 regular (pages 0..1), 0 mirage/rotating (pages 0..1), 1 mechanism (page 0), 2 challenges (page 0).
+## `group`: -1 regular (pages 0..1), 0 mirage/rotating (pages 0..1), 1 mechanism (page 0), 2 challenges (pages 0..1).
 func set_region(group: int, page: int) -> void:
 	var group_changed: bool = (not _region_initialized) or (_group != group)
 	_group = group
@@ -436,6 +436,15 @@ static func _region_palette(group: int, page: int) -> Dictionary:
 			"warmth": 0.20,
 			"reef_accent": Color(0.28, 0.72, 0.66, 1.0),
 			"coral_accent": Color(0.96, 0.66, 0.36, 1.0),
+		}
+	if page == 1:
+		# A brighter turquoise current leads the ship to the lens trials.
+		return {
+			"center": Color("#33c6c5"), "mid": Color("#1b82a4"),
+			"deep": Color("#164581"), "vignette": Color("#092346"),
+			"shoal": Color("#82e3d2"), "shift": Vector2(3.3, 1.72),
+			"warmth": 0.30, "reef_accent": Color("#42bfa4"),
+			"coral_accent": Color("#f6bf52"),
 		}
 	# Standalone Challenges (秘境挑战海): noble deep sapphire-peacock with radiant aqua heart
 	return {

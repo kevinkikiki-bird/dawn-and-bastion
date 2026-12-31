@@ -80,6 +80,7 @@ func attach_view(island_art: Node3D) -> void:
 	trial.fired.connect(_on_shot)
 	trial.shell_launched.connect(_position_shell)
 	camera.view_drag_started.connect(_cancel_press)
+	camera.gesture_release_consumed.connect(_end_gesture)
 	get_viewport().size_changed.connect(_fit_camera)
 	_fit_camera()
 	_flush_headless_meshes()
@@ -263,6 +264,12 @@ func pick_site(point: Vector2) -> int:
 
 func _cancel_press(_quadrant: int, _revision: int) -> void:
 	_pressed = NONE
+
+
+func _end_gesture(index: int) -> void:
+	_touches.erase(index)
+	if _pressed == index:
+		_pressed = NONE
 
 
 func _input(event: InputEvent) -> void:

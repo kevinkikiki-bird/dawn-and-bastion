@@ -549,7 +549,7 @@ func _tour() -> void:
 		_check(_chart()._ids == Stage.OPTICAL and _chart()._in_frame(6), "map keeps its page over mode switch")
 		_key(KEY_ESCAPE)
 		_key(KEY_TAB)
-	_check(game._islands.size() == 23, "visited every entrance")
+	_check(game._islands.size() == 26, "visited every entrance")
 	for island: Modes.View in game._islands.values():
 		var world := island.get_viewport() as SubViewport
 		if island in game.boards:

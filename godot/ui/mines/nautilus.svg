@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Ethereal lavender-indigo mist aura behind spiral shell -->
+    <radialGradient id="mistHalo" cx="54%" cy="44%" r="48%">
+      <stop offset="0%" stop-color="#c9baff" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#7c6be0" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#483b9e" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Warm golden inner pearl core peeking inside spiral heart -->
+    <radialGradient id="goldHeart" cx="46%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="36%" stop-color="#fff4a3"/>
+      <stop offset="76%" stop-color="#ffbe38"/>
+      <stop offset="100%" stop-color="#d47214"/>
+    </radialGradient>
+    <!-- Translucent lavender-indigo spiral nautilus shell -->
+    <radialGradient id="shellMist" cx="38%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#d9ceff"/>
+      <stop offset="38%" stop-color="#9684eb"/>
+      <stop offset="78%" stop-color="#5d50bd"/>
+      <stop offset="100%" stop-color="#3a3185"/>
+    </radialGradient>
+    <linearGradient id="shellRib" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f2ecff"/>
+      <stop offset="50%" stop-color="#bfb0ff"/>
+      <stop offset="100%" stop-color="#7969d1"/>
+    </linearGradient>
+    <!-- Soft pearl-lavender sea-snail body & undulating muscular foot -->
+    <linearGradient id="snailBody" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#f7f2ff"/>
+      <stop offset="52%" stop-color="#d8cff5"/>
+      <stop offset="100%" stop-color="#a294db"/>
+    </linearGradient>
+    <linearGradient id="footSkirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c9bfff"/>
+      <stop offset="55%" stop-color="#9082d9"/>
+      <stop offset="100%" stop-color="#6052ad"/>
+    </linearGradient>
+    <!-- Glowing lilac-gold tentacle tip -->
+    <radialGradient id="tipGlow" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#fffce6"/>
+      <stop offset="52%" stop-color="#ffe07a"/>
+      <stop offset="100%" stop-color="#b894ff"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft lavender mist aura -->
+  <circle cx="276" cy="224" r="158" fill="url(#mistHalo)"/>
+
+  <!-- Undulating ruffled sea-snail muscular foot ("腹足") -->
+  <path d="M98 394
+           C88 378, 108 358, 142 356
+           L372 356
+           C406 358, 434 374, 436 394
+           C438 416, 412 432, 376 432
+           C354 432, 340 422, 318 424
+           C296 426, 280 436, 256 436
+           C232 436, 214 424, 192 426
+           C170 428, 154 436, 130 432
+           C108 428, 92 412, 98 394 Z"
+        fill="url(#footSkirt)" stroke="#34286e" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M126 378 C196 368, 326 368, 404 382" fill="none" stroke="#efeaff" stroke-width="5.5" stroke-linecap="round" opacity="0.72"/>
+
+  <!-- Coiled Logarithmic Spiral Mist Nautilus Shell -->
+  <path d="M168 258
+           C156 176, 210 96, 294 88
+           C376 80, 444 146, 446 232
+           C448 314, 386 382, 296 384
+           C222 386, 174 334, 168 258 Z"
+        fill="url(#shellMist)" stroke="#34286e" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- Sunlit pearlescent upper crest rim highlight -->
+  <path d="M196 172 C226 116, 286 96, 352 112" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity="0.62"/>
+
+  <!-- Chambered nautilus spiral ribs radiating cleanly from the umbilicus -->
+  <g fill="none" stroke="url(#shellRib)" stroke-width="9.5" stroke-linecap="round" opacity="0.88">
+    <path d="M306 232 C288 188, 250 154, 214 146"/>
+    <path d="M306 232 C314 176, 304 128, 286 102"/>
+    <path d="M306 232 C354 186, 384 152, 398 134"/>
+    <path d="M306 232 C368 232, 412 224, 434 212"/>
+    <path d="M306 232 C362 276, 398 302, 414 316"/>
+    <path d="M306 232 C328 294, 336 336, 336 368"/>
+  </g>
+  <!-- Crisp spiral volute curl outlining the nautilus snail coil -->
+  <path d="M236 350
+           C184 318, 172 246, 198 182
+           C224 120, 294 96, 354 124
+           C406 148, 428 214, 404 268
+           C382 316, 326 336, 282 314
+           C244 294, 232 248, 252 214
+           C268 186, 306 178, 330 198"
+        fill="none" stroke="#34286e" stroke-width="7.5" stroke-linecap="round"/>
+
+  <!-- Luminous warm-gold pearl core glowing gently within the translucent spiral heart -->
+  <circle cx="304" cy="240" r="56" fill="url(#goldHeart)" opacity="0.92" stroke="#9e5c14" stroke-width="5.5"/>
+  <circle cx="290" cy="224" r="16" fill="#ffffff" opacity="0.88"/>
+  <circle cx="316" cy="254" r="7" fill="#fff7c2" opacity="0.82"/>
+
+  <!-- Translucent curved lavender-pearl front mantle flap hugging shell aperture -->
+  <path d="M174 236 C210 218, 242 238, 246 286 C250 326, 224 362, 186 364 C166 336, 162 276, 174 236 Z"
+        fill="url(#shellRib)" opacity="0.84" stroke="#34286e" stroke-width="7.5" stroke-linejoin="round"/>
+
+  <!-- Swaying cute front tentacles with glowing pearl tips -->
+  <g stroke="#34286e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Far upper feeler -->
+    <path d="M158 246 C140 194, 114 166, 94 156" fill="none" stroke="#34286e" stroke-width="18"/>
+    <path d="M158 246 C140 194, 114 166, 94 156" fill="none" stroke="url(#snailBody)" stroke-width="9"/>
+    <circle cx="90" cy="152" r="17" fill="url(#tipGlow)"/>
+    <!-- Near upper feeler -->
+    <path d="M188 246 C180 186, 164 154, 148 136" fill="none" stroke="#34286e" stroke-width="19"/>
+    <path d="M188 246 C180 186, 164 154, 148 136" fill="none" stroke="url(#snailBody)" stroke-width="10"/>
+    <circle cx="144" cy="132" r="18" fill="url(#tipGlow)"/>
+    <!-- Lower playful feelers -->
+    <path d="M114 328 C82 326, 64 316, 54 304" fill="none" stroke="#34286e" stroke-width="16"/>
+    <path d="M114 328 C82 326, 64 316, 54 304" fill="none" stroke="url(#snailBody)" stroke-width="8"/>
+    <circle cx="52" cy="302" r="13" fill="url(#tipGlow)"/>
+  </g>
+
+  <!-- Plump adorable pale-lavender sea-snail head facing left-front -->
+  <path d="M100 324
+           C92 272, 128 232, 180 236
+           C222 240, 248 276, 244 328
+           C240 368, 206 392, 158 392
+           C118 392, 104 364, 100 324 Z"
+        fill="url(#snailBody)" stroke="#34286e" stroke-width="8.5" stroke-linejoin="round"/>
+  <path d="M126 266 C144 248, 174 244, 198 254" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" opacity="0.78"/>
+
+  <!-- Big sparkling expressive eyes & rosy cheeks -->
+  <g>
+    <!-- Far left eye -->
+    <ellipse cx="128" cy="296" rx="18" ry="22" fill="#ffffff" stroke="#34286e" stroke-width="6"/>
+    <ellipse cx="125" cy="298" rx="11" ry="14" fill="#1d1c42"/>
+    <circle cx="121" cy="291" r="5.2" fill="#ffffff"/>
+    <!-- Near right eye -->
+    <ellipse cx="184" cy="298" rx="20" ry="24" fill="#ffffff" stroke="#34286e" stroke-width="6"/>
+    <ellipse cx="180" cy="300" rx="12" ry="15" fill="#1d1c42"/>
+    <circle cx="176" cy="292" r="6" fill="#ffffff"/>
+    <circle cx="186" cy="306" r="3" fill="#c7e8ff"/>
+    <!-- Cute rosy cheeks & gentle tiny smile -->
+    <ellipse cx="114" cy="328" rx="11" ry="7" fill="#f58ec0" opacity="0.82"/>
+    <ellipse cx="204" cy="332" rx="13" ry="8" fill="#f58ec0" opacity="0.84"/>
+    <path d="M144 334 Q156 346, 168 334" fill="none" stroke="#4c387a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Floating dreamy lavender-gold mist sparkles -->
+  <polygon points="434,102 440,116 454,122 440,128 434,142 428,128 414,122 428,116"
+           fill="#ffe978" stroke="#6e3c14" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="76" cy="224" r="9.5" fill="#d4c4ff" stroke="#34286e" stroke-width="4"/>
+  <circle cx="448" cy="360" r="8" fill="#ffe978" stroke="#6e3c14" stroke-width="3.8"/>
+</svg>

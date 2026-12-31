@@ -12,7 +12,7 @@ func _run() -> void:
 	game.progress.preview = true
 	root.add_child(game)
 	await process_frame
-	for id: int in [2, 3, 4, 5, 6, 7, 8, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 201, 202, 203, 204]:
+	for id: int in [2, 3, 4, 5, 6, 7, 8, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 201, 202, 203, 204, 205, 206, 207]:
 		if id == 101:
 			game.switch_to(Modes.Mode.EVENT)
 		game.change_stage(id)
